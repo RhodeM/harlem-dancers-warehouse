@@ -25,6 +25,7 @@ Workers & Pages → project → Create deployment → upload a zip of the folder
 The dashboard rejects single files over 25 MB.
 
 Browser-automation agents can only attach files of about 3.8 MB. The workaround they used:
+
 1. Split the zip.
 2. Capture each part in the page through a capture-phase listener.
 3. Reassemble the parts into one Blob.
@@ -38,6 +39,7 @@ Browser-automation agents can only attach files of about 3.8 MB. The workaround 
 
 ## Launch (not yet done)
 These steps will be planned in Plane under the Launch module:
+
 1. Point `theharlemdancerswarehouse.org` at the chosen build. That means DNS moves off Square, or a custom domain is added on Cloudflare Pages.
 2. Add 301 redirects from the old Square URLs, for example /classes and /gallery.
 3. Update the Instagram bio link, which still points to `*.square.site`.

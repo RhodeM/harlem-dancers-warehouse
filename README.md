@@ -58,4 +58,4 @@ docs/              Decisions, deploy runbook, open items, admin-backend scope, s
   - A WhatsApp poll is testing each look's strengths and watch-outs.
 - **Logos:** a proper icon and wordmark for both looks is the next design sprint. The current production logo is being replaced.
 - **Next big builds:** an admin backend (`docs/ADMIN_BACKEND_SCOPE.md`) and an optional live Instagram feed (`docs/SOCIAL_FEED.md`).
-- **Detailed task tracking** lives in Plane, project `HDW` (workspace `cariclub`). Rules, constraints and rationale live in `docs/DECISIONS.md`. Read that before changing anything that involves photos of children.
+- **Detailed task tracking** lives in Plane, project `HDW` (workspace `cariclub`, project id `e95bf410-cd39-4f0f-96b9-d5c75bf8aecf`). Seven modules group the work, the "waiting: Faye" and "waiting: Rhoden" labels mark blockers, and pages 00 to 05 mirror these docs. Rules, constraints and rationale live in `docs/DECISIONS.md`. Read that before changing anything that involves photos of children.

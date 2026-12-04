@@ -1,10 +1,12 @@
+import os
 from fontTools.ttLib import TTFont
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 _cache={}
 def font(name):
-    if name not in _cache: _cache[name]=TTFont(f'' + __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'fonts') + '/{name}.ttf')
+    if name not in _cache: _cache[name]=TTFont(os.path.join(FONTS, name + '.ttf'))
     return _cache[name]
 def text_path(text, fontname, size, x=0, y=0, tracking=0, kern=True):
     """Return (svg path d, width) for text with baseline at y. tracking in em/1000."""

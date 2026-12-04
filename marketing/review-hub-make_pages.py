@@ -1,6 +1,5 @@
 import json, os
 BASE='https://hdw-promo.pages.dev'
-import os
 SITE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'review-hub')
 REACT={'id':'react','type':'single','short':'First reaction','label':'Your first reaction','opts':['Love it','Like it','It’s OK','Not for me']}
 NAME={'id':'name','type':'text','short':'From','label':'Your name (optional)','ph':'So they know who it’s from','auto':'name'}
@@ -81,6 +80,15 @@ PAGES=[
      {'id':'pick','type':'single','short':'Prefers','label':'Which look do you prefer?','opts':['Look A · The Warehouse','Look B · Every Saturday','Both are good','Not sure']},
      {'id':'easy','type':'single','short':'Easy to find a class','label':'Was it easy to find a class for a child?','opts':['Yes','Mostly','No']},
      {'id':'better','type':'multi','short':'Would make it better','label':'What would make it better?','hint':'Pick any','opts':['Nothing','Less writing','Bigger text','More photos','Simpler menus'],'other':True}]),
+
+ dict(slug='logo', title='A new logo', h1='A new logo: “This way up”', og='/brand/a-avatar.jpg',
+   intro='A new logo for The Harlem Dancer’s Warehouse, drawn two ways to match each website look. Read the idea, look at how it works in real life, then tell us what you think.',
+   body=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'logo_body.html')).read(),
+   qs=[NAME, REACT,
+     {'id':'idea','type':'single','short':'Idea makes sense','label':'Does the idea make sense once you’ve read it?','opts':['Yes','Partly','No']},
+     {'id':'retire','type':'single','short':'Retire the current logo','label':'Is it OK to retire the current two-dancers logo?','opts':['Yes',{'label':'Keep something from it','ask':'What should we keep?'},'Not yet']},
+     {'id':'tagline','type':'single','short':'Keep “Where Harlem Meets Dance”','label':'Keep the line “Where Harlem Meets Dance”?','opts':['Yes',{'label':'Change it','ask':'What should it say?'}]},
+     {'id':'better','type':'multi','short':'Would make it better','label':'What would make it better?','hint':'Pick any','opts':['Nothing','More playful','Simpler','Show a dancer more clearly','Different colors'],'other':True}]),
 ]
 
 for p in PAGES:

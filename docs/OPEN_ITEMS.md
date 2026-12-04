@@ -22,7 +22,7 @@
 - **GitHub:** create the empty private repo `harlem-dancers-warehouse` so this code can live there. The connected GitHub integration isn't allowed to create repos.
 
 ## Next sprints
-1. Logo and wordmark workshop for both looks (icon and wordmark), then apply to every board, posters and end cards.
+1. Logo: get Faye's approval (hub section 6, or /logo/). Then re-render the posters, end cards and social posts with the new mark.
 2. Choose the design direction, then consolidate into one site.
 3. Admin backend phase 1 (see `ADMIN_BACKEND_SCOPE.md`).
 4. Instagram feed Worker (see `SOCIAL_FEED.md`).

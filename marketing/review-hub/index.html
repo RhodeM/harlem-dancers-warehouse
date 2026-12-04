@@ -158,10 +158,25 @@
   </div>
 </section>
 
-<!-- 6 FACTS -->
+<!-- 6 LOGO -->
+<section class="band sec" id="logo" data-title="Your new logo">
+  <div class="wrap">
+    <div class="shead"><span class="num">6</span><h2>Your new logo</h2><span class="tag">This way up</span></div>
+    <p class="lede">Every crate in a warehouse is stamped with two arrows over a line: <i>this way up</i>. We turned it into an H for Harlem, two dancers rising from one floor. It’s drawn two ways to match each website look.</p>
+    <div class="share" data-url="/logo/" data-title="A new logo for The Harlem Dancer’s Warehouse" data-label="Share just this, to get other people’s opinions:" data-open></div>
+    <div class="looks">
+      <article class="look"><div style="background:#F5F3EE;border-radius:14px;padding:26px;display:flex;align-items:center;justify-content:center;min-height:200px"><img src="brand/hdw-a-lockup-stacked.svg" alt="Look A logo: a black H made of two upward arrows on a red floor line, with HARLEM DANCER’S WAREHOUSE in tall letters" style="max-width:100%;max-height:180px"></div><h3>For Look A</h3><p>Bold, black and red, like a stamp on a crate.</p></article>
+      <article class="look"><div style="background:#FBF9F6;border:1px solid #ece8f3;border-radius:14px;padding:26px;display:flex;align-items:center;justify-content:center;min-height:200px"><img src="brand/hdw-b-lockup-stacked.svg" alt="Look B logo: a rounded purple H with orange and yellow arrow tips, with harlem dancer’s warehouse in friendly letters" style="max-width:100%;max-height:180px"></div><h3>For Look B</h3><p>Warm and colorful, with arms up.</p></article>
+    </div>
+    <p class="optnote" style="margin-top:14px"><a href="/logo/">See the whole story</a>: what we kept from your current logo, how it looks as a profile picture and on merch, and what we tried first.</p>
+    <div class="fb" data-fb="logo"></div>
+  </div>
+</section>
+
+<!-- 7 FACTS -->
 <section class="band sec" id="facts" data-title="Details we need">
   <div class="wrap">
-    <div class="shead"><span class="num">6</span><h2>Details we need from you</h2><span class="tag">Quick taps</span></div>
+    <div class="shead"><span class="num">7</span><h2>Details we need from you</h2><span class="tag">Quick taps</span></div>
     <p class="lede">The website can’t go live until these are filled in, and the first three appear on the videos and posts too. Most are a single tap. Skip anything you’re not ready to answer.</p>
     <div class="fb" data-fb="facts"></div>
   </div>
@@ -185,7 +200,7 @@ window.HDW = {
   sendLabel: 'Send this part to Rhoden',
   waHint: 'WhatsApp is opening. Choose Rhoden and press send.',
   emailHint: 'Your email app is opening. Add Rhoden’s email address and press send.',
-  order: ['website', 'promo', 'faye', 'images', 'posts', 'facts'], general: 'general',
+  order: ['website', 'promo', 'faye', 'images', 'posts', 'logo', 'facts'], general: 'general',
   forms: {
     website: {title: '1. Your new website', short: 'Website', qs: [
       {id: 'pick', type: 'single', short: 'Feels more like the Warehouse', label: 'Which look feels more like the Warehouse?', opts: ['Look A · The Warehouse', 'Look B · Every Saturday', 'A mix of both', 'Not sure yet']},
@@ -214,7 +229,13 @@ window.HDW = {
       {id: 'change', type: 'multi', short: 'Would change', label: 'What would you change?', hint: 'Pick any', opts: ['Nothing', 'The words', 'The photos', 'The order of the slides'], other: true},
       {id: 'donate', type: 'single', short: 'Donation link', label: 'Do you have a link where people can donate online?', opts: [{label: 'Yes, here it is', ask: 'Paste the donation link'}, 'Not yet', 'I’ll send it later']}
     ]},
-    facts: {title: '6. Details we need', short: 'Details', heading: 'Quick taps', qs: [
+    logo: {title: '6. Your new logo', short: 'Logo', qs: [
+      {id: 'overall', type: 'single', short: 'Overall', label: 'Your overall feeling about the new logo', opts: ['Love it', 'Good, with small changes', 'Not quite right yet']},
+      {id: 'retire', type: 'single', short: 'Retire current logo', label: 'Is it OK to retire the current two-dancers logo?', opts: ['Yes', {label: 'Keep something from it', ask: 'What should we keep?'}, 'Not yet']},
+      {id: 'tagline', type: 'single', short: 'Tagline', label: 'Keep the line “Where Harlem Meets Dance”?', opts: ['Yes', {label: 'Change it', ask: 'What should it say?'}]},
+      {id: 'change', type: 'multi', short: 'Would change', label: 'What would you change?', hint: 'Pick any', opts: ['Nothing', 'More playful', 'Simpler', 'Show a dancer more clearly', 'Different colors'], other: true}
+    ]},
+    facts: {title: '7. Details we need', short: 'Details', heading: 'Quick taps', qs: [
       {id: 'classes', type: 'single', short: 'Classes and ages', label: 'Is this right? Every Saturday, ages 2½ to teens: ballet, tap, hip-hop, African dance and creative dance.', opts: ['All correct', {label: 'Something’s wrong', ask: 'What should it say?'}]},
       {id: 'contact', type: 'single', short: 'Contact details', label: 'Is this right? 929-358-5330 · 6 Edgecombe Ave, New York, NY 10030 · www.theharlemdancerswarehouse.org', opts: ['All correct', {label: 'Something’s wrong', ask: 'What should it say?'}]},
       {id: 'dec', type: 'single', short: 'December enrollment line', label: '“Enrollment open through December” is on the promo video and Style 2 images. In January it will be out of date.', opts: ['Keep it for now', {label: 'Use a different date', ask: 'What date?'}, 'Take it off']},

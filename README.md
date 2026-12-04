@@ -37,6 +37,7 @@ marketing/
   masters/         Final deliverables. AI-kids promo (30s, 9x16 and 16x9), "Meet Ms. Faye" (45s), posters, carousel, giving post
   audio/           Voiceover and music stems plus the mix script for "Meet Ms. Faye"
   review-hub/      The deployed hdw-promo site, with its feedback system (feedback.js), share pages and web-size media
+brand/             Logo masters (SVG + PNG) for both looks, plus the generator scripts and fonts. See docs/BRAND.md
 assets/            Faye's archival photos, QR codes (qr.png -> /classes, the primary; qr_home.png -> homepage), poll thumbnails
 docs/              Decisions, deploy runbook, open items, admin-backend scope, social-feed plan
 ```
@@ -56,6 +57,6 @@ docs/              Decisions, deploy runbook, open items, admin-backend scope, s
   - Rhoden leans toward A.
   - B probably has more appeal for parents.
   - A WhatsApp poll is testing each look's strengths and watch-outs.
-- **Logos:** a proper icon and wordmark for both looks is the next design sprint. The current production logo is being replaced.
+- **Logos:** done Dec 4, 2026, and waiting on Faye's approval. The “This way up” mark has a dialect for each look; see `docs/BRAND.md` and https://hdw-promo.pages.dev/logo/. Both concept sites already use it.
 - **Next big builds:** an admin backend (`docs/ADMIN_BACKEND_SCOPE.md`) and an optional live Instagram feed (`docs/SOCIAL_FEED.md`).
 - **Detailed task tracking** lives in Plane, project `HDW` (workspace `cariclub`, project id `e95bf410-cd39-4f0f-96b9-d5c75bf8aecf`). Seven modules group the work, the "waiting: Faye" and "waiting: Rhoden" labels mark blockers, and pages 00 to 05 mirror these docs. Rules, constraints and rationale live in `docs/DECISIONS.md`. Read that before changing anything that involves photos of children.

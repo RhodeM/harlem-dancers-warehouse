@@ -22,7 +22,7 @@
 - **GitHub:** create the empty private repo `harlem-dancers-warehouse` so this code can live there. The connected GitHub integration isn't allowed to create repos.
 
 ## Next sprints
-1. Logo: get Faye's approval (hub section 6, or /logo/). Then re-render the posters, end cards and social posts with the new mark.
+1. Logo v2 (Sprint 6): soul brief, 3+ territories, safeguarding red-team, Rhoden approves, then Faye. Only after that, re-render posters, end cards and social posts.
 2. Choose the design direction, then consolidate into one site.
 3. Admin backend phase 1 (see `ADMIN_BACKEND_SCOPE.md`).
 4. Instagram feed Worker (see `SOCIAL_FEED.md`).

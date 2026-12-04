@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="generator" content="Square Online">
+    <link rel="shortcut icon" type="image/x-icon" href="/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/favicon.png">
+    <link rel="preload" href="https://cdn3.editmysite.com/app/website/css/site.651ac254109647ee1790.css" as="style">
+
+    <style>
+        .loading-view {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .loading-container {
+            width: 62px;
+            height: 54px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 12px;
+        }
+
+        @media (min-width: 840px) {
+            .loading-container {
+                width: 72px;
+                height: 54px;
+                grid-gap: 12px;
+            }
+        }
+
+        .dot-container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(#dc383820, #dc3838);
+            /* Base64 encoded simple circle SVG /resources/assets/js/prime/src/site/components/ui/circle.svg */
+            mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDIgMiI+Cgk8Y2lyY2xlIHI9IjEiLz4KPC9zdmc+Cg==');
+            -webkit-mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDIgMiI+Cgk8Y2lyY2xlIHI9IjEiLz4KPC9zdmc+Cg==');
+            mask-repeat: no-repeat;
+            -webkit-mask-repeat: no-repeat;
+            mask-size: 100% auto;
+            -webkit-mask-size: 100% auto;
+            mask-position: bottom;
+            -webkit-mask-position: bottom;
+            animation: loading-view-movement;
+            animation-delay: 0s;
+            animation-duration: 3750ms;
+            animation-iteration-count: infinite;
+            animation-timing-function: cubic-bezier(0.8, 0, 0.8, 1);
+        }
+
+        .dot-container:nth-of-type(2) {
+            animation-delay: 130ms;
+        }
+
+        .dot-container:nth-of-type(3) {
+            animation-delay: 260ms;
+        }
+
+        @keyframes loading-view-movement {
+            /* up and down for 3s, stop for 750ms */
+            0%, 27%, 54% {
+                mask-position: bottom;
+                -webkit-mask-position: bottom;
+            }
+
+            14%, 41%, 68% {
+                mask-position: top;
+                -webkit-mask-position: top;
+            }
+
+            27%, 54%, 81%, 100% {
+                mask-position: bottom;
+                -webkit-mask-position: bottom;
+            }
+        }
+    </style>
+
+            <link rel="manifest" href="/manifest.webmanifest">
+            <meta name="apple-mobile-web-app-capable" content="yes">
+            <meta name="apple-mobile-web-app-status-bar-style" content="default">
+            <meta name='apple-mobile-web-app-title' content='Where Harlem Meets Dance!'>
+            <meta name='theme-color' content='#dc3838'>
+            <meta name='msapplication-TileColor' content='#dc3838'>
+            <link rel='apple-touch-icon' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/icon_180x180_ios_Mjg4OT.png?width=180'>
+            <meta name='msapplication-TileImage' content='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/icon_180x180_ios_Mjg4OT.png?width=144'>
+            <link rel='apple-touch-icon' sizes='120x120' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/icon_180x180_ios_Mjg4OT.png?width=120'>
+            <link rel='apple-touch-icon' sizes='152x152' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/icon_180x180_ios_Mjg4OT.png?width=152'>
+            <link rel='apple-touch-icon' sizes='167x167' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/icon_180x180_ios_Mjg4OT.png?width=167'>
+            <link rel='apple-touch-icon' sizes='180x180' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/icon_180x180_ios_Mjg4OT.png?width=180'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=750&height=1334&fit=crop' media='(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1242&height=2208&fit=crop' media='(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1125&height=2436&fit=crop' media='(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=828&height=1792&fit=crop' media='(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1242&height=2688&fit=crop' media='(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1170&height=2532&fit=crop' media='(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1284&height=2778&fit=crop' media='(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1536&height=2048&fit=crop' media='(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1620&height=2160&fit=crop' media='(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1668&height=2224&fit=crop' media='(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=1668&height=2388&fit=crop' media='(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d/splash_2048x4435_OTA1OD.jpg?width=2048&height=2732&fit=crop' media='(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)'>
+    
+                        
+            
+    
+    
+    
+        <script defer src="https://cdn3.editmysite.com/app/checkout/assets/checkout/system.c3b89b0b94f4ef0671b1.js" data-cookieconsent="ignore"></script>
+    
+    
+        <script type="systemjs-importmap" src="https://cdn3.editmysite.com/app/checkout/assets/checkout/imports.en.c40373391bdd034f.js" data-cookieconsent="ignore"></script>
+    
+    
+            <script type="systemjs-importmap" src="https://cdn3.editmysite.com/app/checkout/assets/checkout/locale-imports-map.bf607d44fabaceb6.json" data-cookieconsent="ignore"></script>
+    
+    
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/runtime.4f5d92566b13f9ea464a.js" data-cookieconsent="ignore"></script>
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/vue-modules.4a41b3ba298bf4563d97.js" data-cookieconsent="ignore"></script>
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/languages/en.13c786909f319f6e4cca.js" data-cookieconsent="ignore"></script>
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/site.a8dfd0bf4ae2c329cdbc.js" data-cookieconsent="ignore"></script>
+
+    
+    <meta property="og:type" content="website" />
+    
+    <script data-cookieconsent="ignore">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+
+            
+    
+    <!--square-online-feature-flags-->
+<script type="application/javascript" data-cookieconsent="ignore" data-role="square-online-featureflags">
+    window.__DYNAMIC_BOOTSTRAP__ ??= {};
+
+    Object.assign(window.__DYNAMIC_BOOTSTRAP__, {
+        featureFlags: {"ecom.website.deprecated-layouts":false,"marketing-enable-drive-repeat-purchase-campaign":true,"ecom.website.facebook-food":true,"ecom.website.theme-export":false,"ecom.website.chamber-via-fastly":true,"ecom.square-online-published-catalog-cache-version":"2026-03-25","ecom.checkout.open_tabs":true,"ecom.website.photo-reviews":true,"ecom.checkout.cmi-sentry-integration":true,"ecom-checkout-cloudflare-challenge-recovery":true,"ecom.checkout.cmi.bootstrap-tracking-snowplow":true,"ecom.checkout.cmi.bootstrap-tracking-ga":true,"ecom.website.order-confirmation-page.website-redirect":true,"ecom-neighborhoods-order-confirmation-banner":true,"ecom.checkout.cmi.locale-view-splitting":true,"ecom.checkout.open_tabs_gc_coupon":true,"ecom.cmi-cart":true,"ecom.checkout.cmi.theme-fonts":false,"ecom-fulfillment-api-v-2":false,"ecom.omnichannel-discounts-frontend":true,"ecom.omnichannel-discounts-category-api":false,"ecom-improved-tipping-experience":true,"ecom.splash.loyalty":true,"ecom.website.published-site.datadog-rum":true,"ecom.website.editor.datadog-rum":true,"ecom-website-published-site-datadog-rum-bot-filter":true,"ecom-use-tracking-inventory":false,"ecom.image-controls.width-fix":true,"ecom.gradient-backgrounds":true,"ecom.website.form-fraud-blocking":true,"ecom.website.form-fraud-auto-ban":true,"ecom.website.code-editor":false,"ecom.shopping.pdp-layouts-m1":true,"ecom.chamber.subscriptions":true,"ecom.tuba.subscriptions-paid-shipping-rates":true,"ecom-cko-enhanced-logging":true,"ecom-cko-unified-logging":true,"ecom.shopping.so-coupons-sunset-integrations":true,"ecom.order-online-text-layouts":true,"ecom.appointment-improvements":true,"ecom.appointment-improvements-m2":true,"ecom.tuba.committed-inventory-m1":true,"ecom.splash-improvements":true,"ecom-themes-onboarding":true,"ecom.shopping.featured-categories-paid-layouts":true,"ecom.website.ai-text.short-form":true,"ecom.website.ai-text.long-form":true,"ecom.website.metered-request.override":false,"ecom.can_use_cart_sharing":true,"ecom.website.ai.editor-prototype":false,"ecom.website.ai.page-seo":false,"ecom.appointment-direct-booking":true,"ecom-service-cutover-fe-request-augmentations":true,"ecom.catalog.so-item-library-deprecation-3":true,"ecom.kiosk-photo-card":true,"ecom.website.system-page.cart":false,"ecom-enable-kiosk-large-catalog-layout":false,"ecom-hide-instagram":true,"ecom-hide-instagram-on-published-sites":false,"ecom-enable-kiosk-item-preloading":true,"ecom-brand-api-sync":true,"ecom.service-cutover.enable-tuba-traffic":true,"ecom-show-order-online":true,"websdk-use-new-afterpay-buttons":true,"ecom-checkout-should-check-is-decouple-checkout":true,"ecom-prime-use-store-info-v29":true,"ecom-checkout-force-pci-compliance":false,"ecom-website-hide-food-beverage-themes":false,"ecom-website-fix-dine-in-location-selection":true,"ecom-combo-slot-include-hidden-items":false,"ecom-website-fix-mixed-menu-group-tiles":false},
+    });
+</script>
+<!--end-square-online-feature-flags-->
+
+    <script type="application/javascript" data-cookieconsent="ignore">
+        window.__BOOTSTRAP_STATE__ = {"cmsContentDraftId":null,"siteData":{"site":{"id":"f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d","properties":{"classicSiteID":"759308826202720907","catalogSiteId":"759308826202720907","selectedVertical":"other","verticalV4":"salon-barbershop","language":"en","squareMerchantId":"MLRJETBEFSDPS","siteCatalogVersion":"97c2a5b1-ace4-4722-818f-26c30a2a5a35","appSiteCartNativePayControlGroup":false,"appSiteCartNativePayTestGroup":false,"isKioskSite":false,"squareSyncUserId":"f167cf44-abaa-4064-944a-efeba52ad19c","isServiceCutoverEnabled":true,"skippedItemSync":false,"migratedSquareOnlineSiteToMenus":false,"onboarded":{"guidance":{"version":"1","complete":true,"welcomeComplete":true,"instagramMiniSiteTipDismissed":true,"ostEditSitePreviewTipDismissed":false,"guidanceMobileTrafficDismissedCount":3},"isSiteDesignOnboarded":true,"isAdcAnnouncementDismissed":true,"isScrollingTextTipDismissed":true,"isVideoBannerAnnouncementDismissed":true,"isScrollingTextAnnouncementDismissed":true,"isCustomizationDiscoverabilityDismissed":true},"publishedAt":1793982222,"completedFtux":{"APPOINTMENTS_SET_UP":true},"site_versions":{"editor":{"v0":"f5a7b3b0-dd5b-11ed-96e2-2b4f606ec660","v1":"5c872190-dd62-11ed-b600-73c5770e9291","v2":"5c8e5000-dd62-11ed-a129-0526eb7ce187","v3":"5c935fb0-dd62-11ed-88d2-2d15a5d732b2","v4":"5c99e590-dd62-11ed-bb92-b17117766e45","v5":"5ca0cb40-dd62-11ed-b0c9-f31100531692","v6":"5ca64de0-dd62-11ed-9466-b91dcf8e33b2","v7":"fdf41db0-2b23-11ee-84a3-8dc2b460b67c","v8":"4b07cde0-695c-11ee-a467-514b21fa01d4"},"published":{"v6":"a58efa40-df0c-11ed-83da-8d1de0486635","v7":"e8b1e7d0-6714-11ee-9a7a-7fab859c5aa1","v8":"e910ac80-6714-11ee-8399-091ca50f1403"}},"websiteNotices":{"siteSettingsTrial":true},"siteIconSettings":{"updatedAt":1727967000,"splash_images":{"config":{"size":"2048","radius":0,"fontPath":"\/var\/www\/public\/static\/fonts\/Goblin One\/goblin-one-v22-latin-regular.woff","iconType":"free","imageUrl":null,"language":"en","siteTitle":"Where Harlem Meets Dance!","customColor":"#dc3838","primaryColor":"#dc3838","contrastColor":"#ffffff"},"2048x4435":"\/uploads\/b\/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d\/splash_2048x4435_OTA1OD.jpg"},"ios_icon_images":{"config":{"size":"180","radius":0,"fontPath":"\/var\/www\/public\/static\/fonts\/Goblin One\/goblin-one-v22-latin-regular.woff","iconType":"free","imageUrl":null,"language":"en","siteTitle":"Where Harlem Meets Dance!","customColor":"#dc3838","primaryColor":"#dc3838","contrastColor":"#ffffff"},"180x180":"\/uploads\/b\/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d\/icon_180x180_ios_Mjg4OT.png"},"android_icon_images":{"config":{"size":"512","radius":256,"fontPath":"\/var\/www\/public\/static\/fonts\/Goblin One\/goblin-one-v22-latin-regular.woff","iconType":"free","imageUrl":null,"language":"en","siteTitle":"Where Harlem Meets Dance!","customColor":"#dc3838","primaryColor":"#dc3838","contrastColor":"#ffffff"},"512x512":"\/uploads\/b\/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d\/icon_512x512_android_MjA2Nj.png"}},"selectedDeviceView":"desktop","manageQrCodeClicked":true,"order_fulfillment_guides":"neither","siteCountry":"US","domain":{"custom_domain":"www.theharlemdancerswarehouse.org","subdomain":"theharlemdancerswarehouse.square.site","site_id":759308826202720907}}},"pagesMeta":[{"id":"6e83fd40-d9fe-11f1-8b16-d3fb269a6266","name":"About","route":"about","title":"About","featureType":null,"description":"","hidden":false},{"id":"6e84a300-d9fe-11f1-bc45-9721e8a92f40","name":"Classes","route":"classes","title":"Classes","featureType":null,"description":"","hidden":false},{"id":"6e850d50-d9fe-11f1-8550-a57d2d089606","name":"Contact Us","route":"contact-us","title":"Contact Us","featureType":null,"description":"","hidden":false},{"id":"6e856de0-d9fe-11f1-859c-5b7511df1dc5","name":"Daycare Creative Dance Program","route":"daycare-program","title":"Daycare Creative Dance Program","featureType":null,"description":"","hidden":false},{"id":"6e85c960-d9fe-11f1-8e3c-b55fe65eebe2","name":"Gallery","route":"gallery","title":"Gallery","featureType":null,"description":"","hidden":false},{"id":"6e864050-d9fe-11f1-80ca-05430f7a4bda","name":"Home","route":"home","title":"Home","featureType":null,"description":"","hidden":false}],"customPagesMeta":[],"artifactsMeta":[],"snapshot":{"id":"6e8322b0-d9fe-11f1-a189-db6a473eb458","site_id":"f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d","properties":{"seo":{"page":{"6e83fd40-d9fe-11f1-8b16-d3fb269a6266":{"title":"About","description":""},"6e84a300-d9fe-11f1-bc45-9721e8a92f40":{"title":"Classes","description":""},"6e856de0-d9fe-11f1-859c-5b7511df1dc5":{"title":"Daycare Creative Dance Program","description":""},"6e864050-d9fe-11f1-80ca-05430f7a4bda":{"title":"The Harlem Dancer\u0027s Warehouse homepage","description":"The website of The Harlem Dancer\u0027s Warehouse. New York City dance classes for children + adults, from tiny tots to seniors."}}},"logo":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/The%20Harlem%20Dancer%27s%20Warehouse%2C%20Inc.%202%20dancers%20logo%20-%20final_1691521336.png","color":{"primaryColor":"#dc3838","colorProfiles":[{"id":"custom-profile","link":"--primary-color","label":"--color-secondary-minimal-red-VCroYf","title":"--color-secondary-minimal-red-VCroYf","paragraph":"--color-secondary-minimal-red-VCroYf","buttonOutline":"--primary-color","buttonFilledBg":"--primary-color","colorProfileId":"custom-profile","buttonFilledText":"--primary-contrast-color"},{"id":"primary-muted-bold","background":"--gray-light-one"}],"secondaryColors":[{"id":"--color-secondary-minimal-red-VCroYf","value":"#141414"}],"siteColorProfile":"primary-muted-bold"},"fonts":{"fontSize":{"scale":1.13,"baseSize":14}},"title":"Where Harlem Meets Dance!","shapes":{"cardBorderRadius":"4px","imageBorderRadius":"0px","buttonBorderRadius":"8px","defaultBorderRadius":"8px"},"social":[{"icon":"email","user":"info@theharlemdancerswarehouse.org","selected":true},{"icon":"facebook","user":"thedancerswarehouseinc","selected":true},{"icon":"instagram","user":"theharlemdancerswarehouse","selected":true},{"icon":"linkedin","user":"","selected":false},{"icon":"pinterest","user":"","selected":false},{"icon":"snapchat","user":"","selected":false},{"icon":"tiktok","user":"","selected":false},{"icon":"twitter","user":"","selected":false},{"icon":"vimeo","user":"","selected":false},{"icon":"yelp","user":"","selected":false},{"icon":"youtube","user":"","selected":false}],"favicon":"\/uploads\/b\/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d\/favicon.png","fontset":{"name":"sqmarket","version":"0.1.0","overrides":{}},"spacing":{},"fontPair":{"id":"goblin-one--BioRhyme"},"homepage":{"type":"page","typeID":"6e864050-d9fe-11f1-80ca-05430f7a4bda"},"routeMap":{"":"6e864050-d9fe-11f1-80ca-05430f7a4bda","home":"6e864050-d9fe-11f1-80ca-05430f7a4bda","about":"6e83fd40-d9fe-11f1-8b16-d3fb269a6266","classes":"6e84a300-d9fe-11f1-bc45-9721e8a92f40","gallery":"6e85c960-d9fe-11f1-8e3c-b55fe65eebe2","contact-us":"6e850d50-d9fe-11f1-8550-a57d2d089606","daycare-program":"6e856de0-d9fe-11f1-859c-5b7511df1dc5"},"styleset":{"name":"square","version":"0.1.0"},"framework":{"name":"birdseye","version":"0.1.0"},"onboarded":false,"openGraph":{"page":{"6e83fd40-d9fe-11f1-8b16-d3fb269a6266":{"title":"About","description":""},"6e84a300-d9fe-11f1-bc45-9721e8a92f40":{"title":"Classes","description":""},"6e856de0-d9fe-11f1-859c-5b7511df1dc5":{"title":"Daycare Creative Dance Program","description":""},"6e864050-d9fe-11f1-80ca-05430f7a4bda":{"image":"\/uploads\/b\/f510d8a0-dd5b-11ed-88a7-5d2ff799ce9d\/The%20Harlem%20Dancer\u0027s%20Warehouse,%20Inc.%202%20dancers%20logo.png","title":"The Harlem Dancer\u0027s Warehouse homepage","description":"The website of The Harlem Dancer\u0027s Warehouse. New York City dance classes for children + adults, from tiny tots to seniors."}}},"redirects":{"daycare-creative-dance-program":{"type":"page","typeID":"6e856de0-d9fe-11f1-859c-5b7511df1dc5"}},"blocksMeta":{"0bbba531-5d92-11ef-a7be-cd7a9ad47ba0":"Hwsvtd","10df5141-619b-11ee-9c12-67c4d674133f":"tlXvpP","158ed580-362b-11ee-81d9-57cf20abf52d":"MSCkNU","504dd891-89aa-11f0-b8de-0185acb9af4c":"MpuhXJ","559a4010-362b-11ee-81d9-57cf20abf52d":"nIJvuU","57ad68a0-362b-11ee-81d9-57cf20abf52d":"VCOHgk","61b15aa1-0c64-11ee-b705-15ffc70310de":"qHpAna","64bc3641-a183-11f1-88e5-6b7b04cdfa08":"GfIpjA","6b92f4c0-0c64-11ee-b705-15ffc70310de":"txAKhi","72d8f2d1-6c53-11ee-a538-bfb2895c5142":"TJPWje","99b05270-8ab1-11f1-b94f-dd317706e370":"wtrjLW","aa159e01-3649-11ee-ba9b-c12f8a47ae3e":"fMlBUN","be168b51-dd64-11ed-8f25-059a05fde12c":"EWjulM","be4f9cb1-dd64-11ed-8f25-059a05fde12c":"dHkSMT","c1b53ae1-a188-11f1-8b1a-532738e07758":"KnzebD","d1c4e1b0-363d-11ee-94b6-c91738f2844b":"oWfCJy","d87008f0-363d-11ee-94b6-c91738f2844b":"jgAIBf","e262fca1-3647-11ee-ba9b-c12f8a47ae3e":"pYJFCa","e432f911-5e04-11ee-b925-3d8af97bb8f8":"bFrKdJ","ecadda61-dd67-11ed-8b36-b373917f5786":"Gmirto","ecefec71-dd67-11ed-8b36-b373917f5786":"buHWhe","eefbfe31-dd69-11ed-8b36-b373917f5786":"jBRpdr","ef8102f1-b039-11f1-a59b-a1a97f78b937":"QSlyoU","f2b0b6e1-dd6b-11ed-8b36-b373917f5786":"GTLhgo","f2e73031-dd6b-11ed-8b36-b373917f5786":"WoOjDn","f5aa1400-dd5b-11ed-8067-a7d62680f187":"wAtPJE","f5aa1401-dd5b-11ed-8067-a7d62680f187":"hLsyrj","f5aa1402-dd5b-11ed-8067-a7d62680f187":"OphZVI","f5aa3b10-dd5b-11ed-8067-a7d62680f187":"FBASnj","f5aa3b11-dd5b-11ed-8067-a7d62680f187":"XKlrTA","f6498851-dd5b-11ed-8067-a7d62680f187":"YhRwCD"},"footerLogo":"","headerLogo":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/The%20Harlem%20Dancer%27s%20Warehouse%2C%20Inc.%202%20dancers%20logo%20-%20final_1691521336.png","navigation":[{"link":{"page":{"pageID":"6e83fd40-d9fe-11f1-8b16-d3fb269a6266"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"6e84a300-d9fe-11f1-bc45-9721e8a92f40"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"6e85c960-d9fe-11f1-8e3c-b55fe65eebe2"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"6e850d50-d9fe-11f1-8550-a57d2d089606"}},"type":"page","children":[],"expanded":true}],"textStyles":{"body":{"url":null,"fontId":"biorhyme","weight":"400","fontName":"BioRhyme","provider":"google","fontFormat":null},"label":{"url":null,"fontId":"biorhyme","weight":"400","fontName":"BioRhyme","provider":"google","fontFormat":null},"title":{"url":null,"fontId":"goblin-one","weight":"400","fontName":"Goblin One","provider":"google","fontFormat":null},"headline":{"url":null,"fontId":"goblin-one","weight":"400","fontName":"Goblin One","provider":"google","fontFormat":null}},"buttonstyle":"squared","customFonts":[],"featuresets":[],"themePreset":{"id":"minimal-red","savedAt":1681762303226},"contentAreas":{"cart":{"id":"f5c31a4e-dd5b-11ed-8067-a7d62680f187","hidden":false,"content":{"id":"f5aa3b10-dd5b-11ed-8067-a7d62680f187","type":"block","layout":"cart-1","purpose":"cart@^1.3.6","elements":[{"id":"f5c31a48-dd5b-11ed-8067-a7d62680f187","purpose":"text","properties":{}}],"properties":{"shortID":"FBASnj"}}},"footer":{"id":"f61dbd64-dd5b-11ed-8067-a7d62680f187","hidden":false,"content":{"id":"f5aa1400-dd5b-11ed-8067-a7d62680f187","type":"block","hidden":false,"layout":"footer-7","purpose":"footer","elements":[{"id":"f61dbd60-dd5b-11ed-8067-a7d62680f187","purpose":"logo","properties":{"name":"20240928_115608.jpg","type":"logo-image-override","scale":100,"hidden":false,"fontSize":"small","original":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/20240928_115608_1727966632.jpg","cropOptions":null,"logoDimensions":{"width":2356,"height":1848}}},{"id":"f61dbd61-dd5b-11ed-8067-a7d62680f187","purpose":"text","properties":{"hidden":true}},{"id":"f61dbd62-dd5b-11ed-8067-a7d62680f187","purpose":"social","properties":{"hidden":true}},{"id":"f61d9653-dd5b-11ed-8067-a7d62680f187","purpose":"cookie-management-settings","properties":{}},{"id":"f61dbd63-dd5b-11ed-8067-a7d62680f187","purpose":"newsletter","properties":{"name":"Newsletter Subscription","type":"subscription","button":{"presetStyle":"primary"},"fields":[{"id":"f5c31a4a-dd5b-11ed-8067-a7d62680f187","type":"action-input","label":"","required":true,"properties":{},"instructions":""}],"hidden":true,"schema":{"id":"813f36c0-dd71-11ed-a758-713336aa6a8e","hash":"4cd585ff64ca5eb3e26f05051e947468"},"confirmation":"Thank you for subscribing to our newsletter!"}}],"properties":{"shortID":"wAtPJE","textAlign":"","background":{"type":"default","image":null},"navigation":{"hidden":true},"colorProfile":"","paymentMethods":{"hidden":true},"newsletterTitle":{"hidden":true,"content":{"quill":{"ops":[{"insert":"Sign up for our newsletter!\n"}]}}}}}},"header":{"id":"f5c31a4c-dd5b-11ed-8067-a7d62680f187","hidden":false,"content":{"id":"f5aa1401-dd5b-11ed-8067-a7d62680f187","type":"block","hidden":false,"layout":"header-6","purpose":"header","elements":[{"id":"f5c31a40-dd5b-11ed-8067-a7d62680f187","purpose":"logo","properties":{"name":"The Harlem Dancer\u0027s Wa...nal.png","type":"title","scale":100,"fontSize":"large","original":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/The%20Harlem%20Dancer%27s%20Warehouse%2C%20Inc.%202%20dancers%20logo%20-%20final_1691521336.png","cropOptions":null,"logoDimensions":{"width":1000,"height":1000}}},{"id":"f5c31a41-dd5b-11ed-8067-a7d62680f187","purpose":"social","properties":{}},{"id":"f5c31a42-dd5b-11ed-8067-a7d62680f187","purpose":"navigation","properties":{"config":{},"hidden":false,"uppercase":true}},{"id":"f5c31a43-dd5b-11ed-8067-a7d62680f187","purpose":"hamburger","properties":{}},{"id":"f5c31a44-dd5b-11ed-8067-a7d62680f187","purpose":"cart","properties":{"hidden":false}}],"properties":{"shortID":"hLsyrj","textAlign":"","background":{"type":"image","image":{"size":{},"shape":{},"width":540,"height":302,"isDark":true,"source":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/Harlem%20Dancer%27s%20Warehouse%2C%20Inc.%20logo%20-%20cropped_1691533029.png","original":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/Harlem%20Dancer%27s%20Warehouse%2C%20Inc.%20logo%20-%20cropped_1691533029.png","imageType":"background","sourceSet":{},"attribution":{}}},"actionButton":{"link":{"tab":true,"link":{"external":"https:\/\/www.zeffy.com\/embed\/donation-form\/inspiring-harlems-youth-through-dance-discipline-and-opportunity?modal=true","squareAppointment":{"locationId":"11eddd5ad248828ca7d7ac1f6bbba828"}},"type":"external"},"label":"DONATE NOW\n","hidden":true,"presetColor":"--primary-color","presetStyle":"primary"},"colorProfile":"primary-dark-bold","headerScroll":"scrollup","disableSearch":false}}},"navMobile":{"id":"f5c31a4d-dd5b-11ed-8067-a7d62680f187","hidden":false,"content":{"id":"f5aa1402-dd5b-11ed-8067-a7d62680f187","type":"block","layout":"navigation-mobile","purpose":"nav-mobile@^1.2.1","elements":[{"id":"f5c31a45-dd5b-11ed-8067-a7d62680f187","purpose":"navigation","properties":{}},{"id":"f5c31a46-dd5b-11ed-8067-a7d62680f187","purpose":"close","properties":{}},{"id":"f5c31a47-dd5b-11ed-8067-a7d62680f187","purpose":"social","properties":{}}],"properties":{"shortID":"OphZVI"}}},"freeFooter":{"id":"f5c31a4f-dd5b-11ed-8067-a7d62680f187","hidden":false,"content":{"id":"f5aa3b11-dd5b-11ed-8067-a7d62680f187","type":"block","layout":"free-footer-1","purpose":"free-footer@^1.0.0","elements":[],"properties":{"shortID":"XKlrTA"}}}},"pageOverrides":{},"pageTemplates":{"product":"6e88b6e0-d9fe-11f1-a2bb-5b64b9b6068a","shopAll":"6e881c50-d9fe-11f1-a3aa-8957f494c649","category":"6e881c50-d9fe-11f1-a3aa-8957f494c649","leaveReview":"6e8886b0-d9fe-11f1-a444-cb8cd3a20c3a","orderOnline":"6e87e250-d9fe-11f1-a25a-070641e132c4","instagramFeed":"6e8853f0-d9fe-11f1-b083-6b607ac8f904","searchResults":"6e881c50-d9fe-11f1-a3aa-8957f494c649"},"fontFamilyHistory":{"body":["roboto-slab","taviraj","questrial"],"label":["roboto-slab","taviraj","questrial"],"title":["gorditas","vampiro-one","lemon"],"headline":["gorditas","vampiro-one","lemon"]}},"version":8},"user":{"id":145460754,"properties":{"isSquareSyncUser":true,"country":"US"}},"billingFeatures":{"billingFeatures":{"embed_restricted_widgets":false,"com_gifting":false,"com_authorizenet_payment":false,"com_digital_products":true,"com_coupons":true,"com_product_reviews":false,"com_product_limit":-1,"popup_announcement":true,"popup_coupons":false,"popup_lead_capture":true,"community_support":true,"free_ssl_security":true,"custom_domain_connection":false,"advanced_site_stats":false,"password_protection":false,"video_backgrounds":false,"hd_video_and_audio":false,"membership_registration":false,"membership_settings":false,"online_store":true,"accept_paypal_payments":false,"product_badges":true,"product_modifiers":true,"in_store_pickup":true,"shipping_calculator":true,"chat_and_email_support":true,"phone_support":true,"priority_support":false,"advanced_ecommerce_stats":false,"seo":true,"unlimited_storage":false,"members":0,"abandoned_cart_emails":false,"integrated_shipping_labels":true,"tax_calculator":true,"no_weebly_ads":false,"site_search":false,"product_search":true,"square_gift_cards":true,"inventory_management":true,"integrated_facebook_ads":false,"real_time_shipping_calculator":false,"age_confirmation":true,"square_processing_rate_id":"ECOM_SOS_FREE","square_processing_rate_display":{"USD":[{"percent":"3.3","flat":30,"type":"all"}],"AUD":[{"percent":"2.2","flat":0,"type":"all"}],"CAD":[{"percent":"2.8","flat":30,"type":"all"}],"EUR":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.9","flat":25,"type":"non-eu"}],"GBP":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.5","flat":25,"type":"non-eu"}],"JPY":[{"percent":"3.6","flat":0,"type":"non-jcb"},{"percent":"3.6","flat":0,"type":"jcb"}]},"favicon_customization":true,"site_code_customization":false,"instagram_feed_tagging":true,"quick_shop":true,"scheduleEnabled":false,"smartGroupsEnabled":false,"socialAdsEnabled":true,"lifetimeEmails":2,"emailsPerMonth":2,"recipientsPerEmail":500,"recipientsPerMonth":1000,"automations":0,"automatedRecipientsPerMonth":0,"enabledLeadFormTypes":["popup"],"allowsPurchasingCredits":false,"insights_overview":false,"insights_sales":false,"insights_products":false,"custom_fonts":false,"com_shipping_settings":true,"com_manage_gift_cards":true,"com_create_shipping_label_discount":true,"customer_accounts":true,"com_stripe_payment":false,"com_product_sync":true,"com_product_variant_limit":-1,"com_shipping_labels_tier":"weebly_cpp_tier","com_transaction_fee":"0.00","form_file_upload":false,"product_scheduled_actions":false,"custom_site_icon":true,"video_uploading":0,"buyer_customer_accounts":false,"personalized_order_screen":false,"personalized_recommendations":false,"easy_reordering":false,"self_serve_ordering":false,"ecom_preorders":false,"order_text_alerts":false,"time_based_categories":true,"advanced_order_limits":false,"modifier_images":false,"free_fulfillment_meter":false,"spd_fees_amount":0,"twenty_four_seven_support":false,"advanced_design_controls":false,"order_item_quantity_limit":false,"stock_media":false,"so_buyer_subscriptions":false,"item_badge_customization":false,"shop_all_item_layouts":false,"icon_sets":false,"banner_slides":false,"priority_phone_support":false,"pdp_layouts":false,"full_height_banners":false,"scrolling_text":false,"featured_item_layouts":false,"mega_menu":false,"appts_customization":false,"premium_text_image_layout":false,"featured_category_layouts":false,"ai_generated_content":false,"image_shapes":false,"group_ordering":false,"inventory_bundles":false,"com_square_transaction_best_discount":false},"isTrial":false},"siteFeatures":{"embed_restricted_widgets":false,"com_gifting":false,"com_authorizenet_payment":false,"com_digital_products":true,"com_coupons":true,"com_product_reviews":false,"com_product_limit":-1,"popup_announcement":true,"popup_coupons":false,"popup_lead_capture":true,"community_support":true,"free_ssl_security":true,"custom_domain_connection":false,"advanced_site_stats":false,"password_protection":false,"video_backgrounds":false,"hd_video_and_audio":false,"membership_registration":false,"membership_settings":false,"online_store":true,"accept_paypal_payments":false,"product_badges":true,"product_modifiers":true,"in_store_pickup":true,"shipping_calculator":true,"chat_and_email_support":true,"phone_support":true,"priority_support":false,"advanced_ecommerce_stats":false,"seo":true,"unlimited_storage":false,"members":0,"abandoned_cart_emails":false,"integrated_shipping_labels":true,"tax_calculator":true,"no_weebly_ads":false,"site_search":false,"product_search":true,"square_gift_cards":true,"inventory_management":true,"integrated_facebook_ads":false,"real_time_shipping_calculator":false,"age_confirmation":true,"square_processing_rate_id":"ECOM_SOS_FREE","square_processing_rate_display":{"USD":[{"percent":"3.3","flat":30,"type":"all"}],"AUD":[{"percent":"2.2","flat":0,"type":"all"}],"CAD":[{"percent":"2.8","flat":30,"type":"all"}],"EUR":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.9","flat":25,"type":"non-eu"}],"GBP":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.5","flat":25,"type":"non-eu"}],"JPY":[{"percent":"3.6","flat":0,"type":"non-jcb"},{"percent":"3.6","flat":0,"type":"jcb"}]},"favicon_customization":true,"site_code_customization":false,"instagram_feed_tagging":true,"quick_shop":true,"scheduleEnabled":false,"smartGroupsEnabled":false,"socialAdsEnabled":true,"lifetimeEmails":2,"emailsPerMonth":2,"recipientsPerEmail":500,"recipientsPerMonth":1000,"automations":0,"automatedRecipientsPerMonth":0,"enabledLeadFormTypes":["popup"],"allowsPurchasingCredits":false,"insights_overview":false,"insights_sales":false,"insights_products":false,"custom_fonts":false,"com_shipping_settings":true,"com_manage_gift_cards":true,"com_create_shipping_label_discount":true,"customer_accounts":true,"com_stripe_payment":false,"com_product_sync":true,"com_product_variant_limit":-1,"com_shipping_labels_tier":"weebly_cpp_tier","com_transaction_fee":"0.00","form_file_upload":false,"product_scheduled_actions":false,"custom_site_icon":true,"video_uploading":0,"buyer_customer_accounts":false,"personalized_order_screen":false,"personalized_recommendations":false,"easy_reordering":false,"self_serve_ordering":false,"ecom_preorders":false,"order_text_alerts":false,"time_based_categories":true,"advanced_order_limits":false,"modifier_images":false,"free_fulfillment_meter":false,"spd_fees_amount":0,"twenty_four_seven_support":false,"advanced_design_controls":false,"order_item_quantity_limit":false,"stock_media":false,"so_buyer_subscriptions":false,"item_badge_customization":false,"shop_all_item_layouts":false,"icon_sets":false,"banner_slides":false,"priority_phone_support":false,"pdp_layouts":false,"full_height_banners":false,"scrolling_text":false,"featured_item_layouts":false,"mega_menu":false,"appts_customization":false,"premium_text_image_layout":false,"featured_category_layouts":false,"ai_generated_content":false,"image_shapes":false,"group_ordering":false,"inventory_bundles":false,"com_square_transaction_best_discount":false},"featureset":{"pages":[]},"page":{"id":"6e850d50-d9fe-11f1-8550-a57d2d089606","site_snapshot_id":"6e8322b0-d9fe-11f1-a189-db6a473eb458","properties":{"name":"Contact Us","route":"contact-us","title":"Contact Us","description":"","contentAreas":{"banner":{"id":"f2b0b6e0-dd6b-11ed-8b36-b373917f5786","hidden":true,"content":{"id":"f2b0b6e1-dd6b-11ed-8b36-b373917f5786","type":"block","layout":"banner-1","purpose":"banner@^1.1.0","elements":[{"id":"f2b0b6e2-dd6b-11ed-8b36-b373917f5786","purpose":"title-1","properties":{}},{"id":"f2b0b6e3-dd6b-11ed-8b36-b373917f5786","purpose":"image-1","properties":{}},{"id":"f2b0b6e4-dd6b-11ed-8b36-b373917f5786","purpose":"button-1","properties":{}}],"properties":{"styles":{"minHeight":"560px"},"shortID":"GTLhgo","background":{"type":"default"}}}},"userContent":{"id":"f2b0b6e5-dd6b-11ed-8b36-b373917f5786","hidden":false,"content":{"id":"f2b0b6e6-dd6b-11ed-8b36-b373917f5786","type":"container","cells":[{"id":"f2e73030-dd6b-11ed-8b36-b373917f5786","type":"cell","content":{"id":"f2e73031-dd6b-11ed-8b36-b373917f5786","type":"block","layout":"contact-us-2","purpose":"contact-us@^1.0.0","elements":[{"id":"f3156c20-dd6b-11ed-b991-a7230c2ccd32","purpose":"title","properties":{}},{"id":"f3156c21-dd6b-11ed-b991-a7230c2ccd32","purpose":"text","properties":{"content":{"quill":{"ops":[{"insert":"Contact us for more info about our dance classes for children and adults.\n"}]}}}},{"id":"f3156c22-dd6b-11ed-b991-a7230c2ccd32","purpose":"contact-form","properties":{"name":"Contact us","type":"contact-form","fields":[{"id":"f3156c23-dd6b-11ed-b991-a7230c2ccd32","type":"input","label":"Full name","altLabel":"Full name","required":false,"properties":{"field":"name"},"placeholder":"Full name"},{"id":"f3159330-dd6b-11ed-b991-a7230c2ccd32","type":"input","label":"Email","altLabel":"Email","required":true,"properties":{"type":"email","field":"email"},"placeholder":"Email"},{"id":"0238b270-dd6c-11ed-b991-a7230c2ccd32","type":"input","label":"Phone number","altLabel":"Phone number","properties":{"type":"phone","field":"phone"},"placeholder":"Phone number"},{"id":"f3159331-dd6b-11ed-b991-a7230c2ccd32","type":"textarea","label":"Message","altLabel":"Message","required":false,"properties":{"field":"message"},"placeholder":"Message"}],"schema":{"id":"f3159332-dd6b-11ed-b991-a7230c2ccd32","hash":"b0f9d18e7cb574e414d915c2f4e965da"},"enableOptIn":true,"confirmation":"Thank you for reaching out to us! We will get back to you shortly. We look forward to serving Harlem.","enableRecaptcha":true}}],"properties":{"shortID":"WoOjDn","textAlign":"","background":{"type":"image","image":{"width":1062,"height":642,"isDark":true,"source":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/Screenshot_20230718_135740_Messages_1720395569.jpg","original":"\/uploads\/b\/043017bec11a0f1ff8ba7950e5d7a1a5a7db47c1b7bc066b712a7637830d2faa\/Screenshot_20230718_135740_Messages_1720395569.jpg","sourceSet":{},"attribution":{}}},"colorProfile":"primary-light-neutral"}}},{"id":"5d1adfc0-362b-11ee-81d9-57cf20abf52d","type":"cell","content":{"id":"559a4010-362b-11ee-81d9-57cf20abf52d","type":"block","layout":"text-4","purpose":"text@^1.0.0","properties":{"shortID":"nIJvuU","settings":{"texts":{}},"repeatables":[{"id":1,"link":{"label":"Learn more"},"text":{"content":{"quill":{"ops":[{"insert":"6 Edgecombe Ave","attributes":{"color":"var(--color-secondary-minimal-red-VCroYf)"}},{"insert":"\n","attributes":{"align":"center"}},{"insert":"4th Floor Dance Studio","attributes":{"color":"var(--color-secondary-minimal-red-VCroYf)"}},{"insert":"\n","attributes":{"align":"center"}},{"insert":"New York, NY 10030","attributes":{"color":"var(--color-secondary-minimal-red-VCroYf)"}},{"insert":"\n","attributes":{"align":"center"}}]}}},"title":{"title":"Distinctive and Bold"}}],"sectionTitle":{"title":{"quill":{"ops":[{"insert":"Dance Studio Address\n"}]}}}}}},{"id":"614d8cf0-362b-11ee-81d9-57cf20abf52d","type":"cell","content":{"id":"57ad68a0-362b-11ee-81d9-57cf20abf52d","type":"block","layout":"text-4","purpose":"text@^1.0.0","properties":{"shortID":"VCOHgk","settings":{"texts":{}},"repeatables":[{"id":1,"link":{"label":"Learn more"},"text":{"content":{"quill":{"ops":[{"insert":"(929) 358-5330","attributes":{"color":"var(--color-secondary-minimal-red-VCroYf)"}},{"insert":"\n","attributes":{"align":"center","block":true}}]}}},"title":{"title":"Distinctive and Bold"}}],"sectionTitle":{"title":{"quill":{"ops":[{"insert":"Phone Number"},{"insert":"\n","attributes":{"block":true}}]}}}}}},{"id":"e3406fe0-363d-11ee-94b6-c91738f2844b","type":"cell","content":{"id":"d87008f0-363d-11ee-94b6-c91738f2844b","type":"block","layout":"text-4","purpose":"text@^1.0.0","properties":{"shortID":"jgAIBf","settings":{"texts":{}},"repeatables":[{"id":1,"link":{"label":"Learn more"},"text":{"content":{"quill":{"ops":[{"insert":"theharlemdancerswarehouse@gmail.com"},{"insert":"\n","attributes":{"block":true}}]}}},"title":{"title":"Distinctive and Bold"}}],"sectionTitle":{"title":{"quill":{"ops":[{"insert":"Email Address"},{"insert":"\n","attributes":{"block":true}}]}}}}}}]}}}}}},"storeInfo":{"merchant_id":"MLRJETBEFSDPS","buyer_customer_accounts_enabled":false,"currency":"USD","locale":"en_US","language":"en","syncing_disabled":true,"return_policy":"\u003Cp\u003E\u003Cstrong\u003ENo refunds\u003C\/strong\u003E\u003C\/p\u003E","shipping_policy":"\u003Cp\u003E\u003Cbr \/\u003E\u003C\/p\u003E","max_donation_amount":5000,"store_mode":"cart","payment_method_support":{"visa":true,"mastercard":true,"amex":true,"discover":true,"jcb":true,"interac":false,"paypal":false,"apple_pay":true,"google_pay":true,"cash_app":true,"square_pay":true},"show_pdp_buy_now_button":true,"allowed_to_sell":true,"accepting_orders":true,"has_payment_processor":true,"can_process_payments":true,"is_group_ordering_enabled":false,"product_reviews_enabled":false,"show_on_sale_section":true,"show_low_stock_section":true,"show_out_of_stock_section":true,"shipping_location_ids":["L44B74HH0GMG1"],"fulfillment_support":{"delivery":false,"pickup":false,"shipping":true,"dine_in":false,"manual":false,"digital":false},"seller_preferred_fulfillment":"delivery","locations_counts":{"pickup":0,"delivery":0,"dine_in":0,"pickup_or_delivery":0,"brick_and_mortar_fulfillment":0,"shipping":1,"total":1},"has_subscribable_items":false,"has_shippable_product":false,"has_time_based_categories":false,"product_setting_low_stock_threshold":5,"category_hierarchy_root_ids":{"site_category_id":null,"id":null}},"commerceLinks":{"products":{},"categories":{},"meta":{"pagination":{"products":[],"categories":{"per_page":2500,"current_page":1,"total_pages":1}}}},"autoNavLinks":[{"link":{"page":{"pageID":"6e83fd40-d9fe-11f1-8b16-d3fb269a6266"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"6e84a300-d9fe-11f1-bc45-9721e8a92f40"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"6e85c960-d9fe-11f1-8e3c-b55fe65eebe2"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"6e850d50-d9fe-11f1-8550-a57d2d089606"}},"type":"page","children":[],"expanded":true}],"blogPostLinks":{},"featureFlags":{"ecom.website.deprecated-layouts":false,"marketing-enable-drive-repeat-purchase-campaign":true,"ecom.website.facebook-food":true,"ecom.website.theme-export":false,"ecom.website.chamber-via-fastly":true,"ecom.square-online-published-catalog-cache-version":"2026-03-25","ecom.checkout.open_tabs":true,"ecom.website.photo-reviews":true,"ecom.checkout.cmi-sentry-integration":true,"ecom-checkout-cloudflare-challenge-recovery":true,"ecom.checkout.cmi.bootstrap-tracking-snowplow":true,"ecom.checkout.cmi.bootstrap-tracking-ga":true,"ecom.website.order-confirmation-page.website-redirect":true,"ecom-neighborhoods-order-confirmation-banner":true,"ecom.checkout.cmi.locale-view-splitting":true,"ecom.checkout.open_tabs_gc_coupon":true,"ecom.cmi-cart":true,"ecom.checkout.cmi.theme-fonts":false,"ecom-fulfillment-api-v-2":false,"ecom.omnichannel-discounts-frontend":true,"ecom.omnichannel-discounts-category-api":false,"ecom-improved-tipping-experience":true,"ecom.splash.loyalty":true,"ecom.website.published-site.datadog-rum":true,"ecom.website.editor.datadog-rum":true,"ecom-website-published-site-datadog-rum-bot-filter":true,"ecom-use-tracking-inventory":false,"ecom.image-controls.width-fix":true,"ecom.gradient-backgrounds":true,"ecom.website.form-fraud-blocking":true,"ecom.website.form-fraud-auto-ban":true,"ecom.website.code-editor":false,"ecom.shopping.pdp-layouts-m1":true,"ecom.chamber.subscriptions":true,"ecom.tuba.subscriptions-paid-shipping-rates":true,"ecom-cko-enhanced-logging":true,"ecom-cko-unified-logging":true,"ecom.shopping.so-coupons-sunset-integrations":true,"ecom.order-online-text-layouts":true,"ecom.appointment-improvements":true,"ecom.appointment-improvements-m2":true,"ecom.tuba.committed-inventory-m1":true,"ecom.splash-improvements":true,"ecom-themes-onboarding":true,"ecom.shopping.featured-categories-paid-layouts":true,"ecom.website.ai-text.short-form":true,"ecom.website.ai-text.long-form":true,"ecom.website.metered-request.override":false,"ecom.can_use_cart_sharing":true,"ecom.website.ai.editor-prototype":false,"ecom.website.ai.page-seo":false,"ecom.appointment-direct-booking":true,"ecom-service-cutover-fe-request-augmentations":true,"ecom.catalog.so-item-library-deprecation-3":true,"ecom.kiosk-photo-card":true,"ecom.website.system-page.cart":false,"ecom-enable-kiosk-large-catalog-layout":false,"ecom-hide-instagram":true,"ecom-hide-instagram-on-published-sites":false,"ecom-enable-kiosk-item-preloading":true,"ecom-brand-api-sync":true,"ecom.service-cutover.enable-tuba-traffic":true,"ecom-show-order-online":true,"websdk-use-new-afterpay-buttons":true,"ecom-checkout-should-check-is-decouple-checkout":true,"ecom-prime-use-store-info-v29":true,"ecom-checkout-force-pci-compliance":false,"ecom-website-hide-food-beverage-themes":false,"ecom-website-fix-dine-in-location-selection":true,"ecom-combo-slot-include-hidden-items":false,"ecom-website-fix-mixed-menu-group-tiles":false},"lightning":{},"datadog":{"publishedSite":{"service":"spi-ecom-square-online-buyer-journey","applicationId":"0a9b10e6-9671-4e1d-bd0b-2f283f0d29ee","clientToken":"pubc6e7a7143c494f34f1366112ef7c1e2c","env":"production","rum":{"sampleRate":50,"sessionReplaySampleRate":20,"traceSampleRate":10}}}};
+    </script>
+
+        
+    <script type="application/javascript" data-cookieconsent="ignore">
+        window.stopSiteLoadingAnimation = () => {
+            const loadingElement = document.querySelector('.loading-view');
+            loadingElement?.remove();
+        };
+    </script>
+
+    
+    <script type="application/javascript" data-cookieconsent="ignore">
+    /**
+     * PCI Compliance Flag
+     *
+     * This flag indicates if scripts have been filtered for PCI compliance (OpenTabs SSO Checkout route).
+     * This value is set only for buyer dashboard/site view to prevent infinite loading loops.
+     *
+     * Do NOT include this file in editor-frame.blade.php as it affects seller dashboard.
+     */
+    window.IS_PCI_SCRIPTS_FILTERED = false;
+</script>
+    <script type="application/javascript" data-cookieconsent="ignore">
+    // used for editor-frame and pub site bootstrap
+    window.APP_ENV = 'production';
+    window.APP_ORIGIN = 'https://square.online';
+    window.APP_URL = 'https://www.weebly.com';
+    window.ASSET_BASE = '/app/website';
+    window.ASSETS_PUBLIC_PATH = 'https://cdn3.editmysite.com/app/website/';
+    window.CMS_API_PATH ='/app/website/cms';
+    window.DEPRECATED_IMAGE_HOST = 'https://images.editor.website';
+    window.FRAME_ORIGIN = 'https://sandbox.square.online';
+    window.GENERATE_GOOGLE_MAP_BASE = 'https://www.editmysite.com';
+    window.IMAGE_HOST = 'https://043017bec11a0f1ff8ba.cdn6.editmysite.com';
+    window.IS_DRAFT = false;
+    window.IS_MAGIC_MIRROR = false;
+    window.IS_THEME_PREVIEW = false;
+    window.IS_ENHANCED_PREVIEW = false;
+    window.DRAFT_ORIGIN = 'https://drafts.editmysite.com';
+    window.DRAFT_SANDBOX_ORIGIN = 'https://draft.sandbox.weebly.com';
+    window.PUBLISHED_CMS_API_PREFIX = '/app/cms';
+    window.SENTRY_DSN = 'https://13e49d785d8d4f828038b6136f3b48ba@sentry.io/1263158';
+    window.RELEASE = 'prime-727f794';
+    window.URL_BASE = '';
+    window.XSRF_COOKIE_NAME = 'publishedsite-xsrf';
+    window.FASTLY_URL_BASE = 'https://cdn5.editmysite.com';
+    window.SQUARE_WEB_PAYMENTS_SDK = 'https://web.squarecdn.com/v1/square.js'
+    window.PUBLIC_SQUARE_URL_BASE = 'squareup.com';
+    window.PUBLIC_SQUARE_APPTS_URL_BASE = 'app.squareup.com';
+    window.ENABLE_FRONTEND_LOCAL_DEV_CACHE = '';
+    window.GOOGLE_TAG_DEVELOPER_ID = 'developer_id.dOTM2Yj';
+    window.IS_SQUARE_GO = false;
+
+            window.IS_PUBLISHED_MAGIC_MIRROR = false;
+    
+    // state
+    window.SUBDOMAIN_BASE = 'square.site';
+
+</script>
+
+    <!--square-online-snowplow-->
+
+<script data-cookieconsent="statistics">
+    (function (p, l, o, w, i, n, g) {
+    var id = i + '-script';
+    var load = function () {
+        if (l.getElementById(id)) {
+            return;
+        }
+
+        n = l.createElement(o);
+        g = l.getElementsByTagName(o)[0];
+        n.id = id;
+        n.async = 1;
+        n.src = w;
+        g.parentNode.insertBefore(n, g);
+    };
+
+    // Sites with a third-party consent tool (CookieYes, OneTrust, etc): that tool
+    // decides when Snowplow may load, see analytics-consent.blade.php
+    var consent = p.thirdPartyAnalyticsConsent;
+    if (!consent) {
+        load();
+
+        return;
+    }
+
+    if (consent.granted) {
+        load();
+    }
+
+    consent.subscribe(function (granted) {
+        if (granted) {
+            load();
+        }
+    });
+})(window, document, "script", "https://cdn3.editmysite.com/app/website/static/js/wsnbn/snowday262.js", "snowday");
+</script>
+
+
+<script data-cookieconsent="ignore" data-role="square-online-snowplow">
+
+(function (p, l, o, w, i, n, g) {
+    if (!p[i]) {
+        p.GlobalSnowplowNamespace = p.GlobalSnowplowNamespace || [];
+        p.GlobalSnowplowNamespace.push(i);
+        p[i] = function () {
+            (p[i].q = p[i].q || []).push(arguments);
+        };
+        p[i].q = p[i].q || [];
+    }
+})(window, document, '', '', "snowday");
+
+var r = [99, 104, 101, 99, 107, 111, 117, 116, 46, 40, 119, 101, 101, 98, 108, 121, 124, 101, 100, 105, 116, 109, 121, 115, 105, 116, 101, 41, 46, 99, 111, 109];
+var snPlObR = function(arr) {
+    var s = '';
+    for (var i = 0 ; i < arr.length ; i++){
+        s = s + String.fromCharCode(arr[i]);
+    }
+    return s;
+};
+var s = snPlObR(r);
+
+var regEx = new RegExp(s);
+
+window._W = {
+    Analytics: {
+        trackers: {
+            wSP: snowday,
+        },
+        user_id: '145460754',
+        site_id: '759308826202720907',
+    },
+};
+
+(function(app_id, ec_hostname, discover_root_domain) {
+    var track = window._W.Analytics.trackers.wSP;
+    if (!track) return;
+    track('newTracker', app_id, ec_hostname, {
+        appId: app_id,
+        post: true,
+        platform: 'web',
+        discoverRootDomain: discover_root_domain,
+        cookieDomain: document.location.hostname,
+        cookieName: '_snow_',
+        contexts: {
+            webPage: true,
+            performanceTiming: true,
+            gaCookies: true
+        },
+        crossDomainLinker: function (linkElement) {
+            return regEx.test(linkElement.href);
+        },
+        respectDoNotTrack: document.cookie.indexOf('gdpr-kb') === -1
+    });
+    track('trackPageView', _W.Analytics.user_id+':'+_W.Analytics.site_id);
+    track('crossDomainLinker', function (linkElement) {
+        return regEx.test(linkElement.href);
+    });
+})(
+    '_wn',
+    'ec.editmysite.com',
+    true
+);
+</script>
+<!--end-square-online-snowplow-->
+
+
+            
+        
+    
+    <link rel="stylesheet" href="https://cdn3.editmysite.com/app/website/css/site.651ac254109647ee1790.css">
+</head>
+<body>
+    <div class="loading-view">
+        <div
+            class="loading-container"
+        >
+            <div
+                class="dot-container"
+            ></div>
+            <div
+                class="dot-container"
+            ></div>
+            <div
+                class="dot-container"
+            ></div>
+        </div>
+    </div>
+    <div id="app"></div>
+
+                
+        <link rel="stylesheet" type="text/css" href="https://cdn3.editmysite.com/app/checkout/assets/checkout/css/wcko.9a3fab0d08fcbce9d470.css" />
+    </body>
+</html>

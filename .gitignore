@@ -1,0 +1,8 @@
+node_modules/
+website/dist/
+marketing/out/
+marketing/qa/
+.DS_Store
+*.tmp.mp4
+.wrangler/
+.dev.vars

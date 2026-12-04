@@ -1,0 +1,84 @@
+# Decisions, rules and rationale
+
+Read this before changing anything. Newest decisions are at the bottom of each section.
+
+## Non-negotiables
+1. **Children's photos**
+   - Use only photos that Faye shared directly or that are already public on the school's own website or social accounts.
+   - Never put a child's name, age or family relation in file names, alt text or captions.
+2. **Rhoden's nephew**
+   - Permission to use the nephew's photos (three photos from the public gallery) was given by his mother, confirmed by Rhoden. These are `website/boards/img/dancer-bow-tie.jpg` and `dancer-lollipops.jpg`, and gallery photos g40, g47 and g48.
+   - Alt text stays generic: "a young dancer in a bow tie…".
+3. **Real-photo promo retired.** A promo video and a "Meet Ms. Faye" variant that used real class photos were withdrawn at Rhoden's request.
+   - Only the AI-illustrated kids promo is live.
+   - Only the "Meet Ms. Faye" version that uses photos of Faye herself is live.
+   - Older Cloudflare deployments still hold the retired versions at hash URLs. Deleting them needs Rhoden's OK; it's still pending.
+4. **Faye's privacy**
+   - Never ask questions that reveal her age, for example "when and where" a photo was taken.
+   - Ask only questions whose answers change a decision.
+5. **Rhoden's contact details** never appear on public pages. The feedback "send" buttons deliberately have no recipient: they open WhatsApp or email and let the sender choose.
+6. **Quality bar:** nothing should look cheap. One well-placed photo beats three sloppy ones.
+
+## Website
+- **Look A, "The Warehouse"**
+  - Documentary and gritty; poster typography.
+  - Fonts: Big Shoulders Display, Inter Tight, JetBrains Mono.
+  - Colors: #141414 ink, #F5F3EE paper, #E6E2DA stone, #DA2A2F red, #F6C445 gold.
+- **Look B, "Every Saturday"**
+  - Joyful, warm, rounded.
+  - Fonts: Bricolage Grotesque, Figtree.
+  - Colors: #1B1530 ink, #FBF9F6 paper, #5A3FB8 purple. Pastel chips: #FFD24A, #8DB8FF, #A8DE9A, #F7B3CF, #FFB59A, #C9B8F2.
+- **Pages, both looks:** Home, Classes, Teachers, For parents, Recital, Gallery, Give (focused, no main nav), Our story, a phone board and an identity page.
+- **Placeholders:** anything in `[brackets]` still needs confirming with Faye.
+- **Registration** stays in Akada. The site links to it and does not replace it.
+- **Hero photos**
+  - Look B: the nephew's lollipop photo as the large tile in a three-photo mosaic. It works because it's one of three and the candy colors match Look B.
+  - Look A: Ms. Faye with her class under the "Born to Dance" wall.
+  - We tried the nephew alone in Look A's hero and rejected it after review:
+    - It contradicted "Seven styles. One floor."
+    - It clashed with Look A's documentary style.
+    - It removed Faye from the hero.
+    - It confused the A/B poll by showing the same child leading both looks.
+- **Nephew in Look A:** a framed photo that breaks the top edge of the red "Keep the floor open" giving band on Home. A cutout version was tried and rejected because the edges were jagged.
+- **Gallery page** (added Dec 4, 2026)
+  - Six class videos from YouTube.
+  - 58 photos from the public gallery, filterable by Picture day, On stage, and Class and backstage. Four duplicates were removed.
+  - A note telling parents how to get a copy of a photo or have one taken down.
+  - A "Follow along" strip linking Instagram, Facebook and YouTube.
+- **Links into the Gallery:**
+  - "Watch a class" on Home → Gallery#videos.
+  - Recital "Watch highlights" → Gallery#videos.
+  - Recital "See every photo" → Gallery#photos.
+- **Footers link YouTube, Instagram and Facebook.** No TikTok or X account exists.
+
+## Marketing kit
+- **AI-kids promo, 30s, vertical and wide.** It ends on an end card with these, in order:
+  1. Headline.
+  2. Gold enroll line.
+  3. Class list.
+  4. "Ages 2½ to teens, every Saturday in Harlem".
+  5. REGISTER TODAY, phone, address and URL.
+  6. A QR code to /classes.
+- **"Meet Ms. Faye," 45s, vertical and wide**
+  - Voice: ElevenLabs "Cecily – Clear and Warm" (voice ID `Uc7anshoV8mdBhDnEZEX`, model eleven_v4).
+  - Music: ElevenLabs music.
+  - Mix: VO sits about 15.6 dB above the music, loudness normalized to -14 LUFS.
+  - The past is shown in black and white; the present resolves into color.
+- **Posters, two styles**
+  - Style 1, "Clean": tap shoes, contact details, QR code.
+  - Style 2, "All the details", with a clear hierarchy:
+    1. Brand.
+    2. Headline.
+    3. Gold enroll line.
+    4. Class info.
+    5. Red REGISTER TODAY, contact details and QR code.
+- **Social posts:** a four-slide carousel, plus a giving post ("GIVE BY DEC 31", QR code to the homepage).
+- **QR codes:** /classes is the primary target; the homepage is secondary. Error correction level M, verified by decoding.
+
+## Feedback system (hdw-promo)
+- **Static site, no backend.**
+  - Answers autosave in the browser (localStorage).
+  - Questions are tap-to-answer chips, with "Something else…" for a custom answer.
+  - Answers are sent through WhatsApp (`wa.me/?text=`), email (`mailto:`) or copy to clipboard.
+- **Sending:** each section has its own send button, plus a "send everything" panel.
+- **Share pages:** each piece of content has one so Faye can collect other people's opinions. They don't link back to the hub.

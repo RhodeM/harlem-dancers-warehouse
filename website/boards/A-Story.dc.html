@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · The Warehouse — Our story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#DA2A2F}
+</style>
+</helmet>
+<div style="background:#F5F3EE;color:#141414;font-family:'Inter Tight',system-ui,sans-serif">
+
+<header style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="A-Home.dc.html" style="display:flex;align-items:center;gap:12px;color:#F5F3EE;text-decoration:none"><span style="border:3px solid #F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;padding:4px 7px;line-height:1">HDW</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em">The Harlem Dancer’s Warehouse</span></a>
+<nav style="display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500"><a href="A-Classes.dc.html" style="color:#F5F3EE;text-decoration:none">Classes</a><a href="A-Teachers.dc.html" style="color:#F5F3EE;text-decoration:none">Teachers</a><a href="A-Families.dc.html" style="color:#F5F3EE;text-decoration:none">For parents</a><a href="A-Recital.dc.html" style="color:#F5F3EE;text-decoration:none">Recital</a><a href="A-Gallery.dc.html" style="color:#F5F3EE;text-decoration:none">Gallery</a><a href="A-Story.dc.html" aria-current="page" style="color:#F6C445;text-decoration:none">Our story</a></nav>
+<div style="display:flex;gap:10px"><a href="A-Give.dc.html" style="color:#F5F3EE;text-decoration:none;border:2px solid #F5F3EE;padding:10px 16px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Give</a><a href="A-Classes.dc.html" style="color:#FFFFFF;text-decoration:none;background:#DA2A2F;padding:12px 18px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Find a class</a></div>
+</div>
+</header>
+
+<section style="background:#141414;color:#F5F3EE;border-bottom:14px solid #DA2A2F">
+<div style="max-width:1320px;margin:0 auto;padding:64px 32px 0;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px;padding-bottom:56px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:#F6C445">OUR STORY</span>
+<h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(64px,8.6vw,140px);line-height:.84;text-transform:uppercase">Built from<br>the floor up.</h1>
+<p style="margin:0;font-size:20px;line-height:1.55;max-width:600px;color:#D8D4CC">In 1988, Faye Yvette McQueen found an empty warehouse in Atlanta, moved in, learned to hang drywall and opened a dance school. The Harlem Dancer’s Warehouse is the same idea, 35 years later, on Edgecombe Avenue.</p>
+</div>
+<div style="flex:1 1 360px;min-width:0;height:520px;background:#2A2826;color:#BDB8AE;display:flex;position:relative;overflow:hidden;align-items:flex-end;padding:18px;box-sizing:border-box;font-family:'JetBrains Mono',monospace;font-size:12px"><img src="img/faye-young-barre.jpg" alt="A young Faye Yvette McQueen in arabesque in a ballet studio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%;filter:grayscale(1) contrast(1.05)"><span style="position:relative;z-index:1;background:#141414;color:#F5F3EE;padding:6px 10px;font-size:12px;letter-spacing:.08em">MS. FAYE, EARLY DAYS</span></div>
+</div>
+</section>
+
+<section style="max-width:1100px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,76px);line-height:.88;text-transform:uppercase">Three schools, one promise</h2>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:2px solid #141414">
+<sc-for list="{{timeline}}" as="t" hint-placeholder-count="10">
+<li style="display:grid;grid-template-columns:180px 1fr;gap:28px;padding:24px 0;border-bottom:{{t.border}}">
+<span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;line-height:.9;text-transform:uppercase;color:{{t.color}}">{{t.when}}</span>
+<span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;line-height:1">{{t.title}}</span><span style="font-size:17px;line-height:1.55">{{t.body}}</span></span>
+</li>
+</sc-for>
+</ol>
+<p style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:.95;text-transform:uppercase">Her motto: <span style="color:#DA2A2F">“Faye will make a way.”</span></p>
+</section>
+
+<section style="max-width:1100px;margin:0 auto;padding:0 32px 88px;display:flex;flex-direction:column;gap:20px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:#55524C">FROM MS. FAYE’S ARCHIVE</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px">
+<figure style="margin:0;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:4/5;position:relative;overflow:hidden;background:#2A2826;border-bottom:6px solid #DA2A2F"><img src="img/faye-young-barre.jpg" alt="A young Faye in arabesque at the barre" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%;filter:grayscale(1) contrast(1.05)"></div><figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#55524C">IN THE STUDIO</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:4/5;position:relative;overflow:hidden;background:#2A2826;border-bottom:6px solid #DA2A2F"><img src="img/faye-young-water.jpg" alt="A young Faye holding her pointe shoes by the water" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05)"></div><figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#55524C">POINTE SHOES IN HAND</figcaption></figure>
+</div>
+</section>
+
+<section style="background:#E6E2DA">
+<div style="max-width:1100px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:#55524C">OUR MISSION</span>
+<p style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.35;font-weight:500">The Harlem Dancer’s Warehouse, Inc. is a 501(c)(3) nonprofit dance school in Central Harlem. We teach the art of dance to children, teens and young adults so they develop life skills that serve them as adults. Dance is part of every culture, and we use it to inspire a new generation.</p>
+</div>
+</section>
+
+<section id="teachers" style="max-width:1320px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:32px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,76px);line-height:.88;text-transform:uppercase">Only the best for Harlem</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px">
+<sc-for list="{{faculty}}" as="f" hint-placeholder-count="6">
+<article style="display:flex;flex-direction:column;gap:10px">
+<div style="aspect-ratio:4/5;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;padding:12px;box-sizing:border-box;display:flex;position:relative;overflow:hidden;align-items:flex-end;border-bottom:6px solid #DA2A2F"><img src="{{f.src}}" alt="{{f.name}}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{f.pos}};filter:grayscale(1) contrast(1.06);"></div>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#55524C">{{f.style}}</span>
+<h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:34px;text-transform:uppercase;line-height:.95">{{f.name}}</h3>
+<p style="margin:0;font-size:16px;line-height:1.55">{{f.bio}}</p>
+</article>
+</sc-for>
+</div>
+<a href="A-Teachers.dc.html" style="align-self:flex-start;background:#DA2A2F;color:#FFFFFF;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:14px 20px">Meet all our teachers →</a>
+</section>
+
+<section style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:72px 32px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:.9;text-transform:uppercase">Run in the open</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#D8D4CC">Funders and families can see who governs the school and how it spends its money.</p>
+</div>
+<ul style="flex:1 1 420px;min-width:0;list-style:none;margin:0;padding:0;border-top:2px solid #F5F3EE">
+<li style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #3A3835;font-size:17px"><span>Board of directors</span><span style="font-family:'JetBrains Mono',monospace;color:#F6C445">[NAMES TO ADD]</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #3A3835;font-size:17px"><span>IRS Form 990 and annual report</span><span style="font-family:'JetBrains Mono',monospace;color:#F6C445">[LINKS TO ADD]</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #3A3835;font-size:17px"><span>Tax ID (EIN)</span><span style="font-family:'JetBrains Mono',monospace;color:#F6C445">[TO ADD]</span></li>
+</ul>
+</div>
+</section>
+
+<section style="background:#DA2A2F;color:#FFFFFF">
+<div style="max-width:1320px;margin:0 auto;padding:56px 32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+<span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5vw,72px);line-height:.88;text-transform:uppercase">Be part of chapter three.</span>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a href="A-Classes.dc.html" style="background:#FFFFFF;color:#141414;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;padding:16px 24px">Find a class</a><a href="A-Give.dc.html" style="border:2px solid #FFFFFF;color:#FFFFFF;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;padding:14px 22px">Give</a></div>
+</div>
+</section>
+
+<footer style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:48px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;font-size:15px;line-height:1.6">
+<div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;text-transform:uppercase;line-height:.9">Warehouse</div>
+<div>6 Edgecombe Ave, 4th floor<br>Mott Hall High School<br>New York, NY 10030</div>
+<div>(929) 358-5330<br><a href="#" style="color:#F5F3EE">theharlemdancerswarehouse@gmail.com</a></div>
+<div>501(c)(3) nonprofit<br><a href="https://www.youtube.com/@theharlemdancerswarehouse" target="_blank" rel="noopener" style="color:#F5F3EE">YouTube</a> · <a href="https://www.instagram.com/theharlemdancerswarehouse/" target="_blank" rel="noopener" style="color:#F5F3EE">Instagram</a> · <a href="https://www.facebook.com/thedancerswarehouseinc/" target="_blank" rel="noopener" style="color:#F5F3EE">Facebook</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+renderVals() {
+const T = [
+['Childhood', 'Jamaica, Queens', 'A shy kid discovers dance at the neighborhood YMCA.'],
+['Age 12', 'Her first school', 'She starts “Dancer’s Delight,” teaching neighborhood kids and staging shows at the nursing homes where her mother works.'],
+['Teens', 'Ailey and Graham', 'Trains at the Ailey School and the Martha Graham School in New York.'],
+['1983', 'Goucher College', 'Graduates in dance education with a minor in Spanish, then studies at SMU’s Meadows School of the Arts and performs with Dallas Black Dance Theatre.'],
+['1988', 'The Dancer’s Warehouse, Atlanta', 'An empty warehouse becomes a school. It grows to about 800 students, with a dance company, an African dance group and school residencies across Georgia and Alabama.'],
+['2009', 'New York again', 'After two decades, as funding dwindled, she closes the Atlanta school and returns to New York, where she works on screen as an actor and stuntwoman.'],
+['2023', 'The Harlem Dancer’s Warehouse', 'Her third school opens at Mott Hall High School, starting with a master-class series taught by Broadway artists.'],
+['2024', 'First recital', '“Harlem, We’ve Only Just Begun.”'],
+['2025', 'Second recital', '“Dance Guide.”'],
+['2026', 'Third recital', '“Ain’t No Stopping Us Now.”']
+];
+return {
+timeline: T.map((t, i) => ({ when: t[0], title: t[1], body: t[2], color: i === 6 ? '#DA2A2F' : '#141414', border: i === T.length - 1 ? '14px solid #DA2A2F' : '1px solid #CFCAC0' })),
+faculty: [
+{ name: 'Faye Yvette McQueen', src: 'img/faye-portrait.jpg', pos: '45% 30%', style: 'FOUNDER & ARTISTIC DIRECTOR · CREATIVE, TAP, BALLET', bio: 'Trained at the Ailey School and the Martha Graham School; founded three dance schools; screen credits include Law & Order and The Bourne Legacy.' },
+{ name: 'Josette Wiggan', src: 'img/josette.jpg', pos: '50% 30%', style: 'TAP', bio: 'Specializes in authentic African American vernacular jazz, drawing on the Savoy Ballroom and Cotton Club traditions. Two Cirque du Soleil tours; stages include the Joyce Theater, Kennedy Center and the White House.' },
+{ name: 'Conrad Rochester', src: 'img/conrad.jpg', pos: '50% 25%', style: 'HIP-HOP · HOUSE', bio: 'Founder of The Loft Practice and host of the free Hangtime Party; teaches and judges internationally, including Brazil’s Meeting Hip Hop event.' },
+{ name: 'Lorry C. Francois', src: 'img/lorry.jpg', pos: '50% 30%', style: 'HAITIAN · WEST AFRICAN', bio: 'Raised in Haiti, now based in New York; author, painter and teaching artist who believes in the healing power of the arts.' },
+{ name: 'Tyrone Owusu Slater', src: 'img/tyrone.jpg', pos: '50% 30%', style: 'AFRICAN DRUM', bio: 'Drummer with ensembles across New York, including the Weusi Ensemble and Music Under New York.' },
+{ name: 'Indigo Blu', src: 'img/indigo.jpg', pos: '50% 22%', style: 'TAP · BALLET', bio: 'Performer since age eight; a singer, dancer, actor and choreographer of regional showcases.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

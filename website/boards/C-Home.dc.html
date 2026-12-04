@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · The Marquee — homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E9B949}a:hover{color:#F4EEE3}
+</style>
+</helmet>
+<div style="background:#15110F;color:#F4EEE3;font-family:'Jost',system-ui,sans-serif">
+
+<header style="border-bottom:1px solid #3A312C">
+<div style="max-width:1320px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#F4EEE3">
+<span style="width:40px;height:48px;border:2px solid #E9B949;border-bottom:0;border-radius:40px 40px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:700;font-size:13px">HDW</span>
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px">The Harlem Dancer’s Warehouse</span>
+</a>
+<nav style="display:flex;gap:26px;flex-wrap:wrap;margin-left:auto;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase">
+<a href="#" style="color:#F4EEE3;text-decoration:none">Classes</a><a href="#" style="color:#F4EEE3;text-decoration:none">The company</a><a href="#" style="color:#F4EEE3;text-decoration:none">Lineage</a><a href="#" style="color:#F4EEE3;text-decoration:none">Recitals</a>
+</nav>
+<div style="display:flex;gap:10px">
+<a href="#" style="background:#A3172A;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:14px 18px">Give</a>
+<a href="#" style="background:#E9B949;color:#15110F;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:14px 18px">Reserve a place</a>
+</div>
+</div>
+</header>
+
+<section style="max-width:1320px;margin:0 auto;padding:72px 32px 88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:26px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#E9B949">Now enrolling · Fall / Spring 2026–27</div>
+<h1 style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(60px,7.4vw,118px);line-height:.95;letter-spacing:-.02em;text-wrap:balance">Where Harlem meets dance.</h1>
+<p style="margin:0;font-size:20px;line-height:1.6;color:#D8D0C4;max-width:540px;text-wrap:pretty">A nonprofit school teaching Harlem’s children the dances Harlem gave the world. Tap, ballet, African, hip-hop, house and more, for ages 2 to 18, every Saturday at Mott Hall HS.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#" style="background:#E9B949;color:#15110F;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;padding:18px 26px">Reserve a place</a>
+<a href="#program" style="border:1px solid #E9B949;color:#E9B949;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;padding:17px 25px">See the program</a>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
+<div style="width:100%;max-width:460px;aspect-ratio:4/5;border:2px solid #E9B949;border-radius:999px 999px 0 0;padding:14px;box-sizing:border-box">
+<div style="width:100%;height:100%;border-radius:999px 999px 0 0;background:#3A2A22;display:flex;align-items:flex-end;justify-content:center;padding:28px;box-sizing:border-box;text-align:center;font-size:13px;color:#D8D0C4">PHOTO · a soloist in warm stage light, recital 2026, arms open to the house</div>
+</div>
+</div>
+</section>
+
+<section id="program" style="background:#F4EEE3;color:#15110F">
+<div style="max-width:980px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:30px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#A3172A">Every Saturday · 4th floor · 6 Edgecombe Ave</div>
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(44px,5vw,76px);line-height:1">The program</h2>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<div style="display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #D6CCBC;flex-wrap:wrap">
+<span style="width:80px;font-size:14px;font-weight:600;letter-spacing:.14em">{{r.time}}</span>
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px">{{r.name}}</span>
+<span style="font-size:13px;letter-spacing:.12em;color:#5C534B">AGES {{r.ages}}</span>
+<span style="flex:1 1 40px;border-bottom:1px dotted #8A8178;transform:translateY(-6px)"></span>
+<span style="font-size:16px">{{r.teacher}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:15px"><a href="#" style="color:#A3172A">Full program &amp; attire</a><a href="#" style="color:#A3172A">Register on Akada</a></div>
+</div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:96px 32px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#E9B949">The lineage</div>
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(42px,4.8vw,72px);line-height:1">Every class has a family tree.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1px;background:#3A312C;border:1px solid #3A312C">
+<div style="background:#15110F;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="font-size:12px;letter-spacing:.24em;color:#8A8178">SAVOY BALLROOM · COTTON CLUB</div><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:40px">Tap</div><p style="margin:0;font-size:16px;line-height:1.6;color:#D8D0C4">Josette Wiggan teaches authentic jazz and tap drawn from Harlem’s chorus lines, after two Cirque du Soleil tours and stages from the Joyce to the White House.</p></div>
+<div style="background:#15110F;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="font-size:12px;letter-spacing:.24em;color:#8A8178">NEW YORK CLUB CULTURE</div><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:40px">House &amp; Hip-Hop</div><p style="margin:0;font-size:16px;line-height:1.6;color:#D8D0C4">Conrad Rochester, founder of The Loft Practice, brings the dance floor’s history into the studio, from free community jams to international festivals.</p></div>
+<div style="background:#15110F;padding:32px;display:flex;flex-direction:column;gap:14px"><div style="font-size:12px;letter-spacing:.24em;color:#8A8178">HAITI · WEST AFRICA</div><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:40px">African</div><p style="margin:0;font-size:16px;line-height:1.6;color:#D8D0C4">Lorry C. Francois, raised in Haiti, teaches Haitian and West African dance with drummer Tyrone Owusu Slater.</p></div>
+</div>
+</section>
+
+<section style="border-top:1px solid #3A312C;border-bottom:1px solid #3A312C">
+<div style="max-width:1320px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 340px;min-width:0;display:flex;justify-content:center"><div style="width:100%;max-width:360px;aspect-ratio:3/4;border-radius:999px 999px 0 0;background:#3A2A22;display:flex;align-items:flex-end;justify-content:center;padding:24px;box-sizing:border-box;font-size:13px;color:#D8D0C4;text-align:center">PLAYBILL PORTRAIT · Ms. Faye</div></div>
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#E9B949">Founder &amp; artistic director</div>
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(42px,4.8vw,72px);line-height:1">Faye Yvette McQueen</h2>
+<p style="margin:0;font-size:18px;line-height:1.65;color:#D8D0C4">Trained at the Ailey School and the Martha Graham School. Performed with Dallas Black Dance Theatre. Founded The Dancer’s Warehouse in Atlanta in 1988 and grew it to about 800 students. Seen on screen in <em>Law &amp; Order</em> and <em>The Bourne Legacy</em>. Now building her third school, in Harlem.</p>
+<p style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-size:30px;color:#E9B949">“Faye will make a way.”</p>
+</div>
+</div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:96px 32px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(42px,4.8vw,72px);line-height:1">Premieres</h2>
+<a href="#" style="font-size:14px;letter-spacing:.2em;text-transform:uppercase">Photo albums</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px">
+<sc-for list="{{shows}}" as="s" hint-placeholder-count="4">
+<div style="border:1px solid #E9B949;padding:12px;display:flex;flex-direction:column;gap:14px">
+<div style="aspect-ratio:3/4;border-radius:999px 999px 0 0;background:{{s.bg}};display:flex;align-items:flex-end;justify-content:center;padding:18px;box-sizing:border-box;font-size:12px;color:#D8D0C4;text-align:center">{{s.ph}}</div>
+<div style="text-align:center;display:flex;flex-direction:column;gap:4px;padding-bottom:8px"><div style="font-size:12px;letter-spacing:.24em;color:#E9B949">{{s.year}}</div><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;line-height:1.1">{{s.title}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#A3172A;color:#FFFFFF">
+<div style="max-width:1320px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(48px,6vw,96px);line-height:.95">Raise the curtain for a child.</h2>
+<p style="margin:0;font-size:19px;line-height:1.6">Patrons keep tuition within reach and put every dancer on stage in June. A 501(c)(3); gifts are tax-deductible.</p>
+</div>
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<a href="#" style="display:flex;justify-content:space-between;gap:12px;text-decoration:none;color:#FFFFFF;border:1px solid #FFFFFF;padding:20px 22px"><span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:24px">Friend of the Warehouse</span><span style="font-weight:600;letter-spacing:.1em">[$] / MO</span></a>
+<a href="#" style="display:flex;justify-content:space-between;gap:12px;text-decoration:none;color:#FFFFFF;border:1px solid #FFFFFF;padding:20px 22px"><span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:24px">Sponsor a dancer</span><span style="font-weight:600;letter-spacing:.1em">[$$] / MO</span></a>
+<a href="#" style="display:flex;justify-content:space-between;gap:12px;text-decoration:none;color:#15110F;background:#E9B949;padding:20px 22px"><span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:24px">Opening-night patron</span><span style="font-weight:600;letter-spacing:.1em">[$$$]</span></a>
+</div>
+</div>
+</section>
+
+<footer>
+<div style="max-width:1320px;margin:0 auto;padding:64px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px;font-size:15px;line-height:1.7;color:#D8D0C4">
+<div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;color:#F4EEE3;line-height:1.1">The Harlem Dancer’s Warehouse</div>
+<div>6 Edgecombe Ave, 4th Floor<br>Mott Hall HS · New York, NY 10030</div>
+<div>(929) 358-5330<br><a href="#">theharlemdancerswarehouse@gmail.com</a></div>
+<div style="display:flex;flex-direction:column"><a href="#">YouTube</a><a href="#">Instagram</a><span>501(c)(3) nonprofit</span></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+rows: [
+{ time: '9:30', name: 'Creative Dance', ages: '2–3', teacher: 'Faye McQueen' },
+{ time: '10:00', name: 'Tap, Ballet & Tumbling', ages: '3–4', teacher: 'Faye McQueen' },
+{ time: '10:00', name: 'African Dance', ages: '5–7', teacher: 'Lorry C. Francois' },
+{ time: '11:00', name: 'Ballet & Tap', ages: '5–6', teacher: 'Faye McQueen' },
+{ time: '11:00', name: 'Haitian & West African', ages: '7–9', teacher: 'Lorry C. Francois' },
+{ time: '12:00', name: 'Tap', ages: 'ALL', teacher: 'Josette Wiggan' },
+{ time: '12:00', name: 'Hip-Hop', ages: '5–6', teacher: 'Tweetie Boogie' },
+{ time: '1:00', name: 'Hip-Hop', ages: '7–18', teacher: 'Conrad Rochester' },
+{ time: '1:00', name: 'Tap, Ballet & Tumbling', ages: '4–5', teacher: 'Faye McQueen' }
+],
+shows: [
+{ year: '2024 · FIRST ANNUAL', title: 'Harlem, We’ve Only Just Begun', bg: '#3A2A22', ph: 'RECITAL PHOTO' },
+{ year: '2025 · SECOND ANNUAL', title: 'Dance Guide', bg: '#2E2420', ph: 'RECITAL PHOTO' },
+{ year: '2026 · THIRD ANNUAL', title: 'Ain’t No Stopping Us Now', bg: '#3A2A22', ph: 'RECITAL PHOTO' },
+{ year: '2027 · FOURTH ANNUAL', title: 'Coming this June', bg: '#1E1815', ph: '[DATE TBC] · Ticket alerts' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

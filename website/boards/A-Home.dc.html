@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · The Warehouse — homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#DA2A2F}
+button{cursor:pointer}
+summary{cursor:pointer;list-style:none}
+</style>
+</helmet>
+<div style="background:#F5F3EE;color:#141414;font-family:'Inter Tight',system-ui,sans-serif">
+
+<header style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="A-Home.dc.html" style="display:flex;align-items:center;gap:12px;color:#F5F3EE;text-decoration:none">
+<span style="border:3px solid #F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;padding:4px 7px;line-height:1">HDW</span>
+<span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em">The Harlem Dancer’s Warehouse</span>
+</a>
+<nav style="display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500">
+<a href="A-Classes.dc.html" style="color:#F5F3EE;text-decoration:none">Classes</a>
+<a href="A-Teachers.dc.html" style="color:#F5F3EE;text-decoration:none">Teachers</a>
+<a href="A-Families.dc.html" style="color:#F5F3EE;text-decoration:none">For parents</a>
+<a href="A-Recital.dc.html" style="color:#F5F3EE;text-decoration:none">Recital</a><a href="A-Gallery.dc.html" style="color:#F5F3EE;text-decoration:none">Gallery</a>
+<a href="A-Story.dc.html" style="color:#F5F3EE;text-decoration:none">Our story</a>
+</nav>
+<div style="display:flex;gap:10px">
+<a href="A-Give.dc.html" style="color:#F5F3EE;text-decoration:none;border:2px solid #F5F3EE;padding:10px 16px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Give</a>
+<a href="#finder" style="color:#FFFFFF;text-decoration:none;background:#DA2A2F;padding:12px 18px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Find a class</a>
+</div>
+</div>
+</header>
+
+<section style="background:#E6E2DA;border-bottom:14px solid #DA2A2F">
+<div style="max-width:1320px;margin:0 auto;padding:56px 32px 0;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px;padding-bottom:52px">
+<span style="align-self:flex-start;background:#141414;color:#F6C445;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;padding:8px 12px">NOW ENROLLING · FALL/SPRING 2026–27</span>
+<h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(64px,8.6vw,140px);line-height:.84;text-transform:uppercase">Seven styles.<br>One floor.<br><span style="color:#DA2A2F">Every Saturday.</span></h1>
+<p style="margin:0;font-size:21px;line-height:1.5;max-width:560px;text-wrap:pretty">Dance classes for kids ages 2 to 18 in Central Harlem, taught by working professional artists. Saturdays, 9:30 a.m. to 2 p.m., at Mott Hall High School.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#finder" style="background:#DA2A2F;color:#FFFFFF;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;padding:16px 24px">Find a class for my child →</a>
+<a href="A-Gallery.dc.html#videos" style="color:#141414;text-decoration:none;border:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;padding:14px 22px">▶ Watch a class</a>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;height:540px;background:#7A5C48;position:relative;overflow:hidden"><img src="img/faye-class-decal.jpg" alt="Ms. Faye with her youngest dancers under the Born to Dance wall" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%;"></div>
+</div>
+</section>
+
+<section id="finder" style="max-width:1320px;margin:0 auto;padding:72px 32px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.88;text-transform:uppercase">How old is your dancer?</h2>
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#55524C">ALL CLASSES ARE ON SATURDAY · 4TH FLOOR</span>
+</div>
+<div role="group" aria-label="Choose an age" style="display:flex;gap:0;flex-wrap:wrap;border:2px solid #141414;align-self:flex-start">
+<sc-for list="{{ages}}" as="a" hint-placeholder-count="8">
+<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:76px;min-height:56px;padding:0 16px;border:0;border-right:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;border-top:2px solid #141414">
+<div class="tbl-wrap" style="overflow-x:auto"><div style="min-width:720px">
+<div class="tbl-head" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 220px 180px;gap:16px;padding:10px 0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C;border-bottom:1px solid #CFCAC0"><span>TIME</span><span>{{countLabel}}</span><span>AGES</span><span>TEACHER</span><span></span></div>
+<sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
+<div class="tbl-row" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 220px 180px;gap:16px;padding:16px 0;border-bottom:1px solid #CFCAC0;align-items:center">
+<span style="font-family:'JetBrains Mono',monospace;font-size:16px">{{c.time}}</span>
+<span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;line-height:1">{{c.name}}</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{c.ages}}</span>
+<span style="font-size:16px">{{c.teacher}}</span>
+<a href="#" style="background:#141414;color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;padding:12px 14px;text-align:center">Enroll →</a>
+</div>
+</sc-for>
+</div></div>
+</div>
+<p style="margin:0;font-size:15px;color:#55524C">Enrolling takes you to Akada, our registration system. You’ll create a family account once, then add classes. <a href="A-Classes.dc.html#attire">What to wear for each class</a></p>
+</section>
+
+<section style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<div style="padding:28px 24px 28px 0;border-right:1px solid #3A3835;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#BDB8AE">WHEN</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1">Saturdays</span><span style="font-size:15px">9:30 a.m.–2 p.m., fall and spring seasons</span></div>
+<div style="padding:28px 24px;border-right:1px solid #3A3835;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#BDB8AE">WHERE</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1">Mott Hall HS</span><span style="font-size:15px">6 Edgecombe Ave, 4th floor</span></div>
+<div style="padding:28px 24px;border-right:1px solid #3A3835;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#BDB8AE">COST</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1">[$ / month]</span><span style="font-size:15px">[Sibling and financial-aid policy]</span></div>
+<div style="padding:28px 0 28px 24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#BDB8AE">AGES</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1">2 to 18</span><span style="font-size:15px">Classes grouped by age</span></div>
+</div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.9;text-transform:uppercase">Your first Saturday, in three steps</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0;border:2px solid #141414">
+<div style="padding:28px;border-right:2px solid #141414;display:flex;flex-direction:column;gap:10px"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:64px;line-height:.8;color:#DA2A2F">1</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase">Pick a class</span><span style="font-size:16px;line-height:1.5">Choose your child’s age above. Every class lists its time, teacher and ages.</span></div>
+<div style="padding:28px;border-right:2px solid #141414;display:flex;flex-direction:column;gap:10px"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:64px;line-height:.8;color:#DA2A2F">2</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase">Register online</span><span style="font-size:16px;line-height:1.5">Create an Akada family account, add your classes, then click Finish Registration so the school gets it.</span></div>
+<div style="padding:28px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:64px;line-height:.8;color:#DA2A2F">3</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase">Come dressed to dance</span><span style="font-size:16px;line-height:1.5">Check the attire list, arrive a few minutes early and head up to the 4th floor.</span></div>
+</div>
+</section>
+
+<section id="teachers" style="background:#E6E2DA">
+<div style="max-width:1320px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.9;text-transform:uppercase">Who teaches your kid</h2>
+<a href="A-Teachers.dc.html" style="font-size:16px;font-weight:600">Meet all our teachers</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px">
+<sc-for list="{{faculty}}" as="f" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="aspect-ratio:3/4;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;padding:12px;box-sizing:border-box;display:flex;position:relative;overflow:hidden;align-items:flex-end"><img src="{{f.src}}" alt="{{f.name}}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{f.pos}};filter:grayscale(1) contrast(1.06);"></div>
+<div style="height:6px;background:#DA2A2F"></div>
+<div style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1">{{f.name}}</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em">{{f.style}}</div>
+<div style="font-size:14px;line-height:1.45;color:#3B3936">{{f.note}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.9;text-transform:uppercase">From Harlem parents</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+<figure style="margin:0;border-top:6px solid #DA2A2F;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:14px"><blockquote style="margin:0;font-size:20px;line-height:1.4">[Parent quote to collect at Saturday pickup: what changed for their child]</blockquote><figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#55524C">[FIRST NAME], PARENT OF A [AGE]-YEAR-OLD</figcaption></figure>
+<figure style="margin:0;border-top:6px solid #DA2A2F;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:14px"><blockquote style="margin:0;font-size:20px;line-height:1.4">[Parent quote: the teachers]</blockquote><figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#55524C">[FIRST NAME], PARENT OF A [AGE]-YEAR-OLD</figcaption></figure>
+<figure style="margin:0;border-top:6px solid #DA2A2F;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:14px"><blockquote style="margin:0;font-size:20px;line-height:1.4">[Parent quote: recital day]</blockquote><figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#55524C">[FIRST NAME], PARENT OF A [AGE]-YEAR-OLD</figcaption></figure>
+</div>
+</section>
+
+<section style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:80px 32px;display:flex;flex-wrap:wrap;gap:40px;align-items:stretch">
+<div style="flex:1 1 520px;min-width:0;min-height:380px;background:#7A5C48;color:#F5F3EE;font-family:'JetBrains Mono',monospace;font-size:12px;box-sizing:border-box;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:16px;box-sizing:border-box"><img src="img/recital-2026-stage.jpg" alt="The 2026 recital on stage" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center"><span style="display:block;width:0;height:0;border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-left:6px"></span></span><span style="position:relative;z-index:1;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.7)">Watch the recital reel</span></div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px;justify-content:center">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;color:#F6C445">EVERY JUNE · MOTT HALL HS AUDITORIUM</div>
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,76px);line-height:.88;text-transform:uppercase">Every June, our dancers take the stage.</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#D8D4CC">Three recitals so far: <em>Harlem, We’ve Only Just Begun</em> (2024), <em>Dance Guide</em> (2025) and <em>Ain’t No Stopping Us Now</em> (2026). The next one is June 2027 [date and costume fee to confirm].</p>
+<a href="A-Recital.dc.html" style="align-self:flex-start;color:#F5F3EE;font-size:16px;font-weight:600">See 2026 recital photos</a>
+</div>
+</div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 380px;min-width:0;aspect-ratio:4/5;max-height:520px;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:12px;box-sizing:border-box;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:16px;box-sizing:border-box"><img src="img/faye-demonstrating.jpg" alt="Ms. Faye demonstrating as students watch" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.06)"><span style="position:absolute;left:16px;bottom:16px;width:36%;aspect-ratio:3/4;border:5px solid #F5F3EE;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.35)"><img src="img/faye-young-barre.jpg" alt="A young Faye in arabesque at the barre" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%;filter:grayscale(1) contrast(1.05)"><span style="position:absolute;left:0;top:0;background:#DA2A2F;color:#FFFFFF;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;padding:4px 8px">THEN</span></span><span style="position:absolute;right:16px;top:16px;background:#141414;color:#F5F3EE;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;padding:4px 8px">NOW</span></div>
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:#55524C">FOUNDER · MS. FAYE YVETTE MCQUEEN</div>
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,76px);line-height:.88;text-transform:uppercase">She built her first studio by hand. This is her third.</h2>
+<p style="margin:0;font-size:18px;line-height:1.6">Ms. Faye trained at the Ailey School and the Martha Graham School and started teaching neighborhood kids at 12. In 1988 she turned an empty Atlanta warehouse into a dance school, hung the drywall herself, and grew it to about 800 students. She still teaches the youngest classes every Saturday.</p>
+<a href="A-Story.dc.html" style="font-size:16px;font-weight:600">Read our story</a>
+</div>
+</section>
+
+<section id="faq" style="background:#E6E2DA">
+<div style="max-width:980px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.9;text-transform:uppercase">Parents ask us</h2>
+<div style="display:flex;flex-direction:column;border-top:2px solid #141414">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
+<details style="border-bottom:2px solid #141414;padding:18px 0"><summary style="display:flex;justify-content:space-between;gap:16px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase"><span>{{q.q}}</span><span style="color:#DA2A2F">+</span></summary><p style="margin:12px 0 0;font-size:17px;line-height:1.55">{{q.a}}</p></details>
+</sc-for>
+</div>
+<p style="margin:0;font-size:16px">Still have a question? Call <a href="#">(929) 358-5330</a> or email <a href="#">theharlemdancerswarehouse@gmail.com</a>.</p>
+</div>
+</section>
+
+<section id="give" style="background:#DA2A2F;color:#FFFFFF">
+<div style="max-width:1320px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:0 56px;align-items:stretch">
+<div style="flex:1 1 300px;min-width:0;max-width:420px;min-height:420px;position:relative;overflow:hidden;background:#F2EFEA;align-self:stretch;margin-top:-56px;border:6px solid #141414;border-bottom:0"><img src="img/dancer-bow-tie.jpg" alt="A young dancer in a bow tie, smiling with one arm raised" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;"></div>
+<div style="flex:2 1 520px;min-width:0;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:72px 0">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(48px,6vw,96px);line-height:.84;text-transform:uppercase">Keep the floor open.</h2>
+<p style="margin:0;font-size:18px;line-height:1.55;max-width:560px">Grandparents, neighbors and alumni: your gift keeps classes affordable for Harlem families. We are a 501(c)(3) nonprofit.</p>
+</div>
+<a href="A-Give.dc.html" style="background:#FFFFFF;color:#141414;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;padding:18px 28px">Give monthly →</a>
+</div>
+</div>
+</section>
+
+<footer style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:56px 32px 40px;display:flex;flex-direction:column;gap:28px">
+<div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(56px,10vw,160px);line-height:.8;text-transform:uppercase">Warehouse</div>
+<div style="height:10px;background:#DA2A2F"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;font-size:15px;line-height:1.6">
+<div>6 Edgecombe Ave, 4th floor<br>Mott Hall High School<br>New York, NY 10030<br><a href="A-Families.dc.html#here" style="color:#F5F3EE">Get directions</a></div>
+<div>(929) 358-5330<br><a href="#" style="color:#F5F3EE">theharlemdancerswarehouse@gmail.com</a></div>
+<div>The Harlem Dancer’s Warehouse, Inc.<br>501(c)(3) nonprofit</div>
+<div style="display:flex;gap:16px"><a href="https://www.youtube.com/@theharlemdancerswarehouse" target="_blank" rel="noopener" style="color:#F5F3EE">YouTube</a><a href="https://www.instagram.com/theharlemdancerswarehouse/" target="_blank" rel="noopener" style="color:#F5F3EE">Instagram</a><a href="https://www.facebook.com/thedancerswarehouseinc/" target="_blank" rel="noopener" style="color:#F5F3EE">Facebook</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7100}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { age: 5 }; }
+renderVals() {
+const all = [
+{ name: 'Creative Dance', lo: 2, hi: 3, time: '9:30 a.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Tap, Ballet & Tumbling', lo: 3, hi: 4, time: '10:00 a.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'African Dance', lo: 5, hi: 7, time: '10:00 a.m.', teacher: 'Lorry C. Francois' },
+{ name: 'Ballet & Tap', lo: 5, hi: 6, time: '11:00 a.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Haitian & West African', lo: 7, hi: 9, time: '11:00 a.m.', teacher: 'Lorry C. Francois' },
+{ name: 'Tap & Ballet', lo: 7, hi: 9, time: '12:00 p.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Hip-Hop', lo: 5, hi: 6, time: '12:00 p.m.', teacher: 'Tweetie Boogie' },
+{ name: 'Tap, all levels', lo: 2, hi: 18, time: '12:00 p.m.', teacher: 'Josette Wiggan' },
+{ name: 'Tap, Ballet & Tumbling', lo: 4, hi: 5, time: '1:00 p.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Hip-Hop', lo: 7, hi: 9, time: '1:00 p.m.', teacher: 'Conrad Rochester' },
+{ name: 'Tap & Ballet', lo: 10, hi: 12, time: '1:00 p.m.', teacher: '[Teacher TBA]' },
+{ name: 'Hip-Hop', lo: 10, hi: 12, time: '1:00 p.m.', teacher: 'Conrad Rochester' },
+{ name: 'Hip-Hop', lo: 13, hi: 18, time: '1:00 p.m.', teacher: 'Conrad Rochester' }
+];
+const groups = [[2,2,'2'],[3,3,'3'],[4,4,'4'],[5,5,'5'],[6,6,'6'],[7,9,'7–9'],[10,12,'10–12'],[13,18,'13+']];
+const age = this.state.age;
+const g = groups.find((x) => x[0] === age) || groups[3];
+const classes = all.filter((c) => c.lo <= g[1] && c.hi >= g[0]).map((c) => ({ ...c, ages: c.lo === 2 && c.hi === 18 ? 'All ages' : c.lo + '–' + c.hi }));
+const ages = groups.map((x) => ({ label: x[2], on: x[0] === age ? 'true' : 'false', bg: x[0] === age ? '#DA2A2F' : '#F5F3EE', fg: x[0] === age ? '#FFFFFF' : '#141414', pick: () => this.setState({ age: x[0] }) }));
+return {
+ages, classes,
+countLabel: classes.length + ' CLASSES FOR AGE ' + g[2],
+faculty: [
+{ name: 'Ms. Faye McQueen', src: 'img/faye-portrait.jpg', pos: '45% 30%', style: 'FOUNDER · CREATIVE, TAP, BALLET', note: 'Ailey- and Graham-trained. Teaches the 2- to 9-year-olds.' },
+{ name: 'Josette Wiggan', src: 'img/josette.jpg', pos: '50% 30%', style: 'TAP', note: 'Two Cirque du Soleil tours; performed at the White House.' },
+{ name: 'Conrad Rochester', src: 'img/conrad.jpg', pos: '50% 25%', style: 'HIP-HOP · HOUSE', note: 'Founder of The Loft Practice.' },
+{ name: 'Lorry C. Francois', src: 'img/lorry.jpg', pos: '50% 30%', style: 'HAITIAN · WEST AFRICAN', note: 'Author, painter and teaching artist.' },
+{ name: 'Tyrone Owusu Slater', src: 'img/tyrone.jpg', pos: '50% 30%', style: 'AFRICAN DRUM', note: 'African drummer with ensembles across New York.' },
+{ name: 'Indigo Blu', src: 'img/indigo.jpg', pos: '50% 22%', style: 'TAP · BALLET', note: 'Musical theater performer and choreographer.' }
+],
+faq: [
+{ q: 'What does it cost?', a: '[Tuition per month or per semester, registration fee, sibling discount: to confirm with Ms. Faye.]' },
+{ q: 'Is financial help available?', a: '[Scholarship or sliding-scale policy: to confirm.]' },
+{ q: 'Can my child try a class first?', a: '[Trial-class policy: to confirm.]' },
+{ q: 'What should they wear?', a: 'Each class has its own attire requirements. Check the attire guide before your first Saturday.' },
+{ q: 'Do I stay during class?', a: '[Drop-off and pickup policy: to confirm.]' },
+{ q: 'Is there a recital?', a: 'Yes. Our spring recital takes place each June in the Mott Hall HS auditorium. [Who performs and any costume fee: to confirm.]' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

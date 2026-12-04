@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · The Warehouse — phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width:1346px;height:980px;box-sizing:border-box;background:#D9D5CD;padding:40px;display:flex;gap:48px;font-family:'Inter Tight',system-ui,sans-serif;color:#141414">
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#3B3936">1 · FIRST LOAD</div>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#E6E2DA;border-radius:28px;box-shadow:0 0 0 8px #141414">
+<div style="background:#141414;color:#F5F3EE;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+<span style="border:3px solid #F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:20px;padding:3px 6px;line-height:1">HDW</span>
+<button aria-label="Open menu" style="width:44px;height:44px;background:transparent;border:0;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:center"><span style="width:24px;height:3px;background:#F5F3EE"></span><span style="width:24px;height:3px;background:#F5F3EE"></span><span style="width:24px;height:3px;background:#F5F3EE"></span></button>
+</div>
+<div style="padding:22px 20px;display:flex;flex-direction:column;gap:16px">
+<span style="align-self:flex-start;background:#141414;color:#F6C445;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;padding:6px 9px">NOW ENROLLING · 2026–27</span>
+<h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:60px;line-height:.86;text-transform:uppercase">Seven styles.<br>One floor.<br><span style="color:#DA2A2F">Every Saturday.</span></h1>
+<p style="margin:0;font-size:17px;line-height:1.45">Dance classes for kids 2 to 18 in Central Harlem. Saturdays, 9:30 a.m.–2 p.m., Mott Hall High School.</p>
+<a href="#" style="background:#DA2A2F;color:#FFFFFF;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;padding:16px">Find a class for my child →</a>
+</div>
+<div style="height:300px;margin:0 20px;background:#7A5C48;color:#F5F3EE;border-bottom:10px solid #DA2A2F;font-family:'JetBrains Mono',monospace;font-size:11px;box-sizing:border-box;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:16px;box-sizing:border-box"><img src="img/faye-class-decal.jpg" alt="Ms. Faye with her youngest dancers under the Born to Dance wall" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%;"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#141414;padding:12px 16px 24px;display:flex;gap:10px">
+<a href="#" style="flex:1;background:#DA2A2F;color:#FFFFFF;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:13px 0">Find a class</a>
+<a href="#" style="width:96px;border:2px solid #F5F3EE;color:#F5F3EE;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:11px 0">Give</a>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#3B3936">2 · CLASS FINDER (TAP AN AGE)</div>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F5F3EE;border-radius:28px;box-shadow:0 0 0 8px #141414">
+<div style="background:#141414;color:#F5F3EE;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+<span style="border:3px solid #F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:20px;padding:3px 6px;line-height:1">HDW</span>
+<button aria-label="Open menu" style="width:44px;height:44px;background:transparent;border:0;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:center"><span style="width:24px;height:3px;background:#F5F3EE"></span><span style="width:24px;height:3px;background:#F5F3EE"></span><span style="width:24px;height:3px;background:#F5F3EE"></span></button>
+</div>
+<div style="padding:20px 20px 0;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;line-height:.88;text-transform:uppercase">How old is your dancer?</h2>
+<div role="group" aria-label="Choose an age" style="display:flex;overflow-x:auto;border:2px solid #141414;margin-right:-20px">
+<sc-for list="{{ages}}" as="a" hint-placeholder-count="8">
+<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="flex:none;min-width:56px;height:48px;padding:0 12px;border:0;border-right:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
+</sc-for>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:#55524C">{{countLabel}}</div>
+</div>
+<div style="padding:4px 20px 100px;display:flex;flex-direction:column">
+<sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
+<div style="border-top:2px solid #141414;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{c.time}} · {{c.ages}}</span>
+<a href="#" style="grid-row:span 3;background:#141414;color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;padding:12px 14px">Enroll</a>
+<span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1">{{c.name}}</span>
+<span style="font-size:14px;color:#3B3936">{{c.teacher}}</span>
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#141414;padding:12px 16px 24px;display:flex;gap:10px">
+<a href="#" style="flex:1;background:#DA2A2F;color:#FFFFFF;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:13px 0">Find a class</a>
+<a href="#" style="width:96px;border:2px solid #F5F3EE;color:#F5F3EE;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:11px 0">Give</a>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#3B3936">3 · MENU OPEN</div>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#141414;color:#F5F3EE;border-radius:28px;box-shadow:0 0 0 8px #141414">
+<div style="height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3A3835">
+<span style="border:3px solid #F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:20px;padding:3px 6px;line-height:1">HDW</span>
+<button aria-label="Close menu" style="width:44px;height:44px;background:transparent;border:0;color:#F5F3EE;font-size:34px;line-height:1">×</button>
+</div>
+<nav aria-label="Main" style="padding:8px 20px 0;display:flex;flex-direction:column">
+<a href="A-Classes.dc.html" style="color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;padding:12px 0;border-bottom:1px solid #3A3835">Classes</a>
+<a href="A-Teachers.dc.html" style="color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;padding:12px 0;border-bottom:1px solid #3A3835">Teachers</a>
+<a href="A-Families.dc.html" style="color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;padding:12px 0;border-bottom:1px solid #3A3835">For parents</a>
+<a href="A-Recital.dc.html" style="color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;padding:12px 0;border-bottom:1px solid #3A3835">Recital</a>
+<a href="A-Gallery.dc.html" style="color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;padding:12px 0;border-bottom:1px solid #3A3835">Gallery</a>
+<a href="A-Story.dc.html" style="color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;padding:12px 0;border-bottom:1px solid #3A3835">Our story</a>
+</nav>
+<div style="padding:18px 20px 0;display:flex;flex-direction:column;gap:6px;font-size:15px;color:#D8D4CC">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#F6C445">SATURDAYS · 9:30 A.M.–2 P.M.</span>
+<span>6 Edgecombe Ave, 4th floor · Mott Hall HS</span>
+<span>(929) 358-5330 · <a href="A-Families.dc.html" style="color:#F5F3EE">En español</a></span>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#141414;border-top:1px solid #3A3835;padding:12px 16px 24px;display:flex;gap:10px">
+<a href="A-Classes.dc.html" style="flex:1;background:#DA2A2F;color:#FFFFFF;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:13px 0">Find a class</a>
+<a href="A-Give.dc.html" style="width:96px;border:2px solid #F5F3EE;color:#F5F3EE;text-decoration:none;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;padding:11px 0">Give</a>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1346,"height":980}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { age: 5 }; }
+renderVals() {
+const all = [
+{ name: 'Creative Dance', lo: 2, hi: 3, time: '9:30 a.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Tap, Ballet & Tumbling', lo: 3, hi: 4, time: '10:00 a.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'African Dance', lo: 5, hi: 7, time: '10:00 a.m.', teacher: 'Lorry C. Francois' },
+{ name: 'Ballet & Tap', lo: 5, hi: 6, time: '11:00 a.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Haitian & West African', lo: 7, hi: 9, time: '11:00 a.m.', teacher: 'Lorry C. Francois' },
+{ name: 'Tap & Ballet', lo: 7, hi: 9, time: '12:00 p.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Hip-Hop', lo: 5, hi: 6, time: '12:00 p.m.', teacher: 'Tweetie Boogie' },
+{ name: 'Tap, all levels', lo: 2, hi: 18, time: '12:00 p.m.', teacher: 'Josette Wiggan' },
+{ name: 'Tap, Ballet & Tumbling', lo: 4, hi: 5, time: '1:00 p.m.', teacher: 'Ms. Faye McQueen' },
+{ name: 'Hip-Hop', lo: 7, hi: 9, time: '1:00 p.m.', teacher: 'Conrad Rochester' },
+{ name: 'Tap & Ballet', lo: 10, hi: 12, time: '1:00 p.m.', teacher: '[Teacher TBA]' },
+{ name: 'Hip-Hop', lo: 10, hi: 12, time: '1:00 p.m.', teacher: 'Conrad Rochester' },
+{ name: 'Hip-Hop', lo: 13, hi: 18, time: '1:00 p.m.', teacher: 'Conrad Rochester' }
+];
+const groups = [[2,2,'2'],[3,3,'3'],[4,4,'4'],[5,5,'5'],[6,6,'6'],[7,9,'7–9'],[10,12,'10–12'],[13,18,'13+']];
+const age = this.state.age;
+const g = groups.find((x) => x[0] === age) || groups[3];
+const classes = all.filter((c) => c.lo <= g[1] && c.hi >= g[0]).map((c) => ({ ...c, ages: c.lo === 2 && c.hi === 18 ? 'ALL AGES' : 'AGES ' + c.lo + '–' + c.hi }));
+const ages = groups.map((x) => ({ label: x[2], on: x[0] === age ? 'true' : 'false', bg: x[0] === age ? '#DA2A2F' : '#F5F3EE', fg: x[0] === age ? '#FFFFFF' : '#141414', pick: () => this.setState({ age: x[0] }) }));
+return { ages, classes, countLabel: classes.length + ' CLASSES FOR AGE ' + g[2] + ' · ALL ON SATURDAY' };
+}
+}
+</script>
+</body>
+</html>

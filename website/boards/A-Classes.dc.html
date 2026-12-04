@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · The Warehouse — Classes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#DA2A2F}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="background:#F5F3EE;color:#141414;font-family:'Inter Tight',system-ui,sans-serif">
+
+<header style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a href="A-Home.dc.html" style="display:flex;align-items:center;gap:12px;color:#F5F3EE;text-decoration:none"><span style="border:3px solid #F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;padding:4px 7px;line-height:1">HDW</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em">The Harlem Dancer’s Warehouse</span></a>
+<nav style="display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500"><a href="A-Classes.dc.html" aria-current="page" style="color:#F6C445;text-decoration:none">Classes</a><a href="A-Teachers.dc.html" style="color:#F5F3EE;text-decoration:none">Teachers</a><a href="A-Families.dc.html" style="color:#F5F3EE;text-decoration:none">For parents</a><a href="A-Recital.dc.html" style="color:#F5F3EE;text-decoration:none">Recital</a><a href="A-Gallery.dc.html" style="color:#F5F3EE;text-decoration:none">Gallery</a><a href="A-Story.dc.html" style="color:#F5F3EE;text-decoration:none">Our story</a></nav>
+<div style="display:flex;gap:10px"><a href="A-Give.dc.html" style="color:#F5F3EE;text-decoration:none;border:2px solid #F5F3EE;padding:10px 16px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Give</a><a href="#finder" style="color:#FFFFFF;text-decoration:none;background:#DA2A2F;padding:12px 18px;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Find a class</a></div>
+</div>
+</header>
+
+<section style="background:#E6E2DA;border-bottom:14px solid #DA2A2F">
+<div style="max-width:1320px;margin:0 auto;padding:56px 32px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:#55524C">CLASSES · FALL/SPRING 2026–27</span>
+<h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(60px,8vw,128px);line-height:.84;text-transform:uppercase">Every class.<br>Every Saturday.</h1>
+<p style="margin:0;font-size:20px;line-height:1.5;max-width:620px">13 classes for kids ages 2 to 18, from 9:30 a.m. to 2 p.m. on the 4th floor of Mott Hall High School. Pick an age, or see the whole day.</p>
+</div>
+<div style="flex:0 1 360px;min-width:0;background:#141414;color:#F5F3EE;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#F6C445">HOW ENROLLING WORKS</span>
+<span style="font-size:16px;line-height:1.5">Each Enroll button opens that class in Akada, our registration system. Make one family account, then add classes for each child.</span>
+<a href="#" style="color:#F5F3EE;font-size:15px;font-weight:600">Need help? Call (929) 358-5330</a>
+</div>
+</div>
+</section>
+
+<section id="finder" style="max-width:1320px;margin:0 auto;padding:56px 32px 72px;display:flex;flex-direction:column;gap:22px">
+<div role="group" aria-label="Schedule view" style="display:flex;gap:0;border:2px solid #141414;align-self:flex-start">
+<button aria-pressed="{{byAgeSel}}" onClick="{{showAge}}" style="min-height:52px;padding:0 22px;border:0;border-right:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;background:{{ageTabBg}};color:{{ageTabFg}}">By age</button>
+<button aria-pressed="{{byDaySel}}" onClick="{{showDay}}" style="min-height:52px;padding:0 22px;border:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;background:{{dayTabBg}};color:{{dayTabFg}}">Whole Saturday</button>
+</div>
+<sc-if value="{{isAge}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:.9;text-transform:uppercase">How old is your dancer?</h2>
+<div role="group" aria-label="Choose an age" style="display:flex;flex-wrap:wrap;border:2px solid #141414;align-self:flex-start">
+<sc-for list="{{ages}}" as="a" hint-placeholder-count="8">
+<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:72px;min-height:56px;padding:0 16px;border:0;border-right:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C">{{countLabel}}</p>
+</div>
+</sc-if>
+<sc-if value="{{isDay}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:.9;text-transform:uppercase">The whole Saturday, 9:30 to 2</h2>
+</sc-if>
+<div class="tbl-wrap" style="overflow-x:auto"><div style="min-width:820px;border-top:2px solid #141414">
+<div class="tbl-head" style="display:grid;grid-template-columns:120px minmax(0,1fr) 110px 200px 90px 150px;gap:16px;padding:10px 0;border-bottom:1px solid #CFCAC0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C"><span>TIME</span><span>CLASS</span><span>AGES</span><span>TEACHER</span><span>LEVEL</span><span></span></div>
+<sc-for list="{{rows}}" as="c" hint-placeholder-count="5">
+<div class="tbl-row" style="display:grid;grid-template-columns:120px minmax(0,1fr) 110px 200px 90px 150px;gap:16px;padding:14px 0;border-bottom:1px solid #CFCAC0;align-items:center">
+<span style="font-family:'JetBrains Mono',monospace;font-size:15px">{{c.time}}</span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;line-height:1">{{c.name}}</span><span style="font-size:14px;color:#55524C">{{c.desc}}</span></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{c.ages}}</span>
+<span style="font-size:15px">{{c.teacher}}</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{c.level}}</span>
+<a href="#" style="background:#141414;color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;padding:12px 14px;text-align:center">Enroll →</a>
+</div>
+</sc-for>
+</div></div>
+</section>
+
+<section id="attire" style="background:#141414;color:#F5F3EE">
+<div style="max-width:1320px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(44px,5vw,76px);line-height:.88;text-transform:uppercase">What to wear, by level</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;max-width:760px;color:#D8D4CC">Each level has its own leotard color. Your child’s level is listed next to each class above.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:2px;background:#3A3835;border:2px solid #3A3835">
+<sc-for list="{{attire}}" as="t" hint-placeholder-count="5">
+<div style="background:#141414;padding:22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:28px;height:28px;background:{{t.swatch}};border:2px solid #F5F3EE"></span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:30px;text-transform:uppercase;line-height:1">{{t.level}}</span></div>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#F6C445">{{t.who}}</span>
+<span style="font-size:15px;line-height:1.5"><strong>Leotard look:</strong> {{t.leo}}</span>
+<span style="font-size:15px;line-height:1.5"><strong>Tee look:</strong> {{t.tee}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;line-height:1.55;color:#D8D4CC">
+<span style="flex:1 1 380px"><strong style="color:#F5F3EE">African classes:</strong> dancers go barefoot with convertible tights rolled up, plus a loppa (1 yard of African fabric, any color). A gele head wrap is welcome, not required.</span>
+<span style="flex:1 1 380px"><strong style="color:#F5F3EE">Please skip:</strong> Crocs, light-up sneakers and sneakers with heels.</span>
+</div>
+<a href="#" style="align-self:flex-start;color:#F5F3EE;font-weight:600">Download the full attire list with brands and sizes</a>
+</div>
+</section>
+
+<footer style="background:#141414;color:#F5F3EE;border-top:10px solid #DA2A2F">
+<div style="max-width:1320px;margin:0 auto;padding:48px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;font-size:15px;line-height:1.6">
+<div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;text-transform:uppercase;line-height:.9">Warehouse</div>
+<div>6 Edgecombe Ave, 4th floor<br>Mott Hall High School<br>New York, NY 10030</div>
+<div>(929) 358-5330<br><a href="#" style="color:#F5F3EE">theharlemdancerswarehouse@gmail.com</a></div>
+<div>501(c)(3) nonprofit<br><a href="https://www.youtube.com/@theharlemdancerswarehouse" target="_blank" rel="noopener" style="color:#F5F3EE">YouTube</a> · <a href="https://www.instagram.com/theharlemdancerswarehouse/" target="_blank" rel="noopener" style="color:#F5F3EE">Instagram</a> · <a href="https://www.facebook.com/thedancerswarehouseinc/" target="_blank" rel="noopener" style="color:#F5F3EE">Facebook</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { age: 5, view: 'age' }; }
+renderVals() {
+const all = [
+{ name: 'Creative Dance', lo: 2, hi: 3, time: '9:30 a.m.', teacher: 'Ms. Faye McQueen', level: 'T1', desc: 'First steps: rhythm, balance and moving to music.' },
+{ name: 'Tap, Ballet & Tumbling', lo: 3, hi: 4, time: '10:00 a.m.', teacher: 'Ms. Faye McQueen', level: 'T2', desc: 'Three short styles in one class.' },
+{ name: 'African Dance', lo: 5, hi: 7, time: '10:00 a.m.', teacher: 'Lorry C. Francois', level: 'K1', desc: 'African dance for young beginners.' },
+{ name: 'Ballet & Tap', lo: 5, hi: 6, time: '11:00 a.m.', teacher: 'Ms. Faye McQueen', level: 'K1', desc: 'Ballet and tap technique.' },
+{ name: 'Haitian & West African', lo: 7, hi: 9, time: '11:00 a.m.', teacher: 'Lorry C. Francois', level: 'PW', desc: 'Haitian and West African dance.' },
+{ name: 'Tap & Ballet', lo: 7, hi: 9, time: '12:00 p.m.', teacher: 'Ms. Faye McQueen', level: 'PW', desc: 'Tap and ballet technique.' },
+{ name: 'Hip-Hop', lo: 5, hi: 6, time: '12:00 p.m.', teacher: 'Tweetie Boogie', level: 'K1', desc: 'Upbeat hip-hop and urban movement.' },
+{ name: 'Tap, all levels', lo: 2, hi: 18, time: '12:00 p.m.', teacher: 'Josette Wiggan', level: 'PT', desc: 'Basic tap for any age.' },
+{ name: 'Tap, Ballet & Tumbling', lo: 4, hi: 5, time: '1:00 p.m.', teacher: 'Ms. Faye McQueen', level: 'T3', desc: 'Three short styles in one class.' },
+{ name: 'Hip-Hop', lo: 7, hi: 9, time: '1:00 p.m.', teacher: 'Conrad Rochester', level: 'PW', desc: 'Upbeat hip-hop and urban movement.' },
+{ name: 'Tap & Ballet', lo: 10, hi: 12, time: '1:00 p.m.', teacher: '[Teacher TBA]', level: 'PT', desc: 'Tap and ballet technique.' },
+{ name: 'Hip-Hop', lo: 10, hi: 12, time: '1:00 p.m.', teacher: 'Conrad Rochester', level: 'PT', desc: 'Upbeat hip-hop and urban movement.' },
+{ name: 'Hip-Hop', lo: 13, hi: 18, time: '1:00 p.m.', teacher: 'Conrad Rochester', level: 'TN', desc: 'Upbeat hip-hop and urban movement.' }
+];
+const groups = [[2,2,'2'],[3,3,'3'],[4,4,'4'],[5,5,'5'],[6,6,'6'],[7,9,'7–9'],[10,12,'10–12'],[13,18,'13+']];
+const age = this.state.age, isAge = this.state.view === 'age';
+const g = groups.find((x) => x[0] === age) || groups[3];
+const fmt = (c) => ({ ...c, ages: c.lo === 2 && c.hi === 18 ? 'All ages' : c.lo + '–' + c.hi });
+const rows = (isAge ? all.filter((c) => c.lo <= g[1] && c.hi >= g[0]) : all).map(fmt);
+const ages = groups.map((x) => ({ label: x[2], on: x[0] === age ? 'true' : 'false', bg: x[0] === age ? '#DA2A2F' : '#F5F3EE', fg: x[0] === age ? '#FFFFFF' : '#141414', pick: () => this.setState({ age: x[0] }) }));
+return {
+ages, rows, isAge, isDay: !isAge,
+countLabel: rows.length + ' CLASSES FOR AGE ' + g[2],
+byAgeSel: isAge ? 'true' : 'false', byDaySel: isAge ? 'false' : 'true',
+ageTabBg: isAge ? '#141414' : '#F5F3EE', ageTabFg: isAge ? '#F5F3EE' : '#141414',
+dayTabBg: isAge ? '#F5F3EE' : '#141414', dayTabFg: isAge ? '#141414' : '#F5F3EE',
+showAge: () => this.setState({ view: 'age' }), showDay: () => this.setState({ view: 'day' }),
+attire: [
+{ level: 'T1', who: 'CREATIVE DANCE · AGES 2–3', swatch: '#F4A9C4', leo: 'pink leotard with tutu, pink tights, pink ballet slippers.', tee: 'white tee, black joggers, black ballet slippers.' },
+{ level: 'T2', who: 'TAP, BALLET & TUMBLING · AGES 3–4', swatch: '#141414', leo: 'black leotard with tutu, pink tights, pink ballet slippers, black tap shoes.', tee: 'white tee, black joggers, black ballet slippers, black tap shoes.' },
+{ level: 'T3', who: 'TAP, BALLET & TUMBLING · AGES 4–5', swatch: '#7A4FB5', leo: 'purple leotard, pink tights, pink ballet slippers, black tap shoes.', tee: 'white tee, black joggers, black ballet slippers, black tap shoes.' },
+{ level: 'K1', who: 'AGES 5–7', swatch: '#3B6FD4', leo: 'blue leotard with tutu, convertible tights, black tap shoes.', tee: 'white tee, black sweatpants, black tap shoes.' },
+{ level: 'PT · PW · TN', who: 'AGES 7–18', swatch: '#DA2A2F', leo: 'red ballet leotard, convertible tights, tap shoes, pink ballet shoes.', tee: 'white tee, black sweatpants, black ballet shoes, black tap shoes.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

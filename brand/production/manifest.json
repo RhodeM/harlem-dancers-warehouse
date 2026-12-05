@@ -1,0 +1,182 @@
+{
+ "spotlight-A": {
+  "name": "The Spotlight Stage",
+  "look": "A",
+  "files": [
+   "hdw-spotlight-a-horizontal-reversed.svg",
+   "hdw-spotlight-a-horizontal.png",
+   "hdw-spotlight-a-horizontal.svg",
+   "hdw-spotlight-a-icon-180.png",
+   "hdw-spotlight-a-icon-32.png",
+   "hdw-spotlight-a-icon-512.png",
+   "hdw-spotlight-a-icon.svg",
+   "hdw-spotlight-a-one-colour.svg",
+   "hdw-spotlight-a-primary-reversed.svg",
+   "hdw-spotlight-a-primary.png",
+   "hdw-spotlight-a-primary.svg",
+   "hdw-spotlight-a-wordmark.svg"
+  ]
+ },
+ "spotlight-B": {
+  "name": "The Spotlight Stage",
+  "look": "B",
+  "files": [
+   "hdw-spotlight-b-horizontal-reversed.svg",
+   "hdw-spotlight-b-horizontal.png",
+   "hdw-spotlight-b-horizontal.svg",
+   "hdw-spotlight-b-icon-180.png",
+   "hdw-spotlight-b-icon-32.png",
+   "hdw-spotlight-b-icon-512.png",
+   "hdw-spotlight-b-icon.svg",
+   "hdw-spotlight-b-one-colour.svg",
+   "hdw-spotlight-b-primary-reversed.svg",
+   "hdw-spotlight-b-primary.png",
+   "hdw-spotlight-b-primary.svg",
+   "hdw-spotlight-b-wordmark.svg"
+  ]
+ },
+ "stencil-A": {
+  "name": "The Stencil",
+  "look": "A",
+  "files": [
+   "hdw-stencil-a-horizontal-reversed.svg",
+   "hdw-stencil-a-horizontal.png",
+   "hdw-stencil-a-horizontal.svg",
+   "hdw-stencil-a-icon-180.png",
+   "hdw-stencil-a-icon-32.png",
+   "hdw-stencil-a-icon-512.png",
+   "hdw-stencil-a-icon.svg",
+   "hdw-stencil-a-one-colour.svg",
+   "hdw-stencil-a-primary-reversed.svg",
+   "hdw-stencil-a-primary.png",
+   "hdw-stencil-a-primary.svg",
+   "hdw-stencil-a-wordmark.svg"
+  ]
+ },
+ "stencil-B": {
+  "name": "The Stencil",
+  "look": "B",
+  "files": [
+   "hdw-stencil-b-horizontal-reversed.svg",
+   "hdw-stencil-b-horizontal.png",
+   "hdw-stencil-b-horizontal.svg",
+   "hdw-stencil-b-icon-180.png",
+   "hdw-stencil-b-icon-32.png",
+   "hdw-stencil-b-icon-512.png",
+   "hdw-stencil-b-icon.svg",
+   "hdw-stencil-b-one-colour.svg",
+   "hdw-stencil-b-primary-reversed.svg",
+   "hdw-stencil-b-primary.png",
+   "hdw-stencil-b-primary.svg",
+   "hdw-stencil-b-wordmark.svg"
+  ]
+ },
+ "barre-A": {
+  "name": "Barre H",
+  "look": "A",
+  "files": [
+   "hdw-barre-a-horizontal-reversed.svg",
+   "hdw-barre-a-horizontal.png",
+   "hdw-barre-a-horizontal.svg",
+   "hdw-barre-a-icon-180.png",
+   "hdw-barre-a-icon-32.png",
+   "hdw-barre-a-icon-512.png",
+   "hdw-barre-a-icon.svg",
+   "hdw-barre-a-one-colour.svg",
+   "hdw-barre-a-primary-reversed.svg",
+   "hdw-barre-a-primary.png",
+   "hdw-barre-a-primary.svg",
+   "hdw-barre-a-wordmark.svg"
+  ]
+ },
+ "barre-B": {
+  "name": "Barre H",
+  "look": "B",
+  "files": [
+   "hdw-barre-b-horizontal-reversed.svg",
+   "hdw-barre-b-horizontal.png",
+   "hdw-barre-b-horizontal.svg",
+   "hdw-barre-b-icon-180.png",
+   "hdw-barre-b-icon-32.png",
+   "hdw-barre-b-icon-512.png",
+   "hdw-barre-b-icon.svg",
+   "hdw-barre-b-one-colour.svg",
+   "hdw-barre-b-primary-reversed.svg",
+   "hdw-barre-b-primary.png",
+   "hdw-barre-b-primary.svg",
+   "hdw-barre-b-wordmark.svg"
+  ]
+ },
+ "gatea-A": {
+  "name": "The Gate A",
+  "look": "A",
+  "files": [
+   "hdw-gatea-a-horizontal-reversed.svg",
+   "hdw-gatea-a-horizontal.png",
+   "hdw-gatea-a-horizontal.svg",
+   "hdw-gatea-a-icon-180.png",
+   "hdw-gatea-a-icon-32.png",
+   "hdw-gatea-a-icon-512.png",
+   "hdw-gatea-a-icon.svg",
+   "hdw-gatea-a-one-colour.svg",
+   "hdw-gatea-a-primary-reversed.svg",
+   "hdw-gatea-a-primary.png",
+   "hdw-gatea-a-primary.svg",
+   "hdw-gatea-a-wordmark.svg"
+  ]
+ },
+ "gatea-B": {
+  "name": "The Gate A",
+  "look": "B",
+  "files": [
+   "hdw-gatea-b-horizontal-reversed.svg",
+   "hdw-gatea-b-horizontal.png",
+   "hdw-gatea-b-horizontal.svg",
+   "hdw-gatea-b-icon-180.png",
+   "hdw-gatea-b-icon-32.png",
+   "hdw-gatea-b-icon-512.png",
+   "hdw-gatea-b-icon.svg",
+   "hdw-gatea-b-one-colour.svg",
+   "hdw-gatea-b-primary-reversed.svg",
+   "hdw-gatea-b-primary.png",
+   "hdw-gatea-b-primary.svg",
+   "hdw-gatea-b-wordmark.svg"
+  ]
+ },
+ "gatesup-A": {
+  "name": "Gates Up with Ms. Faye",
+  "look": "A",
+  "files": [
+   "hdw-gatesup-a-horizontal-reversed.svg",
+   "hdw-gatesup-a-horizontal.png",
+   "hdw-gatesup-a-horizontal.svg",
+   "hdw-gatesup-a-icon-180.png",
+   "hdw-gatesup-a-icon-32.png",
+   "hdw-gatesup-a-icon-512.png",
+   "hdw-gatesup-a-icon.svg",
+   "hdw-gatesup-a-one-colour.svg",
+   "hdw-gatesup-a-primary-reversed.svg",
+   "hdw-gatesup-a-primary.png",
+   "hdw-gatesup-a-primary.svg",
+   "hdw-gatesup-a-wordmark.svg"
+  ]
+ },
+ "gatesup-B": {
+  "name": "Gates Up with Ms. Faye",
+  "look": "B",
+  "files": [
+   "hdw-gatesup-b-horizontal-reversed.svg",
+   "hdw-gatesup-b-horizontal.png",
+   "hdw-gatesup-b-horizontal.svg",
+   "hdw-gatesup-b-icon-180.png",
+   "hdw-gatesup-b-icon-32.png",
+   "hdw-gatesup-b-icon-512.png",
+   "hdw-gatesup-b-icon.svg",
+   "hdw-gatesup-b-one-colour.svg",
+   "hdw-gatesup-b-primary-reversed.svg",
+   "hdw-gatesup-b-primary.png",
+   "hdw-gatesup-b-primary.svg",
+   "hdw-gatesup-b-wordmark.svg"
+  ]
+ }
+}

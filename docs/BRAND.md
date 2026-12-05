@@ -117,3 +117,26 @@ Both looks keep the type and palette defined in their `*-Look` / `*-Identity` bo
   - Never a female figure between thin vertical poles.
   - No barre/bar puns.
   - No red rope between posts.
+
+## Wave 6: the Barre H + Ms. Faye (Dec 5, 2026)
+- **Fidelity:** Rhoden asked why the silhouette looked abstracted. It had been smoothed, and the arm lifted 14°, to avoid a salute read. A re-test showed her **true outline is low risk whenever her hand rests on a barre post**. Standing alone, her straight arm still reads as a salute (medium; high in red on black).
+- **Rule:** use the true silhouette only where her hand meets a post. Use the softened one where she stands free.
+- **Twelve designs drawn; five passed:**
+  1. At the Barre, true to her (recommended).
+  2. HARLEM drop-cap wordmark.
+  3. The Plate (app icon).
+  4. The Rail (horizontal: rail + name).
+  5. The Sun (medallion).
+- **Killed, with reasons:**
+  - The Weave: censor bar on a nude-reading body.
+  - Raise the Barre: gallows.
+  - The Crossbar: falling.
+  - The Mirror: ghost or watcher.
+  - Arched door plate: tombstone.
+  - Nameplate with posts: pole-dance pose.
+  - The Line (outline): stanchions or poles.
+- **Also avoid:**
+  - A white H on a coloured square (hospital sign).
+  - Red-on-black female figures (propaganda).
+  - Knob caps (bones).
+- **Recommendation:** a system made of #1 (logo), #2 (wordmark) and #3 (icon).

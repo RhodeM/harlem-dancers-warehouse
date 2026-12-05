@@ -3,6 +3,9 @@ import sys, os, json, base64
 sys.path.insert(0, '/home/claude/brand/v3'); sys.path.insert(0, '/home/claude/brand/v2')
 from posters3 import *
 from marks import mark_h, amp
+sys.path.insert(0, '/home/claude/brand/v4')
+from gate_dancer import gate_dancer
+DANCER = json.load(open('/home/claude/brand/v4/dancer_notes.json'))
 
 OUT = '/home/claude/brand/v3/review'
 COLD = json.load(open('/home/claude/brand/v3/coldreads3.json'))
@@ -119,6 +122,26 @@ def score_table():
     rows += '<tr class="tot"><th>Total (out of 24)</th>' + ''.join(f'<td>{t}</td>' for t in tot) + '</tr>'
     return f'<div class="scroll"><table class="score"><thead><tr><th></th><th>1 · Gates Up</th><th>4 · Corner</th><th>5 · Stoop</th><th>6 · Marquee</th></tr></thead><tbody>{rows}</tbody></table></div>'
 
+def dancer_section():
+    D = DANCER
+    tiles_ = ''.join(f'<figure class="tile">{inline(wrap(fr, bg, None, 8))}<figcaption>{lab}</figcaption></figure>' for fr, bg, lab in [
+        (gate_dancer(A['ink'], A['paper'], A['paper'], A['red'], A['ink'], 'faye'), A['paper'], 'Ms. Faye, Look A'),
+        (gate_dancer(B['ink'], B['paper'], B['pink'], B['violet'], B['ink'], 'faye'), B['pink'], 'Ms. Faye, Look B (cream light)'),
+        (gate_dancer(A['ink'], A['paper'], A['paper'], A['red'], A['ink'], 'girl'), A['paper'], 'Student, Look A'),
+        (gate_dancer(B['ink'], B['paper'], B['pink'], B['violet'], B['ink'], 'girl'), B['pink'], 'Student, Look B (cream light)')])
+    ph = ''.join(f'<figure class="ph"><img src="img/{p}.jpg" alt="{c}"><figcaption>{c}</figcaption></figure>' for p, c in [
+        ('gd-faye-wall', 'Wall sign, Ms. Faye, Look A'), ('gd-girl-program', 'Recital program, student, Look B'),
+        ('gd-faye-tee', 'Chest print, Ms. Faye, Look A'), ('gd-girl-tote', 'Tote, student, Look A')])
+    src = ''.join(f'<figure class="src"><img src="img/{p}" alt="{c}"><figcaption>{c}</figcaption></figure>' for p, c in [
+        ('src-faye.jpg', 'Source 1: Ms. Faye at the barre (her own photo)'), ('src-girl.jpg', 'Source 2: the dancer from our enrollment poster')])
+    notes = ''.join(f'<li>{n}</li>' for n in D['notes'])
+    return f'''<section class="band route dancer" id="dancer"><header class="rh"><p class="kick">New · your request</p><h2>Gates Up, with a dancer in the doorway</h2></header>
+<div class="two"><p class="lede">{D['lede']}</p><p>{D['how']}</p></div>
+<div class="srcs">{src}</div>
+<div class="tiles">{tiles_}</div>
+<h3>In the real world</h3><div class="photos">{ph}</div>
+<div class="two lists"><div><h4>What I’d do</h4><ul>{''.join(f'<li>{n}</li>' for n in D['do'])}</ul></div><div class="risk"><h4>What the red-team found</h4><ul>{notes}</ul></div></div></section>'''
+
 def build():
     cover = ''.join(f'<a class="cv" href="#{r["id"]}">{inline(wrap(r["marks"][0][0], r["marks"][0][1], None, 8))}<span><b>{r["n"]}</b> {r["name"]}{" · the one to beat" if r.get("bench") else ""}</span></a>' for r in ROUTES)
     rt = {'corner': corner(K, '#fff', K), 'stoop': stoop(K, K, '#9a9a9a'), 'marquee': marquee(K, '#fff', K, K)}
@@ -126,7 +149,7 @@ def build():
     rtrows = ''.join(f'<tr><th>{r["n"]} · {r["name"]}</th><td><div class="rtrow">' + ''.join(f'<figure>{inline(wrap(chr(10).join([f"<g transform={chr(39)}{t}{chr(39)}>{rt[r["id"]]}</g>"]), "#fff", None, 8))}<figcaption>{c}</figcaption></figure>' for c, t in cells) + '</div></td></tr>' for r in ROUTES if r['id'] in rt)
     cold = ''.join(f'<tr><th>{c["route"]}</th><td>{c["gut"]}</td><td>{c["flag"]}</td><td>{c["fix"]}</td><td class="lvl {c["risk"].split()[0].lower()}">{c["risk"]}</td></tr>' for c in COLD)
     html = open('/home/claude/brand/v3/shell3.html').read()
-    html = (html.replace('{{COVER}}', cover).replace('{{ROUTES}}', ''.join(route(r) for r in ROUTES))
+    html = (html.replace('{{COVER}}', cover).replace('{{ROUTES}}', dancer_section() + ''.join(route(r) for r in ROUTES))
                 .replace('{{SCORE}}', score_table()).replace('{{RTROWS}}', rtrows).replace('{{COLD}}', cold)
                 .replace('{{RETIRED}}', inline(wrap(amp(A['ink'], 13, 'butt', 0.84), A['paper'], None, 8)) + inline(wrap(mark_h(A['paper'], A['paper'], A['red']), A['ink'], None, 8))))
     open(f'{OUT}/index.html', 'w').write(html); print(len(html))

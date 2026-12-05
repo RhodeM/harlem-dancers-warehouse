@@ -66,3 +66,22 @@ Both looks keep the type and palette defined in their `*-Look` / `*-Identity` bo
   - Copy aimed at kids always also speaks to parents.
   - "Harlem, we've only just begun" stays inside the recital. On the street it reads as a gentrification boast.
   - No "meet us at the corner" copy.
+
+## Gates Up + dancer in the doorway (Dec 5, 2026)
+- **Sources:**
+  - Ms. Faye's own barre photo, from her training years.
+  - The arms-raised student from the enrollment poster (AI campaign image). Her hidden leg was redrawn.
+  - The studio's "Born to Dance" wall decal was not used: it is store-bought artwork that belongs to someone else.
+- **Cold read 5 (dancer versions):**
+  - A red frame with a figure in a lit doorway read as red-light imagery (medium to medium-high).
+  - Yellow light with a female silhouette read as cabaret or strip-club, and as a caution sign (medium).
+  - Faye's straight arm invites a salute joke.
+  - Some "shut in under the shutter" reading.
+  - All figures collapse at 32 px.
+- **Safest version:** Faye, ink frame, cream light (low risk).
+- **Recommendation:** keep the dancer out of the mark and use it in the moment instead (gate-up animation revealing real dancers, recital backdrop).
+- **If it goes in the mark anyway:**
+  - No red frame and no yellow light.
+  - Soften the arm.
+  - Use the plain gate below 64 px.
+  - Get Faye's consent to use her silhouette.

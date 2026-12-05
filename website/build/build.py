@@ -2,11 +2,11 @@
 """Build the standalone review site from the design-canvas boards."""
 import re, os, shutil, html, json, sys
 import logos as LG
-LOGOS = '--logos' in sys.argv
+LOGOS = True  # logo switcher is part of the one staging site; hidden unless a ?logo= link is opened
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', 'boards')
-OUT = os.path.join(HERE, '..', 'dist-logos' if '--logos' in sys.argv else 'dist')
+OUT = os.path.join(HERE, '..', 'dist')
 
 LOOKS = {
     'a': {'name': 'A · The Warehouse', 'short': 'Look A', 'prefix': 'A'},

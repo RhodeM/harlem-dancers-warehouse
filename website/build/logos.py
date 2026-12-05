@@ -1,15 +1,18 @@
-"""Logo switcher for the staging build (python3 website/build/build.py --logos -> website/dist-logos).
+"""Logo switcher, built into the one staging site (hdw-review).
 
-Lets Rhoden try each of the top-5 logos in the real Look A and Look B pages: header, footer, phone frames and
-favicon. The choice sticks across pages (localStorage, with ?logo=<key> to share a specific view).
-Kept out of the main build on purpose: Ms. Faye sees a logo only after Rhoden picks.
+Lets Rhoden try the school's current logo and each of the top-5 logos in the real Look A and Look B pages: header,
+footer, phone frames and favicon. The choice sticks across pages (localStorage).
+Hidden by default: the menu appears only after a ?logo=<key> link has been opened in that browser, so Ms. Faye's
+plain link shows no logo menu and no candidate logos (she sees a logo only after Rhoden picks). ?logo=off hides it again.
 """
 import os, shutil, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, '..', '..', 'brand', 'production', 'dist')
+CURRENT = os.path.join(HERE, '..', '..', 'brand', 'current-logo')
 
 LOGOS = [  # key, label (rank by the composite rubric)
+    ('current', 'Current logo (two dancers)'),
     ('spotlight', '1 · The Spotlight Stage'),
     ('gatea', '2 · The Gate A'),
     ('stencil', '3 · The Stencil'),
@@ -21,7 +24,12 @@ DEFAULT = 'spotlight'
 
 def copy_assets(out):
     dst = os.path.join(out, 'logos')
+    os.makedirs(os.path.join(dst, 'current'), exist_ok=True)
+    for f in os.listdir(CURRENT):
+        shutil.copy(os.path.join(CURRENT, f), os.path.join(dst, 'current', f))
     for key, _ in LOGOS:
+        if key == 'current':
+            continue
         for look in 'AB':
             src = os.path.join(ASSETS, key, look)
             d = os.path.join(dst, key, look.lower())
@@ -33,6 +41,7 @@ def copy_assets(out):
 
 CSS = """
 .rv-logo{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.rv-logo[hidden]{display:none}
 .rv-logo select{font:600 14px system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#111;border:0;border-radius:6px;padding:6px 8px;min-height:32px;max-width:220px}
 .rv-logo select:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
 img.hdw-logo{display:block;width:auto;max-width:100%}
@@ -42,21 +51,24 @@ img.hdw-logo{display:block;width:auto;max-width:100%}
 
 def control(look):
     opts = ''.join(f'<option value="{k}">{l}</option>' for k, l in LOGOS)
-    return (f'<label class="rv-logo">Logo <select id="rv-logo" aria-label="Try a logo on this page">'
-            f'{opts}<option value="original">Current placeholder type</option></select></label>')
+    return (f'<label class="rv-logo" hidden>Logo <select id="rv-logo" aria-label="Try a logo on this page">'
+            f'{opts}<option value="original">Placeholder type (no logo)</option></select></label>')
 
 
 def js(look):
     return """
 (function () {
   var LOOK = '%s', DEF = '%s', KEYS = %s, SYMBOL = ['barre', 'gatesup'];
-  function pick() {
+  function ok(k) { return KEYS.indexOf(k) > -1 || k === 'original'; }
+  function pick() {             // null = switcher off (anyone who never opened a ?logo= link, e.g. Ms. Faye)
     var q = (location.search.match(/[?&]logo=([a-z]+)/) || [])[1];
-    if (q && (KEYS.indexOf(q) > -1 || q === 'original')) { try { localStorage.setItem('hdw-logo', q); } catch (e) {} return q; }
-    try { var s = localStorage.getItem('hdw-logo'); if (s && (KEYS.indexOf(s) > -1 || s === 'original')) return s; } catch (e) {}
-    return DEF;
+    if (q === 'off') { try { localStorage.removeItem('hdw-logo'); } catch (e) {} return null; }
+    if (q && ok(q)) { try { localStorage.setItem('hdw-logo', q); } catch (e) {} return q; }
+    try { var s = localStorage.getItem('hdw-logo'); if (s && ok(s)) return s; } catch (e) {}
+    return null;
   }
   var cur = pick();
+  if (!cur) return;
   function dark(el) {            // is the nearest painted background dark?
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
       var c = getComputedStyle(n).backgroundColor.match(/[\\d.]+/g);
@@ -96,10 +108,18 @@ def js(look):
       var el = s[0], kind = s[1];
       if (!el.hasAttribute('data-orig')) { el.setAttribute('data-orig', el.innerHTML); el.setAttribute('data-txt', el.textContent); el.setAttribute('data-h', el.getBoundingClientRect().height); el.setAttribute('data-style', el.getAttribute('style') || ''); }
       if (cur === 'original') { if (el.getAttribute('data-on')) { el.innerHTML = el.getAttribute('data-orig'); el.setAttribute('style', el.getAttribute('data-style')); el.removeAttribute('data-on'); } return; }
-      var want = src(kind, el.parentElement || el);
-      if (el.getAttribute('data-on') === want) return;
       var phone = /phone/.test(location.pathname);
+      var want = cur === 'current' ? 'current-' + kind : src(kind, el.parentElement || el);
+      if (el.getAttribute('data-on') === want) return;
       var h = kind === 'primary' ? (LOOK === 'a' ? 132 : 104) : (phone ? 40 : 64);
+      if (cur === 'current') {      // the school's logo as it is used today: the two-dancer mark on its black tile
+        el.innerHTML = kind === 'primary'
+          ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
+          : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + el.getAttribute('data-orig') + '</span>';
+        el.setAttribute('style', el.getAttribute('data-style'));
+        el.setAttribute('data-on', want);
+        return;
+      }
       el.innerHTML = '<img class="hdw-logo" src="' + want + '" alt="The Harlem Dancer\\u2019s Warehouse" style="height:' + h + 'px">';
       el.setAttribute('data-on', want);
       el.style.border = '0'; el.style.padding = '0'; el.style.background = 'none';
@@ -108,13 +128,15 @@ def js(look):
     if (cur === 'original') { if (ico) ico.remove(); }
     else {
       if (!ico) { ico = document.createElement('link'); ico.rel = 'icon'; document.head.appendChild(ico); }
-      ico.href = 'logos/' + cur + '/' + LOOK + '/icon.svg'; ico.type = 'image/svg+xml';
+      if (cur === 'current') { ico.href = 'logos/current/icon-180.png'; ico.type = 'image/png'; }
+      else { ico.href = 'logos/' + cur + '/' + LOOK + '/icon.svg'; ico.type = 'image/svg+xml'; }
     }
     busy = false;
   }
   function start() {
     var sel = document.getElementById('rv-logo');
     if (sel) {
+      sel.closest('.rv-logo').hidden = false;
       sel.value = cur;
       sel.addEventListener('change', function () {
         cur = sel.value; try { localStorage.setItem('hdw-logo', cur); } catch (e) {}

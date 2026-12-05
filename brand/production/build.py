@@ -88,6 +88,18 @@ def plain(L):
     s = open('/home/claude/brand/rt/svg/plain-%s.svg' % L).read()
     return s.replace('#1B1530', PAL[L]['ink']).replace('#141414', PAL[L]['ink'])
 
+def wood_a(L, ink=None):
+    """The Wood A (Route 3 rebuilt, Dec 5): HARLEM in the grid letters with a solid A in studio-floor wood and
+    Ms. Faye standing on it in ink. Route 3 had her as a white cut-out (dropped for representation); she is now
+    dark in every version, the same fix as the Stencil."""
+    from marks11 import word_with, stencil_A
+    p = PAL[L]; ink = ink or p['ink']
+    return word_with(stencil_A(WOOD, p['fig']), 'HARLEM', ink, 'wa' + L)
+def wood_a_icon(L):
+    from marks11 import stencil_A
+    g, w = stencil_A(WOOD, PAL[L]['fig'])
+    return tile(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 8 74 84">{g}</svg>', L, 0.8)
+
 BASE = {}
 for L in 'AB':
     BASE[f'spotlight-{L}'] = spotlight(L)
@@ -101,6 +113,8 @@ for L in 'AB':
     BASE[f'gatesup-{L}'] = gates_up(L)
     BASE[f'gatesup-icon-{L}'] = tile(gates_up(L), L, 0.86)
     BASE[f'plain-{L}'] = plain(L)
+    BASE[f'wooda-{L}'] = wood_a(L)
+    BASE[f'wooda-icon-{L}'] = wood_a_icon(L)
 for k, v in BASE.items():
     open(SRC + k + '.svg', 'w').write(v)
 

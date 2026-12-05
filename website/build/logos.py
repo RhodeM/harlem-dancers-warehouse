@@ -16,9 +16,12 @@ LOGOS = [  # key, label (rank by the composite rubric)
     ('spotlight', '1 · The Spotlight Stage'),
     ('gatea', '2 · The Gate A'),
     ('stencil', '3 · The Stencil'),
-    ('barre', '4 · Barre H'),
-    ('gatesup', '5 · Gates Up with Ms. Faye'),
+    ('barre', '4 · Wordmark + symbol'),   # Barre H and Gates Up merged (Rhoden, Dec 5): same header
+    ('wooda', '5 · The Wood A'),
 ]
+# the merged option uses the barre symbol in the footer and favicon (higher on the rubric); the gate symbol is
+# still on the review page. Old links to ?logo=gatesup land on the merged option.
+ALIASES = {'gatesup': 'barre'}
 DEFAULT = 'spotlight'
 
 
@@ -42,7 +45,7 @@ def copy_assets(out):
 CSS = """
 .rv-logo{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .rv-logo[hidden]{display:none}
-.rv-logo select{font:600 14px system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#111;border:0;border-radius:6px;padding:6px 8px;min-height:32px;max-width:220px}
+.rv-logo select{font:600 14px system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#111;border:0;border-radius:6px;padding:6px 8px;min-height:32px;max-width:260px}
 .rv-logo select:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
 img.hdw-logo{display:block;width:auto;max-width:100%}
 @media (max-width:760px){#dc-root header img.hdw-logo{height:44px!important}}
@@ -58,13 +61,15 @@ def control(look):
 def js(look):
     return """
 (function () {
-  var LOOK = '%s', DEF = '%s', KEYS = %s, SYMBOL = ['barre', 'gatesup'];
+  var LOOK = '%s', DEF = '%s', KEYS = %s, SYMBOL = ['barre'];
+  var ALIAS = %s;
   function ok(k) { return KEYS.indexOf(k) > -1 || k === 'original'; }
   function pick() {             // null = switcher off (anyone who never opened a ?logo= link, e.g. Ms. Faye)
     var q = (location.search.match(/[?&]logo=([a-z]+)/) || [])[1];
+    if (q && ALIAS[q]) q = ALIAS[q];
     if (q === 'off') { try { localStorage.removeItem('hdw-logo'); } catch (e) {} return null; }
     if (q && ok(q)) { try { localStorage.setItem('hdw-logo', q); } catch (e) {} return q; }
-    try { var s = localStorage.getItem('hdw-logo'); if (s && ok(s)) return s; } catch (e) {}
+    try { var s = localStorage.getItem('hdw-logo'); if (s && ALIAS[s]) s = ALIAS[s]; if (s && ok(s)) return s; } catch (e) {}
     return null;
   }
   var cur = pick();
@@ -151,4 +156,4 @@ def js(look):
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.addEventListener('load', apply);
 })();
-""" % (look, DEFAULT, json.dumps([k for k, _ in LOGOS]))
+""" % (look, DEFAULT, json.dumps([k for k, _ in LOGOS]), json.dumps(ALIASES))

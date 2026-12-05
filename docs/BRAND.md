@@ -257,3 +257,4 @@ Final blind safety read and fixes:
   - The Gate A slats can read as a traffic cone at icon size.
   - The Stencil wordmark can read "H ΔRLEM".
 - 2026-12-05 · THE is now centred over the H in every lockup (over the gate H, or between the Stencil's barre posts), replacing flush-left. Centring on the stem alone was tested and rejected: THE is twice the stem's width, so it overhung the edge.
+- 2026-12-05 · **Top 5 reshaped** (Rhoden): Barre H and Gates Up merged into one option, "Wordmark + symbol" (same name-only header; symbol choice only in the stacked logo, footer, icon and favicon). #5 is now **the Wood A** (Route 3 rebuilt: solid A in studio-floor wood, Ms. Faye dark on it; rubric 6.36, the next eligible after Har·lem and the original Gates Up, which Rhoden ruled out). Blind safety read: Low (icon can echo a slip-hazard pictogram; flat-topped A leans toward "spotlight"); one-colour outline thickened to near stem weight.

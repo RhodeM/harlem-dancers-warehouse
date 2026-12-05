@@ -89,3 +89,4 @@ Read this before changing anything. Newest decisions are at the bottom of each s
 - 2026-12-05 · **Promo hub content pages get a top nav** (Rhoden): '← All content' back to the hub section, plus links to the other content pages. Replaces the earlier rule that share pages don't link back to the hub.
 - 2026-12-05 · **Feedback messages carry the sender's name** (Rhoden): several people send feedback, so every send box asks 'Your name' (remembered across pages) and messages read 'HDW feedback / From: <name>'. The hub no longer labels everything as from Ms. Faye.
 - 2026-12-05 · **One staging site** (Rhoden): the logo switcher moves into hdw-review behind a ?logo= link (hidden on Ms. Faye's plain link), adds the school's current logo for comparison, and the logos.hdw-review preview is retired.
+- 2026-12-05 · **Top 5:** Spotlight Stage, Gate A, Stencil, Wordmark + symbol (Barre H / Gates Up merged), the Wood A.

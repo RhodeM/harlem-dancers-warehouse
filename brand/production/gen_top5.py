@@ -13,10 +13,23 @@ def f(key,L,v,tag,style=''):
 TOP=[('spotlight','The Spotlight Stage','7.53','wm','Ms. Faye dances in the lit A, under a solid shutter. The idea lives inside HARLEM, so the word reads first and she arrives a beat later. The icon is the stage itself.'),
  ('gatea','The Gate A','6.89','wm','The A is a raised Harlem roll gate with the light under it and Ms. Faye in the doorway. Same structure as the Spotlight, with the shutter ribs showing.'),
  ('stencil','The Stencil','6.85','wm','The barre H and a wood A with Ms. Faye standing in it. Fixed after the safety read: she is now dark in every version, never a pale cut-out.'),
- ('barre','Barre H','6.79','ic','An icon design: the barre H over the full name. The barre is wood in both looks. Side by side, the H read twice (“H HARLEM”), so the header uses the name alone.'),
- ('gatesup','Gates Up with Ms. Faye','6.11','ic','An icon design: the raised gate, with Ms. Faye now larger and stepping out over the sill. Side by side, the door read as a stray letter before HARLEM, so the header uses the name alone.')]
+ ('symbol','Wordmark + symbol (Barre H or Gates Up)','6.79 / 6.11','sym','Barre H and Gates Up merged into one option: once the symbol can’t sit beside the name, both use the same header, the name alone. The choice is only which symbol goes in the stacked logo, footer, social icon and favicon. The staging site uses the barre (higher on the rubric).'),
+ ('wooda','The Wood A','6.36','wm','Route 3, rebuilt: HARLEM in the gate letters with a solid A in studio-floor wood, and Ms. Faye dancing on it. The original had her as a white cut-out and was dropped for that; she is now dark in every version, the same fix as the Stencil. Next on the rubric after the top four; Har·lem and the original Gates Up were higher but you ruled them out.')]
 cards=''
+def sym_card(i,name,sc,note):
+    row=lambda k,v,t: f'<div class="two"><div class="wm" style="background:#F5F3EE">{f(k,"A",v,t+"a")}</div><div class="wm" style="background:#fff">{f(k,"B",v,t+"b")}</div></div>'
+    return f'''<section class="band lk" id="symbol"><p class="kick">#{i} of the top 5 · rubric {sc}</p><h2>{name}</h2>
+<p class="note">{note}</p>
+<div class="lab"><span>Look A · The Warehouse</span><span>Look B · Every Saturday (ink + stage light)</span></div>
+<p class="kick" style="margin-top:12px">Header logo (the same for both symbols)</p>{row("barre","header","syh")}
+<p class="kick" style="margin-top:16px">Stacked logo with the barre symbol</p>{row("barre","primary","syb")}
+<p class="kick" style="margin-top:16px">Stacked logo with the gate symbol</p>{row("gatesup","primary","syg")}
+<p class="kick" style="margin-top:16px">Icons: barre and gate, both looks</p>
+<div class="icons"><div class="ic">{f("barre","A","icon","sbia")}</div><div class="ic">{f("barre","B","icon","sbib")}</div><div class="ic">{f("gatesup","A","icon","sgia")}</div><div class="ic">{f("gatesup","B","icon","sgib")}</div></div>
+</section>'''
 for i,(k,name,sc,kind,note) in enumerate(TOP,1):
+    if kind=='sym':
+        cards+=sym_card(i,name,sc,note); continue
     warn=('<p class="note" style="margin:6px 0 0">For this symbol design the header carries <b>the name alone</b>: side by side, the letter-shaped symbol reads as part of HARLEM. The symbol lives in the stacked logo, footer, icon and favicon.</p>' if kind=='ic' else '')
     hz='header' if kind=='ic' else 'horizontal'
     cards+=f'''<section class="band lk" id="{k}"><p class="kick">#{i} of the top 5 · rubric {sc}</p><h2>{name}</h2>
@@ -48,10 +61,10 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 @media(max-width:760px){{.two,.lab{{grid-template-columns:minmax(0,1fr)}}.lab span+span{{display:none}}}}</style></head><body>
 <section class="band"><span class="private">For Rhoden only. Ms. Faye sees only the logo you choose.</span>
 <h1>The top 5, production-ready, in both looks</h1>
-<p class="sub">Each design in Look A (left) and Look B (right), in the forms you’d actually use: the primary logo, the horizontal logo, on dark, the icon, one-colour, and at actual size. Look B is the new ink + stage light palette (no purple and gold).</p>
+<p class="sub">Five options. Each in Look A (left) and Look B (right), in the forms you’d actually use: the primary logo, the horizontal logo, on dark, the icon, one-colour, and at actual size. Look B is the new ink + stage light palette (no purple and gold).</p>
 <p class="toc">{toc}</p>
 <div class="card" style="max-width:860px"><p><b>See them on the real pages:</b> <a href="https://logos.hdw-review.pages.dev/b-home?logo=spotlight">logos.hdw-review.pages.dev</a>. Pick a logo from the menu in the review bar; it carries across every Look A and Look B page.</p>
-<p class="note">Your read is right: Barre H and Gates Up are symbols shaped like letters, so next to HARLEM they read as part of the word. That’s why the three designs whose idea lives inside HARLEM rank highest for the main logo. <a href="index.html">Back to the ranking and review</a>.</p></div></section>
+<p class="note">Barre H and Gates Up are now one option (#4): their header is the same, only the symbol differs. #5 is the next design on the rubric, the Wood A. <a href="index.html">Back to the ranking and review</a>.</p></div></section>
 {cards}
 </body></html>'''
 open(f'{OUTD}/lockups.html','w').write(html); print('ok', len(html))

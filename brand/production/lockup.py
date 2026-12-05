@@ -84,6 +84,7 @@ DESIGNS = [  # key, name, kind, wordmark/icon base, social-icon base, fonts
     ('barre', 'Barre H', 'ic', 'barre', 'barre-icon', {'A': FIG, 'B': FIG}),
     ('gatea', 'The Gate A', 'wm', 'gatea', 'gatea-icon', {'A': FIG, 'B': FIG}),
     ('gatesup', 'Gates Up with Ms. Faye', 'ic', 'gatesup', 'gatesup-icon', {'A': FIG, 'B': FIG}),
+    ('wooda', 'The Wood A', 'wm', 'wooda', 'wooda-icon', {'A': FIG, 'B': FIG}),
 ]
 
 def one_colour(s, L, key):
@@ -93,9 +94,11 @@ def one_colour(s, L, key):
     m = {p['fig']: p['ink'], p['light']: p['paper'], p['spill']: p['paper'], p['slat']: p['paper'], WOOD: p['ink']}
     if p['bar'] != WOOD:
         m[p['bar']] = p['paper'] if key == 'stencil' else p['ink']
+    if key == 'wooda':     # the wood A becomes an ink outline so she stays an ink figure
+        s = s.replace('fill="%s"' % WOOD, 'fill="%s" stroke="%s" stroke-width="7" stroke-linejoin="round"' % (p['paper'], p['ink']))  # weight near the stems (safety read: hairline read as a box)
     if key == 'stencil':   # the wood A becomes an ink outline so she stays an ink figure, never a cut-out
         s = re.sub(r'<path d="(M[0-9.]+ 14 L[0-9.]+ 14 L[0-9.]+ 84 L[0-9.]+ 84 Z)" fill="%s"/>' % WOOD,
-                   r'<path d="\1" fill="%s" stroke="%s" stroke-width="3" stroke-linejoin="round"/>' % (p['paper'], p['ink']), s)
+                   r'<path d="\1" fill="%s" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (p['paper'], p['ink']), s)
     for a, b in m.items(): s = re.sub(re.escape(a), b, s, flags=re.I)
     s = re.sub(r'url\(#[^)]*s\)', p['paper'], s)  # flat the spill gradient
     return s

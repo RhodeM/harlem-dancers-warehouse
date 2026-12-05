@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDW logo v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio pin-up session, confident and honest about risk.
+   IDEA: a wall of pinned boards; each route is one board you can judge at arm's length.
+   PICTURE: the marks themselves, large, on their own grounds; posters prove the idea.
+   COLOUR and TYPE: neutral studio paper and ink so the routes bring their own colour; Archivo.
+   LAYOUT: cover row of three marks, the brief, three route boards, red-team, decision. */
+:root{color-scheme:light dark;--bg:light-dark(#F1EFEA,#141317);--card:light-dark(#FFFFFF,#1D1C21);--ink:light-dark(#17161A,#EFEDE8);--mute:light-dark(#5F5B55,#A8A39B);--line:light-dark(#DCD8D0,#2E2C33);--warn:light-dark(#A3241F,#F08C86);--ok:light-dark(#2D6B3C,#8FD3A0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2,h3,h4{line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:19px;font-weight:700;margin:40px 0 14px}
+h4{font-size:17px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+svg.mk,figure svg{display:block;width:100%;height:auto}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.private{display:inline-block;font-size:14px;font-weight:700;color:var(--warn);border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;margin-bottom:16px}
+.cover{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.cv{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.cv svg{border-radius:4px;transition:transform .25s}.cv:hover svg{transform:translateY(-4px)}
+.cv span{font-size:17px}.cv b{display:inline-block;width:1.6em}
+.sub{font-size:19px;color:var(--mute);max-width:60ch}
+</style>
+<section class="band top">
+  <div>
+    <span class="private">For Rhoden only. Faye sees only the route you choose.</span>
+    <h1>Three ways to mark the Warehouse</h1>
+    <p class="sub">Logo v2. Each route starts from one true thing about Ms. Faye’s school, shows up in both website looks, and has been through a safeguarding red-team. My recommendation is at the end.</p>
+  </div>
+  <div class="cover">{{COVER}}</div>
+</section>
+
+<style>
+.brief{background:var(--ink);color:var(--bg);max-width:none}
+.brief .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.brief .big{font-size:clamp(30px,4.2vw,48px);font-weight:800;line-height:1.08;letter-spacing:-.02em;max-width:18ch}
+.brief p{opacity:.86}
+.brief ul{margin:0;padding-left:1.1em}.brief li{margin-bottom:6px}
+.brief h4{margin-top:18px}
+@media(max-width:760px){.brief .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band brief" id="brief">
+  <div class="in">
+    <div>
+      <p class="big">The Warehouse isn’t a building.</p>
+      <p>Give Ms. Faye an empty room and she builds a school in it. She has done it three times:</p>
+      <ul>
+        <li>at 12, teaching the kids on her block;</li>
+        <li>in 1988, in an Atlanta warehouse where she hung the drywall herself and grew the school to about 800 students;</li>
+        <li>now, every Saturday, on the 4th floor of a Harlem high school.</li>
+      </ul>
+      <p>We are not selling dance lessons. We are selling a place where a Harlem kid is expected, an adult who believes in them, and a path. Someone once did that for a shy kid at a YMCA in Queens.</p>
+    </div>
+    <div>
+      <h4>The mark must</h4>
+      <ul><li>Carry one true thing from that story. No pun on “warehouse,” no dancer silhouette.</li><li>Hold up at 16 px and on a 10-foot recital backdrop.</li><li>Be ownable, and start a campaign, not just decorate one.</li><li>Speak both looks: A is industrial (cream, ink, red); B is joyful (violet, yellow, pink, green).</li></ul>
+      <h4>The mark must never</h4>
+      <ul><li>Show bodies or figures, or contact between them.</li><li>Contain any shape that reads as anatomy, in any rotation.</li><li>Look like restroom, medical or warning signage.</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.route{border-top:1px solid var(--line)}
+.rh{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.kick{font-size:14px;font-weight:700;color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);margin-top:22px}
+.tile svg{border-radius:3px}
+.locks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center}
+.lock{background:var(--card);padding:22px;border-radius:4px;display:flex;justify-content:center}.lock svg{display:block;height:96px;width:auto;max-width:100%}
+.lock.lab{background:transparent;padding:6px 0}.lock.lab svg{height:64px}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px;background:var(--card);padding:22px;border-radius:4px}
+.px svg{width:100%;height:100%}
+.av{width:110px;height:110px;border-radius:50%;overflow:hidden;display:grid;place-items:center}.av svg{width:100%}
+.tab{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--bg);border-radius:8px 8px 0 0;padding:9px 14px;max-width:290px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+.fav svg{width:16px;height:16px;display:block}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:820px}
+.poster svg{display:block;width:100%;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px -12px rgba(0,0,0,.25)}
+.lists{margin-top:36px}.lists ul{margin:0;padding-left:1.1em}.lists li{margin-bottom:9px}
+.risk h4{color:var(--warn)}
+@media(max-width:760px){.two,.locks{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+{{ROUTES}}
+
+<style>
+.rt{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--mute);font-weight:700}
+tbody th{font-weight:700;white-space:nowrap}
+.rtrow{display:grid;grid-template-columns:repeat(4,minmax(0,96px));gap:10px}
+.rtrow svg{border:1px solid var(--line)}
+.lvl{font-weight:700;white-space:nowrap}.lvl.low{color:var(--ok)}.lvl.medium{color:var(--warn)}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 8px}
+.method div{background:var(--card);padding:16px 18px;border-radius:4px}
+@media(max-width:760px){.method{grid-template-columns:minmax(0,1fr)}.rtt th,.rtt td{display:block;padding-inline:0}.rtt th{border:0;padding-bottom:0}.rtrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+pre,.scroll{overflow-x:auto}
+</style>
+<section class="band rt" id="redteam">
+  <p class="kick">Safeguarding red-team</p>
+  <h2>Every mark was tested for what someone else might see in it</h2>
+  <div class="method">
+    <div><h4>1 · Shape tests</h4>I checked each mark upright, turned 90°, upside down, mirrored, as a solid silhouette, and at 16 px, both sharp and blurred.</div>
+    <div><h4>2 · Cold reads</h4>A separate reviewer was shown only the images, never the brief, and was asked to read them the way a cynical teenager, a tabloid or a worried parent would. There were three rounds.</div>
+    <div><h4>3 · Copy too</h4>The posters were read as well, because words can carry an unsafe meaning on their own. That is where the worst catch came from.</div>
+  </div>
+  <h3>Shape tests (solid silhouettes)</h3>
+  <div class="scroll"><table><tbody>{{RTROWS}}</tbody></table></div>
+  <h3>Cold-read log</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Route</th><th>Round</th><th>First read</th><th>What it flagged</th><th>What I changed</th><th>Risk</th></tr></thead><tbody>{{COLD}}</tbody></table></div>
+  <p style="margin-top:16px;color:var(--mute)">The rules that came out of this are now standing rules for every future mark, poster and caption: the light is always filled, marks are never rotated, no “+” or T shapes, and no targeting idioms (“mark,” “with your name on it,” “pick”) anywhere near children.</p>
+</section>
+
+<style>
+.rec{background:var(--card);max-width:none;border-top:1px solid var(--line)}
+.rec .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.rec .pick{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-bottom:16px}
+.rec ol{padding-left:1.2em;margin:0}.rec li{margin-bottom:10px}
+.rec .ask{border:2px solid var(--ink);border-radius:6px;padding:20px 22px}
+@media(max-width:760px){.rec .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rec" id="decision">
+  <div class="in">
+    <div>
+      <p class="kick">My recommendation</p>
+      <p class="pick">Route 1’s mark, with Route 2’s voice.</p>
+      <p><b>Gates Up is the only one of the three that could belong to no school but a Harlem school.</b> The gate is the neighborhood’s own everyday symbol. The H inside it is a second read you get on the second look, which is the kind of wit that makes a mark worth keeping. Every risk the red-team found was about craft, not safety. The upright first read was exactly the intended one, from a reviewer who had not seen the brief.</p>
+      <p><b>The And is the best campaign engine and the weakest mark.</b> So use its voice, not its shape: “Gates up, Harlem.” “Shy & center stage.” “Homework & pliés.”</p>
+      <p><b>Floor Up has the most heart, and it is the one I would not ship.</b> Its idea, a spot saved for every kid, is lovely. But tape on a floor tripped the safeguarding check three times: once on the texture, once on the copy, once on the poster scatter. Each was fixable. Still, every future flyer a volunteer makes would be a new chance to trip it again, and for a children’s school that is a permanent cost. I would keep “Built from the floor up” as a line, since it already heads the Our Story page, and drop the mark.</p>
+    </div>
+    <div>
+      <div class="ask">
+        <h4>What I need from you</h4>
+        <ol>
+          <li><b>Pick one:</b> Gates Up with the And voice (my recommendation), another route as it stands, or none, in which case I go again.</li>
+          <li><b>Tell me what made you wince,</b> even if it is small. That is the most useful input I can get.</li>
+        </ol>
+        <h4 style="margin-top:18px">Once you pick</h4>
+        <ol>
+          <li>A craft pass: optical corrections, a final slat rhythm and a hand-tuned 16 px favicon.</li>
+          <li>Masters for both looks (SVG and PNG), plus the gate-up motion for the site and the recital.</li>
+          <li>A short logo page on Faye’s review hub showing only the chosen route, in context.</li>
+          <li>After Faye approves: apply it to both sites, the posters, the end cards and the social avatars.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>{for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}</script>
+</body>
+</html>

@@ -30,6 +30,17 @@ Process:
 - Reject any depiction of contact between an adult and a child.
 - Reject anything that reads as restroom or medical signage.
 - Get a cold second read from someone who has not seen the brief.
+- **Copy gets red-teamed too.** No targeting idioms near children: "mark", "target", "pick", "with your name on it", "spotted". (Cold read 2 killed "Find your mark. There's a spot with your kid's name on it.")
+- No "+" shapes (medical cross). In Look A, nothing scattered on black: red read as a crime scene and cream as drug lines.
+- Tape textures must be clean and scissor-cut, never torn (torn tape read as duct tape / restraint).
+
+## Logo v2 status (Dec 5, 2026)
+- Three routes are presented to Rhoden only, in `brand/v2-proposals/review.html` (also published as the private artifact "HDW logo v2"):
+  1. Gates Up
+  2. The And
+  3. Floor Up
+- **Recommendation:** Route 1's gate-H mark with Route 2's "&" voice. Route 3 is not recommended: it tripped the safeguarding check three times.
+- Faye sees only the route Rhoden picks.
 
 ## Type and colour
 Both looks keep the type and palette defined in their `*-Look` / `*-Identity` boards (`website/boards/`).

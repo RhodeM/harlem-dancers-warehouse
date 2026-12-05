@@ -145,18 +145,19 @@ def gates_up(frame, slat, bar, light, fig_col, uid='gu', who='faye', spill=True,
     14:16 bar-to-stem ratio), bar at crossbar height, evenly spaced ribs from the roof down."""
     defs = []
     L_, R_, T_, B_ = 12, 88, 10, 86          # outer frame
-    leg, roof = 15, 13
-    bar_y = T_ + roof + round((B_ - T_ - roof) * 0.30)
+    k = (B_ - T_) / (FLOOR - TOP)                 # icon is the wordmark's square A scaled to the frame
+    leg, roof = V * k, Hs * k
+    bar_y = T_ + (43 - TOP) * k                   # exactly crossbar height, like the H and E
     poly = [(L_ + leg, T_ + roof), (R_ - leg, T_ + roof), (R_ - leg, B_), (L_ + leg, B_)]
     import marks10 as _m
     prev = _m.RIB0
-    back, front = gate_fill(poly, bar_y, 100, frame, slat, bar, light, uid, defs, spill=False, bar_h=roof, anim=anim)
-    fg = figure(who, min(34, B_ - bar_y - roof - 3), 50, B_, fig_col)[0]
+    back, front = gate_fill(poly, bar_y, 100, frame, slat, bar, light, uid, defs, spill=False, bar_h=Hs * k, anim=anim)
+    fg = figure(who, min(34, B_ - bar_y - roof - 3), 50, B_, fig_col)[0] if who else ''
     if anim is not None: fg = f'<g class="spill" style="animation-delay:{anim + 0.45:.2f}s">{fg}</g>'
     o = back + fg + front
-    o += f'<path d="M{L_} {T_} H{R_} V{B_} H{R_ - leg} V{T_ + roof} H{L_ + leg} V{B_} H{L_} Z" fill="{frame}"/>'
+    o += f'<path d="M{L_} {T_} H{R_} V{B_} H{f(R_ - leg)} V{f(T_ + roof)} H{f(L_ + leg)} V{B_} H{L_} Z" fill="{frame}"/>'
     if spill:
         defs.append(f'<linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{light}"/><stop offset="1" stop-color="{light}" stop-opacity="0"/></linearGradient>')
         cls = f' class="spill" style="animation-delay:{anim + 0.5:.2f}s"' if anim is not None else ''
-        o = f'<path{cls} d="M{L_ + leg} {B_} L{R_ - leg} {B_} L{R_ - leg + 11} {B_ + 8} L{L_ + leg - 11} {B_ + 8} Z" fill="url(#{uid}s)"/>' + o
+        o = f'<path{cls} d="M{f(L_ + leg)} {B_} L{f(R_ - leg)} {B_} L{f(R_ - leg + 11)} {B_ + 8} L{f(L_ + leg - 11)} {B_ + 8} Z" fill="url(#{uid}s)"/>' + o
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>{"".join(defs)}</defs>{o}</svg>'

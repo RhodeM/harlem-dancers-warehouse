@@ -84,6 +84,8 @@ def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spil
     while y0 - k * pitch > y0 - ext:        # ribs continue upward for the roll-up animation
         sh += f'<rect x="-2" y="{f(y0 - k * pitch)}" width="{w + 4}" height="{RIB_H}" fill="{slat}"/>'; k += 1
     if open_ and bar_h:
+        if anim is not None:     # a sliver of light under the bar hides the compositing seam during/after the roll-up
+            sh += f'<rect x="-2" y="{f(bar_y + bar_h - 0.5)}" width="{w + 4}" height="2" fill="{light}"/>'
         sh += f'<rect x="-2" y="{f(bar_y)}" width="{w + 4}" height="{bar_h}" fill="{bar}"/>'
         if handles:
             lx, rx = _span(poly, bar_y + bar_h)
@@ -139,15 +141,22 @@ def word(text, ink, slat, bar, light, gates=(), bars=None, dancers=(), uid='w', 
 
 # ---- Gates Up + Ms. Faye (square mark), redrawn on the same gate vocabulary
 def gates_up(frame, slat, bar, light, fig_col, uid='gu', who='faye', spill=True, anim=None):
+    """The square Gates Up mark, on the same rules as the wordmark A: legs 15, roof and bar 13 (the wordmark's
+    14:16 bar-to-stem ratio), bar at crossbar height, evenly spaced ribs from the roof down."""
     defs = []
-    poly = [(27, 14), (73, 14), (73, 86), (27, 86)]
-    back, front = gate_fill(poly, 34, 100, frame, slat, bar, light, uid, defs, spill=False, bar_h=6, anim=anim)
-    fg = figure(who, 42, 50, 86, fig_col)[0]
+    L_, R_, T_, B_ = 12, 88, 10, 86          # outer frame
+    leg, roof = 15, 13
+    bar_y = T_ + roof + round((B_ - T_ - roof) * 0.30)
+    poly = [(L_ + leg, T_ + roof), (R_ - leg, T_ + roof), (R_ - leg, B_), (L_ + leg, B_)]
+    import marks10 as _m
+    prev = _m.RIB0
+    back, front = gate_fill(poly, bar_y, 100, frame, slat, bar, light, uid, defs, spill=False, bar_h=roof, anim=anim)
+    fg = figure(who, min(34, B_ - bar_y - roof - 3), 50, B_, fig_col)[0]
     if anim is not None: fg = f'<g class="spill" style="animation-delay:{anim + 0.45:.2f}s">{fg}</g>'
     o = back + fg + front
-    o += f'<path d="M12 10 H88 V86 H73 V14 H27 V86 H12 Z" fill="{frame}"/>'
+    o += f'<path d="M{L_} {T_} H{R_} V{B_} H{R_ - leg} V{T_ + roof} H{L_ + leg} V{B_} H{L_} Z" fill="{frame}"/>'
     if spill:
         defs.append(f'<linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{light}"/><stop offset="1" stop-color="{light}" stop-opacity="0"/></linearGradient>')
         cls = f' class="spill" style="animation-delay:{anim + 0.5:.2f}s"' if anim is not None else ''
-        o = f'<path{cls} d="M27 86 L73 86 L84 94 L16 94 Z" fill="url(#{uid}s)"/>' + o
+        o = f'<path{cls} d="M{L_ + leg} {B_} L{R_ - leg} {B_} L{R_ - leg + 11} {B_ + 8} L{L_ + leg - 11} {B_ + 8} Z" fill="url(#{uid}s)"/>' + o
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>{"".join(defs)}</defs>{o}</svg>'

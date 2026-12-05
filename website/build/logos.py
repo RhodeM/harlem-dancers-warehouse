@@ -49,7 +49,7 @@ def control(look):
 def js(look):
     return """
 (function () {
-  var LOOK = '%s', DEF = '%s', KEYS = %s;
+  var LOOK = '%s', DEF = '%s', KEYS = %s, SYMBOL = ['barre', 'gatesup'];
   function pick() {
     var q = (location.search.match(/[?&]logo=([a-z]+)/) || [])[1];
     if (q && (KEYS.indexOf(q) > -1 || q === 'original')) { try { localStorage.setItem('hdw-logo', q); } catch (e) {} return q; }
@@ -64,7 +64,9 @@ def js(look):
     }
     return false;
   }
-  function src(kind, el) { return 'logos/' + cur + '/' + LOOK + '/' + kind + (dark(el) ? '-reversed' : '') + '.svg'; }
+  function src(kind, el) {
+    if (kind === 'horizontal' && SYMBOL.indexOf(cur) > -1) kind = 'header';   // symbol designs: name only in headers
+    return 'logos/' + cur + '/' + LOOK + '/' + kind + (dark(el) ? '-reversed' : '') + '.svg'; }
   function slots() {
     var out = [], root = document.getElementById('dc-root'); if (!root) return out;
     // header and phone-frame brand links: links home that carry the name

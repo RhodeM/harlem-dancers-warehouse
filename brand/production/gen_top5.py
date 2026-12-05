@@ -13,24 +13,25 @@ def f(key,L,v,tag,style=''):
 TOP=[('spotlight','The Spotlight Stage','7.53','wm','Ms. Faye dances in the lit A, under a solid shutter. The idea lives inside HARLEM, so the word reads first and she arrives a beat later. The icon is the stage itself.'),
  ('gatea','The Gate A','6.89','wm','The A is a raised Harlem roll gate with the light under it and Ms. Faye in the doorway. Same structure as the Spotlight, with the shutter ribs showing.'),
  ('stencil','The Stencil','6.85','wm','The barre H and a wood A with Ms. Faye standing in it. Fixed after the safety read: she is now dark in every version, never a pale cut-out.'),
- ('barre','Barre H','6.79','ic','An icon design: the barre H over the full name. The barre is wood in both looks. Weakness: side by side, the H is read twice (“H HARLEM”), so use the stacked logo, or the icon on its own.'),
- ('gatesup','Gates Up with Ms. Faye','6.11','ic','An icon design: the raised gate, with Ms. Faye now larger and stepping out over the sill. Weakness: side by side, the door reads as a stray letter before HARLEM, so use the stacked logo, or the icon on its own.')]
+ ('barre','Barre H','6.79','ic','An icon design: the barre H over the full name. The barre is wood in both looks. Side by side, the H read twice (“H HARLEM”), so the header uses the name alone.'),
+ ('gatesup','Gates Up with Ms. Faye','6.11','ic','An icon design: the raised gate, with Ms. Faye now larger and stepping out over the sill. Side by side, the door read as a stray letter before HARLEM, so the header uses the name alone.')]
 cards=''
 for i,(k,name,sc,kind,note) in enumerate(TOP,1):
-    warn=('<p class="note" style="color:#B3261E;margin:6px 0 0"><b>Side by side reads as one word.</b> Shown for completeness; use the stacked logo in headers.</p>' if kind=='ic' else '')
+    warn=('<p class="note" style="margin:6px 0 0">For this symbol design the header carries <b>the name alone</b>: side by side, the letter-shaped symbol reads as part of HARLEM. The symbol lives in the stacked logo, footer, icon and favicon.</p>' if kind=='ic' else '')
+    hz='header' if kind=='ic' else 'horizontal'
     cards+=f'''<section class="band lk" id="{k}"><p class="kick">#{i} of the top 5 · rubric {sc}</p><h2>{name}</h2>
 <p class="note">{note}</p>
 <div class="lab"><span>Look A · The Warehouse</span><span>Look B · Every Saturday (ink + stage light)</span></div>
 <p class="kick" style="margin-top:12px">Primary logo</p>
 <div class="two"><div class="wm" style="background:#F5F3EE">{f(k,'A','primary',k+'pa')}</div><div class="wm" style="background:#fff">{f(k,'B','primary',k+'pb')}</div></div>
-<p class="kick" style="margin-top:16px">Horizontal logo: website header, poster footer, email signature</p>{warn}
-<div class="two"><div class="wm" style="background:#F5F3EE">{f(k,'A','horizontal',k+'ha')}</div><div class="wm" style="background:#fff">{f(k,'B','horizontal',k+'hb')}</div></div>
+<p class="kick" style="margin-top:16px">Header logo: website header, poster footer, email signature</p>{warn}
+<div class="two"><div class="wm" style="background:#F5F3EE">{f(k,'A',hz,k+'ha')}</div><div class="wm" style="background:#fff">{f(k,'B',hz,k+'hb')}</div></div>
 <p class="kick" style="margin-top:16px">On dark: Look A header and footer, Look B stage bands</p>
 <div class="two"><div class="wm" style="background:#141414">{f(k,'A','primary-reversed',k+'ra')}</div><div class="wm" style="background:#1B1530">{f(k,'B','primary-reversed',k+'rb')}</div></div>
 <p class="kick" style="margin-top:16px">Icon (avatar, app, pin, favicon) and one-colour</p>
 <div class="icons"><div class="ic">{f(k,'A','icon',k+'ia')}</div><div class="ic">{f(k,'B','icon',k+'ib')}</div>
 <div class="oc">{f(k,'A','one-colour',k+'oa')}</div><div class="oc">{f(k,'B','one-colour',k+'ob')}</div>
-<div class="act"><span>Actual size</span>{f(k,'A','icon',k+'sa','width:32px;height:32px;border-radius:6px')}{f(k,'B','icon',k+'sb','width:32px;height:32px;border-radius:6px')}{f(k,'B','horizontal',k+'s36','height:36px;width:auto')}</div></div>
+<div class="act"><span>Actual size</span>{f(k,'A','icon',k+'sa','width:32px;height:32px;border-radius:6px')}{f(k,'B','icon',k+'sb','width:32px;height:32px;border-radius:6px')}{f(k,'B',hz,k+'s36','height:36px;width:auto')}</div></div>
 </section>'''
 toc=' · '.join(f'<a href="#{k}">{i}. {n}</a>' for i,(k,n,*_) in enumerate(TOP,1))
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HDW logo v2 · top 5</title>

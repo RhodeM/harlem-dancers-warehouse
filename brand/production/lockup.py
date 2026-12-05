@@ -114,6 +114,10 @@ for key, name, kind, base, icon, fonts in DESIGNS:
                 'horizontal': horizontal_icon(f'{base}-{L}', f'plain-{L}', fn, p['ink'], t + 'h'),
                 'horizontal-reversed': horizontal_icon(f'{base}-rev-{L}', f'plain-rev-{L}', fn, p['paper'], t + 'hr'),
                 'wordmark': open(SRC + f'{base}-{L}.svg').read(),
+                # header logo for symbol designs: the name alone. A letter-shaped symbol beside HARLEM reads as part of
+                # the word ("H HARLEM"), so the symbol lives in the stacked logo, footer, icon and favicon instead.
+                'header': horizontal_wm(f'plain-{L}', fn, p['ink'], t + 'n'),
+                'header-reversed': horizontal_wm(f'plain-rev-{L}', fn, p['paper'], t + 'nr'),
             }
         files['icon'] = open(SRC + f'{icon}-{L}.svg').read()
         files['one-colour'] = one_colour(files['primary'], L, key)

@@ -85,3 +85,21 @@ Both looks keep the type and palette defined in their `*-Look` / `*-Identity` bo
   - Soften the arm.
   - Use the plain gate below 64 px.
   - Get Faye's consent to use her silhouette.
+
+## Wave 4 (Dec 5, 2026)
+- **Feedback:** Rhoden ranked The Stoop his least favorite and asked for 3 fresh ideas.
+- **Inference:** he responds to bold, graphic marks with a letter hidden in a real object, not illustrations of scenes.
+- **Routes:**
+  - **7 · The Barre:** a portable ballet barre that forms an H.
+  - **8 · The Truss:** a Warren roof truss that forms a W.
+  - **9 · Lights On:** a walk-up building at night whose lit windows form an H, with the 4th floor as the crossbar.
+- **Cold read 6:**
+  - The Barre's first read was "an H made of plumbing pipes," with a mild bar/barre pun.
+  - The Truss drew bikini-top, "KK" (when rotated) and Wu-Tang echoes.
+  - Lights On read as a tenement, the projects or a cellblock. The lines "The lights are on in Harlem" (condescending) and "Fourth floor. Lights on." (coded party invite) were killed.
+- **New copy rules:**
+  - Every poster names dance and kids or parents.
+  - No lines implying Harlem was lacking before.
+  - No developer phrasing ("Built for Harlem").
+- **Scores out of 24:** Gates 21, Barre 18, Lights On 17, Truss 13.
+- **Recommendation:** lock Gates Up and do a craft pass. New ideas have hit diminishing returns.

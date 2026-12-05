@@ -1,0 +1,54 @@
+{
+ "barre": {
+  "becomes": ["<b>Line:</b> “Every dancer starts at the barre.” “First, the barre. Then, the world.”",
+              "<b>Website:</b> the rail becomes a horizontal rule that runs between sections, so the whole site is set on the barre.",
+              "<b>Recital:</b> a real portable barre centre stage for the opening number."],
+  "risks": ["<b>The blind reviewer’s first read was “an H made of plumbing pipes,” not a barre.</b> The barre only lands for people who have been in a studio, so the second read depends on context.",
+            "A lone bold H can echo a hospital sign (low). Turned sideways it reads as railings.",
+            "“Starts at the barre” carries a mild bar (drinking) pun. Harmless, but it needs to be on the radar."]
+ },
+ "truss": {
+  "becomes": ["<b>Story:</b> it is the most literal telling of “she built it by hand,” which is the Atlanta warehouse.",
+              "<b>Look A:</b> it fits the industrial style best: stencil, steel, red.",
+              "<b>Lines:</b> “Built by hand. Built for dancers.”"],
+  "risks": ["<b>The cold read found two body-adjacent and loaded readings.</b> The two downward triangles between the bars were called a possible “bikini top” meme. Turned sideways, it reads “KK,” which is a short stretch to a hate-group joke. Both are weak, but this is a children’s school.",
+            "A bold W over a bar loosely recalls the Wu-Tang Clan logo.",
+            "My original poster line, “Built for Harlem,” read as a real-estate developer’s or gentrification slogan. I changed it to “Built for dancers.”"]
+ },
+ "lights": {
+  "becomes": ["<b>Warmest of the three:</b> a building with its lights on reads as home.",
+              "<b>Lines:</b> “Every Saturday, the 4th floor dances.”",
+              "<b>Website:</b> windows light up one by one as the page loads, and the H appears."],
+  "risks": ["<b>The blind read saw a tenement, “the projects,” a hospital or a cellblock.</b> A Harlem tower block carries that baggage.",
+            "<b>My first lines were risky:</b> “The lights are on in Harlem” implies Harlem was dark before (condescending, gentrifying), and “Fourth floor. Lights on.” read like a coded party invite. Both are dead. The new lines always say dance and kids.",
+            "At 16 px the H in the windows disappears."]
+ },
+ "cold": [
+  {"route":"7 · The Barre","gut":"“A heavy H made of plumbing pipes.”","flag":"It reads as a hospital or helipad H, a ladder, or goalposts. Turned sideways, it reads as a railing. The poster carries a mild bar/barre pun.","fix":"The posters always show dance context. The mark is never rotated and never used as a white H on blue.","risk":"Low"},
+  {"route":"8 · The Truss","gut":"“A W monogram, or a bridge truss.”","flag":"Upright, the negative space was meme-able as a bikini top. Turned sideways it reads “KK.” Upside down it looks like a Greek-letter frat sign. It also echoes the Wu-Tang W. “Built for Harlem” read as a developer slogan.","fix":"I fixed the poster line. The shape problems are built into the geometry and can’t be fixed without losing the W.","risk":"Low to medium"},
+  {"route":"9 · Lights On","gut":"“An apartment tower or tenement block.”","flag":"It reads as the projects, a cellblock, a hospital, or a gentrification condo. Both of my lines were risky: one implied Harlem was dark before, and the other read like a coded party invite.","fix":"Both lines are dead, and the new ones say dance classes for Harlem kids. The building stereotype remains.","risk":"Low to medium"}
+ ],
+ "score": [
+  ["Instant first read (any parent, any age)", 2, 2, 2, 3],
+  ["A second read that rewards a second look", 3, 2, 2, 2],
+  ["Could only be a Harlem school", 3, 2, 1, 2],
+  ["Ownable as a symbol", 3, 2, 1, 2],
+  ["Works at 16 px", 3, 3, 3, 1],
+  ["Starts a campaign", 2, 2, 1, 2],
+  ["Warmth for parents (Look B appeal)", 2, 2, 1, 3],
+  ["Safeguarding (red-team result)", 3, 3, 2, 2]
+ ],
+ "leader": [
+  ["The Stoop (your veto)", "3", "9.2", "Scored highest on paper, but you didn’t respond to it, so it is out.", false],
+  ["Gates Up", "2", "8.8", "Your favorite, and still the strongest mark you like. Nothing in four waves has beaten it.", false],
+  ["The Corner", "3", "7.9", "The best campaign device. Keep it for posters and merch.", false],
+  ["The Barre", "4", "7.5", "The best new idea, but the blind reader saw pipes, not a barre.", true],
+  ["Gates Up + dancer", "3", "7.1", "Use the dancer in the animation and at the recital, not in the logo.", false],
+  ["Lights On", "4", "7.1", "Warm, but it reads as a tenement.", true],
+  ["The Marquee", "3", "6.7", "A website feature, not a logo.", false],
+  ["The And", "2", "6.3", "Too subtle as a mark.", false],
+  ["Floor Up", "2", "6.3", "Too much safeguarding risk.", false],
+  ["The Truss", "4", "5.4", "A W that loosely echoes Wu-Tang, with weak but loaded rotations.", true]
+ ],
+ "rec_html": "<section class=\"band rec\" id=\"decision\"><div class=\"in\"><div><p class=\"kick\">My recommendation</p><p class=\"pick\">Lock Gates Up. Four waves in, nothing has beaten it.</p><p><b>None of the three new routes beat Gates Up.</b> The Barre comes closest: same recipe, a clean H, and great at small sizes. But an unprimed viewer saw plumbing pipes, while Gates Up’s first read was exactly the intended one (“a roll-up shop shutter”). Lights On is warm, but it reads as a tenement. The Truss carries loaded readings a children’s school shouldn’t risk.</p><p><b>My pushback:</b> we have reached diminishing returns on new ideas. The highest-value move now is to commit to Gates Up and give it a real craft pass. That means refining the slat rhythm, the bar proportions, a hand-tuned favicon, and fixing the “floppy disk” echo by making the light read unmistakably as light. Then add the gate-rolling-up motion. A good mark crafted superbly beats a fifth wave of ideas.</p><p>The Corner stays as the poster and merch system. The dancer lives in the motion and at the recital.</p></div><div><div class=\"ask\"><h4>What I need from you</h4><ol><li><b>Lock Gates Up?</b> If yes, I start the craft pass and build editable masters in Figma.</li><li>If not, tell me what is missing from Gates Up, so the next wave aims at that one gap rather than starting cold.</li></ol><h4 style=\"margin-top:18px\">Earlier rounds</h4><p><a href=\"wave3.html\">Wave 3 page</a> (Corner, Stoop, Marquee, dancer variants) · <a href=\"wave2.html\">Wave 2 page</a> (Gates Up, The And, Floor Up)</p></div></div></div></section>"
+}

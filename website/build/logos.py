@@ -106,13 +106,17 @@ def js(look):
     });
     return out;
   }
-  // the placeholder type logo carries a row of class-colour dots; next to a real mark they read as a third element
+  // the placeholder type logo carries a row of class-colour dots (Look B) and an HDW monogram box (Look A);
+  // next to a real mark both read as extra logos, so the current-logo option shows the mark and the name only
   function nameOnly(html) {
     var t = document.createElement('div'); t.innerHTML = html;
     t.querySelectorAll('span').forEach(function (sp) {
       var kids = sp.children;
       if (kids.length > 2 && Array.prototype.every.call(kids, function (k) { return /border-radius:\\s*50%%/.test(k.getAttribute('style') || '') && !k.textContent.trim(); })) sp.remove();
     });
+    // the placeholder's HDW monogram box is a second logo next to a real mark: drop it too
+    t.querySelectorAll('span,div').forEach(function (n) { if (!n.children.length && n.textContent.trim() === 'HDW') n.remove(); });
+    if (t.textContent.trim() === 'HDW') return '';
     return t.innerHTML;
   }
   var busy = false;
@@ -131,6 +135,7 @@ def js(look):
           ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
           : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + nameOnly(el.getAttribute('data-orig')) + '</span>';
         el.setAttribute('style', el.getAttribute('data-style'));
+        if ((el.getAttribute('data-txt') || '').trim() === 'HDW') { el.style.border = '0'; el.style.padding = '0'; el.style.background = 'none'; }
         el.setAttribute('data-on', want);
         return;
       }

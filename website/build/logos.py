@@ -106,6 +106,15 @@ def js(look):
     });
     return out;
   }
+  // the placeholder type logo carries a row of class-colour dots; next to a real mark they read as a third element
+  function nameOnly(html) {
+    var t = document.createElement('div'); t.innerHTML = html;
+    t.querySelectorAll('span').forEach(function (sp) {
+      var kids = sp.children;
+      if (kids.length > 2 && Array.prototype.every.call(kids, function (k) { return /border-radius:\\s*50%%/.test(k.getAttribute('style') || '') && !k.textContent.trim(); })) sp.remove();
+    });
+    return t.innerHTML;
+  }
   var busy = false;
   function apply() {
     if (busy) return; busy = true;
@@ -120,7 +129,7 @@ def js(look):
       if (cur === 'current') {      // the school's logo as it is used today: the two-dancer mark on its black tile
         el.innerHTML = kind === 'primary'
           ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
-          : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + el.getAttribute('data-orig') + '</span>';
+          : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + nameOnly(el.getAttribute('data-orig')) + '</span>';
         el.setAttribute('style', el.getAttribute('data-style'));
         el.setAttribute('data-on', want);
         return;

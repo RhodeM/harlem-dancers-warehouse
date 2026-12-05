@@ -133,3 +133,16 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:13px}
 .cta{background:var(--black);color:var(--cream);text-align:center}
 .cta h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
 .cta p{color:#d8cfc2;margin:0 0 14px}
+
+/* top nav on the content pages: back to the hub plus the sibling pages */
+.topnav{padding:0 max(5vw,16px);background:var(--black);color:var(--cream);border-bottom:1px solid #2a2527;position:sticky;top:0;z-index:20}
+.topnav .wrap{display:flex;align-items:center;gap:14px;min-height:52px}
+.topnav .sib{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;padding-right:4px}
+.topnav .sib::-webkit-scrollbar{display:none}
+.topnav a{flex-shrink:0;color:#d8cfc2;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.topnav a:hover{color:var(--cream)}
+.topnav a[aria-current=page]{color:var(--cream);border-bottom-color:var(--gold)}
+.topnav a.home{display:inline-flex;align-items:center;gap:8px;color:var(--ink);background:var(--gold);padding:8px 14px;border-radius:999px;border:0;flex-shrink:0}
+.topnav a.home:hover{color:var(--ink)}
+@media(max-width:600px){.topnav .sib{gap:14px}.topnav a{font-size:13px}}
+.topnav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}

@@ -86,3 +86,4 @@ Read this before changing anything. Newest decisions are at the bottom of each s
 - 2026-12-05 · **Barre is wood in every look.** Look A's red barre rail broke the standing rule and is fixed. Look A red stays bright, never crimson.
 - 2026-12-05 · **Logo switcher lives only on a separate staging build** (`build.py --logos` → website/dist-logos, deployed as a preview branch). The main review site Ms. Faye uses stays logo-free until Rhoden picks.
 - 2026-12-05 · **THE is centred over the H** in all logo lockups (Rhoden).
+- 2026-12-05 · **Promo hub content pages get a top nav** (Rhoden): '← All content' back to the hub section, plus links to the other content pages. Replaces the earlier rule that share pages don't link back to the hub.

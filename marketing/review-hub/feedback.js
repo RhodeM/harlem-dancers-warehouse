@@ -37,6 +37,10 @@
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function S(sec) { return state[sec] || (state[sec] = {}); }
+  // who is sending: several people give feedback, so every message carries the sender's name
+  var NAME_KEY = 'hdw-sender-name';
+  function getName() { try { return (localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { return ''; } }
+  function setName(v) { try { localStorage.setItem(NAME_KEY, v); } catch (e) {} }
 
   function optLabel(o) { return typeof o === 'string' ? o : o.label; }
   function el(tag, attrs, kids) {
@@ -135,6 +139,17 @@
     var send = el('div', {class: 'send'});
     send.appendChild(el('p', {class: 'sl', text: form.sendLabel || C.sendLabel || 'Send your thoughts'}));
     if (sec === GEN) send.appendChild(el('div', {class: 'tally', id: 'tally'}));
+    var wid = 'who-' + sec;
+    var who = el('div', {class: 'who'});
+    who.appendChild(el('label', {for: wid, text: 'Your name'}));
+    var wi = el('input', {id: wid, class: 't who-in', type: 'text', autocomplete: 'name', placeholder: 'So Rhoden knows who it’s from'});
+    wi.value = getName();
+    wi.addEventListener('input', function () {
+      setName(wi.value);
+      document.querySelectorAll('.who-in').forEach(function (o) { if (o !== wi) o.value = wi.value; });
+    });
+    who.appendChild(wi);
+    send.appendChild(who);
     var row = el('div', {class: 'row'});
     var wa = el('button', {class: 'btn wa', type: 'button', text: 'Send on WhatsApp'});
     var em = el('button', {class: 'btn em', type: 'button', text: 'Send by email'});
@@ -154,6 +169,7 @@
     function txt() {
       var m = message(sec);
       if (!m) { status.textContent = 'Tap at least one answer first.'; return null; }
+      if (!getName()) { status.textContent = 'Add your name first, so Rhoden knows who it’s from.'; wi.focus(); return null; }
       return m;
     }
     wa.addEventListener('click', function () {
@@ -163,7 +179,7 @@
     });
     em.addEventListener('click', function () {
       var m = txt(); if (!m) return;
-      location.href = 'mailto:?subject=' + encodeURIComponent((C.subject || 'Feedback') + ': ' + (form.short || form.title)) + '&body=' + encodeURIComponent(m);
+      location.href = 'mailto:?subject=' + encodeURIComponent((C.subject || 'Feedback') + (getName() ? ' from ' + getName() : '') + ': ' + (form.short || form.title)) + '&body=' + encodeURIComponent(m);
       status.textContent = C.emailHint || 'Your email app is opening. Add who it’s for and press send.';
     });
     cp.addEventListener('click', function () {
@@ -219,7 +235,7 @@
     return out;
   }
   function message(sec) {
-    var head = C.header || 'Feedback';
+    var head = (C.header || 'Feedback') + (getName() ? '\nFrom: ' + getName() : '');
     if (sec !== GEN) {
       var l = sectionLines(sec);
       return l.length ? head + '\n' + FORMS[sec].title + '\n' + l.join('\n') : '';

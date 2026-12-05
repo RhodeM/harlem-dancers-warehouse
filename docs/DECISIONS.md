@@ -87,3 +87,4 @@ Read this before changing anything. Newest decisions are at the bottom of each s
 - 2026-12-05 · **Logo switcher lives only on a separate staging build** (`build.py --logos` → website/dist-logos, deployed as a preview branch). The main review site Ms. Faye uses stays logo-free until Rhoden picks.
 - 2026-12-05 · **THE is centred over the H** in all logo lockups (Rhoden).
 - 2026-12-05 · **Promo hub content pages get a top nav** (Rhoden): '← All content' back to the hub section, plus links to the other content pages. Replaces the earlier rule that share pages don't link back to the hub.
+- 2026-12-05 · **Feedback messages carry the sender's name** (Rhoden): several people send feedback, so every send box asks 'Your name' (remembered across pages) and messages read 'HDW feedback / From: <name>'. The hub no longer labels everything as from Ms. Faye.

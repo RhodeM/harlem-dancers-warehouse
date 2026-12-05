@@ -146,3 +146,4 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:13px}
 .topnav a.home:hover{color:var(--ink)}
 @media(max-width:600px){.topnav .sib{gap:14px}.topnav a{font-size:13px}}
 .topnav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.who{margin:0 0 14px;max-width:420px}.who label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}

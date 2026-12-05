@@ -9,8 +9,9 @@ from sil import sil_path
 CAP_TOP, BASE = 14, 84        # cap height 70 in a 100-tall box, same as wave 6 HARLEM
 CAP = BASE - CAP_TOP
 
-def _fd(h, cx, bottom, src=HIFI, flip=False):
-    d, w, _ = sil_path(src, h, cx, bottom, eps=0.7, flip=flip)
+FIG = {'src': '/home/claude/brand/v8/sil_faye_fifth.png'}   # rounded arm: her straight arm read as a salute (Rhoden, Dec 5)
+def _fd(h, cx, bottom, src=None, flip=False):
+    d, w, _ = sil_path(src or FIG['src'], h, cx, bottom, eps=0.7, flip=flip)
     return d, w
 
 def _txt(t, fn, x, tr):

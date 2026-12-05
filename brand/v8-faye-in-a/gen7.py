@@ -2,6 +2,14 @@
 import sys, re, shutil, os
 sys.path[:0] = ['/home/claude/brand/v8', '/home/claude/brand/v7', '/home/claude/brand/v4', '/home/claude/brand/v2']
 from finals import *
+import gate_dancer as gd
+from marks7 import wrap
+from sil import sil_path
+gd.SILS['x']='/home/claude/brand/v8/sil_faye_fifth.png'
+def sil_img(src):
+    d, w, _ = sil_path(src, 300, 150, 320, eps=0.6)
+    return f'<svg role="img" viewBox="0 0 300 340"><rect width="300" height="340" fill="#F5F3EE"/><path d="{d}" fill="#141414"/></svg>'
+GATE = inl_ = None
 OUT = '/home/claude/brand/v3/review'
 if not os.path.exists(f'{OUT}/wave6.html'):
     shutil.copy(f'{OUT}/index.html', f'{OUT}/wave6.html')
@@ -9,6 +17,8 @@ src6 = open('/home/claude/brand/v7/gen6.py').read()
 CSS = re.search(r'<style>\n/\* VOICE.*?</style>', src6, re.S).group(0)
 CSS = CSS.replace('{{', '{').replace('}}', '}')
 def inl(s): return s.replace('<svg ', '<svg role="img" ', 1)
+GATE = inl(wrap(gd.gate_dancer(A['ink'],'#F1E9D8',A['paper'],A['red'],A['ink'],who='x'), A['paper'], None, 6))
+ARMS = ''.join(f'<figure>{sil_img(p)}<figcaption>{c}</figcaption></figure>' for p, c in [('/home/claude/brand/v7/sil_faye_hifi.png', '<b style="color:var(--warn)">Retired.</b> Her straight arm from the photo. Blind read: “a clear salute at every size.”'), ('/home/claude/brand/v8/sil_faye_fifth.png', '<b>New default: arm en haut (high fifth).</b> Read as “unmistakably a ballerina” at every size. Salute risk: none.'), ('/home/claude/brand/v8/sil_faye_soft.png', '<b>Backup: soft port de bras.</b> No salute, graceful large; the hand gets a little hook-like small.')])
 def wide(s, bg): return f'<div class="wm" style="background:{bg}">{inl(s)}</div>'
 
 name, b, a = FINALS['stencil']
@@ -48,10 +58,17 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
   <p class="sub">You asked to keep the Barre H and find a letter where she sits more naturally. I tried five ways, four in the A and one in the L. One passed the blind safety check, and it’s strong: <b>The Stencil.</b> The other four are at the bottom with the reasons they failed.</p>
 </section>
 
+<section class="band"><p class="kick">Your call on the arm · done</p><h2>Her arm is now rounded, overhead</h2>
+<p>You were right about the salute. A blind reviewer rated her straight arm from the photo a <b>clear</b> salute at every size, so it’s retired from every design. I redrew only that arm as the classic ballet arm overhead. Her head, body, skirt, legs and feet are still traced from her photo. It now reads as ballet with no salute, in the A and in Gates Up.</p>
+<div class="icons" style="margin-top:18px;max-width:900px">{ARMS}</div>
+<div class="icons" style="margin-top:18px;max-width:900px"><figure>{GATE}<figcaption>Gates Up with her, new arm (your screenshot, redone)</figcaption></figure><figure><img src="img/b7-gates-fifth-tote.jpg" alt="Gates Up with Ms. Faye on a tote" style="width:100%;border-radius:4px"><figcaption>Gates Up with her, tote</figcaption></figure></div>
+<p class="note" style="margin-top:12px">Knock-on effect: in wave 6’s At the Barre, her straight hand rested on the post. With the rounded arm she no longer touches the post, so that design needs redrawing if it stays in contention.</p>
+</section>
+
 <section class="band"><p class="kick">The one that passed · Safety check: Low</p><h2>The Stencil</h2>
 <div class="hero" style="margin-top:20px">{wide(b, '#fff')}{wide(a, A['paper'])}</div>
-<p class="idea" style="margin-top:18px;font-size:19px">The A is a solid shape and Ms. Faye is cut out of it, whole and true to the photo. Read it one way and it’s a letter. Read it again and it’s a beam of stage light with her standing in it.</p>
-<p>Why it works: HARLEM reads at once, because the A keeps its outline and only its inside changes. Her real silhouette is used, with no softening, and the cold reader called it “a performer in a spotlight… her silhouette is respected and whole.” And the A lifts out on its own as the icon, which none of the wave 6 routes could do cleanly.</p>
+<p class="idea" style="margin-top:18px;font-size:19px">The A is a solid shape and Ms. Faye is cut out of it, whole. Read it one way and it’s a letter. Read it again and it’s a beam of stage light with her standing in it.</p>
+<p>Why it works: HARLEM reads at once, because the A keeps its outline and only its inside changes. Her body, head, skirt, legs and feet are traced from her photo. Only the arm is redrawn (see above), and the cold reader called the figure “a performer in a spotlight… respected and whole.” And the A lifts out on its own as the icon, which none of the wave 6 routes could do cleanly.</p>
 <p class="note">Two changes from wave 6: the H in Look A is now wood, not black and red, because a red rail between black posts read as a subway turnstile or a police barricade. And the yellow version of the A is retired, because a yellow triangle with a figure in it reads as a road sign.</p>
 </section>
 
@@ -65,7 +82,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 
 <section class="band"><p class="kick">Does it make your top 3?</p><h2>How it scores against the leaders</h2>
 <div class="score"><div>Gates Up<b>8.8</b>wave 2</div><div class="me">The Stencil<b>8.6</b>wave 7</div><div>At the Barre, true to her<b>8.3</b>wave 6</div><div>Barre (your pick)<b>7.5</b>wave 4</div></div>
-<p><b>My view: yes, it earns a top 3 place, and it’s the strongest Faye route so far.</b> It beats At the Barre because she stands free and whole with no salute problem, the word reads faster, and it gives the brand a real icon.</p>
+<p><b>My view: yes, it earns a top 3 place, and it’s the strongest Faye route so far.</b> It beats At the Barre because she stands free and whole, the rounded arm ends the salute problem, the word reads faster, and it gives the brand a real icon.</p>
 <p><b>The honest risk:</b> it has two ideas in one word, a barre H and a spotlit A. On a wall that’s rich; in a busy poster it can feel like a lot. The fix, if you feel it too, is a family where the full wordmark carries both and the A alone does the small jobs (avatar, pin, favicon, end card).</p>
 </section>
 
@@ -76,7 +93,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <section class="band"><div class="ask"><h4 style="margin:0 0 8px">What I need from you</h4><ol>
 <li><b>Is The Stencil in your top 3?</b> If so, name the other two and I’ll start the craft pass on all three.</li>
 <li><b>Look A or Look B.</b> I lean B: the yellow rail reads as a barre, while the wood H in Look A can read as pipes.</li>
-<li><b>Her raised hand:</b> one reviewer still flagged a faint “salute” reading of her straight arm (rated a stretch, low). I can curve the wrist slightly so it reads as port de bras. That changes a few pixels of her true outline, so it’s your call, ideally with Ms. Faye.</li>
+<li><b>The arm:</b> overhead (my pick) or the soft side arm. Either way, Ms. Faye should see and OK the redrawn arm, since it’s her body.</li>
 <li>Still open: Ms. Faye’s consent to use her silhouette, and a sharper full-body photo if she has one.</li></ol>
 <h4 style="margin:18px 0 8px">Earlier rounds</h4><p><a href="wave6.html">Wave 6</a> (Barre H + Faye) · <a href="wave5.html">Wave 5</a> · <a href="wave4.html">Wave 4</a> (Barre) · <a href="wave3.html">Wave 3</a> · <a href="wave2.html">Wave 2</a> (Gates Up)</p></div></section>
 </body></html>'''

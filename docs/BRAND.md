@@ -140,3 +140,11 @@ Both looks keep the type and palette defined in their `*-Look` / `*-Identity` bo
   - Red-on-black female figures (propaganda).
   - Knob caps (bones).
 - **Recommendation:** a system made of #1 (logo), #2 (wordmark) and #3 (icon).
+
+## Wave 7 (2026-12-05): Barre H stays, Ms. Faye moves into another letter
+Brief from Rhoden: keep the Barre H, work Faye into a letter where she sits more naturally (suggested the A). Five drawn, one passed.
+- **Passed: The Stencil.** Solid flat-topped A with her true-to-photo silhouette cut out (reads as a performer in a spotlight beam). Wordmark Low risk; the A alone on a purple tile (paper beam, purple figure) is the icon, Low. A on white with no tile, and black A on paper, are Low-medium (cone / hazard label): print or one-colour only. Scored 8.6 vs Gates Up 8.8, At the Barre 8.3.
+- Killed: Spotlight (yellow triangle + figure = road warning sign); Curtain (parted drapes with figure in the opening read as anatomical); She is the A (word broke to "H RLEM"; figure at a rail between posts read as jumping a subway turnstile, a racialised trope); Studio Corner L (at small size read "HAR EM" = HAREM).
+- New standing rules: no red rail between black posts (turnstile / police barricade); no yellow triangle with a figure; no parted-drape openings around a figure; never let a figure replace a letter so the remaining letters can spell another word.
+- Open: a reviewer still rates her straight raised arm a faint "salute" stretch (low). Option to curve the wrist slightly; needs Rhoden's and ideally Ms. Faye's OK since it alters her true outline.
+- Code: brand/v8-faye-in-a/ (marks8.py, finals.py, gen7.py, mock8.py). Review page: brand/v3-proposals/review/index.html (wave 6 moved to wave6.html).

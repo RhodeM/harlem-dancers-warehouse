@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDW logo v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio pin-up session, confident and honest about weaknesses.
+   IDEA: three Harlem places on the path from the block to the stage, pinned next to the one to beat.
+   PICTURE: the marks large, then the same marks out in the world (photo mockups).
+   COLOUR and TYPE: neutral studio paper and ink so each route brings its own colour; Archivo.
+   LAYOUT: cover row, what changed, benchmark, three routes, head-to-head, red-team, decision. */
+:root{color-scheme:light dark;--bg:light-dark(#F1EFEA,#141317);--card:light-dark(#FFFFFF,#1D1C21);--ink:light-dark(#17161A,#EFEDE8);--mute:light-dark(#5F5B55,#A8A39B);--line:light-dark(#DCD8D0,#2E2C33);--warn:light-dark(#A3241F,#F08C86);--ok:light-dark(#2D6B3C,#8FD3A0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2,h3,h4{line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:19px;font-weight:700;margin:40px 0 14px}
+h4{font-size:17px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+figure{margin:0}figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+figure svg,.tile svg{display:block;width:100%;height:auto}
+.kick{font-size:14px;font-weight:700;color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px;margin-top:22px}.proc img{width:100%;height:auto;display:block;border-radius:4px}.dropped{border:2px dashed var(--warn);border-radius:6px;padding:18px 20px;margin-top:8px}.dropped svg{width:120px;height:120px;float:left;margin-right:18px;border-radius:3px}.dropped::after{content:"";display:block;clear:both}
+</style>
+</head>
+<body>
+
+<style>
+.private{display:inline-block;font-size:14px;font-weight:700;color:var(--warn);border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;margin-bottom:16px}
+.sub{font-size:19px;color:var(--mute);max-width:62ch}
+.cover{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin-top:28px}
+.cv{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.cv svg{border-radius:4px;transition:transform .25s}.cv:hover svg{transform:translateY(-4px)}
+.cv span{font-size:16px}.cv b{display:inline-block;width:1.4em}
+.cv:first-child svg{outline:2px dashed var(--mute);outline-offset:5px}
+@media(max-width:700px){.cover{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band">
+  <span class="private">For Rhoden only. Faye sees only the route you choose.</span>
+  <h1>Wave 5: Ms. Faye at the center</h1>
+  <p class="sub">You asked for three logos built around Ms. Faye’s silhouette. Each one makes her the focal point, comes in both looks, appears in real-world settings and has been through the blind safety check (two rounds this time). Gates Up stays on the page as the benchmark.</p>
+  <div class="cover">{{COVER}}</div>
+</section>
+
+
+
+<style>
+.route{border-top:1px solid var(--line)}
+.bench{background:light-dark(#E8E5DE,#1A191E);max-width:none}.bench>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.rh{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);margin-top:22px}
+.tile svg{border-radius:3px}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin-top:22px}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:auto;border-radius:4px;background:#222}
+.bench .photos{max-width:1240px}
+.locks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lock{background:var(--card);padding:22px;border-radius:4px;display:flex;justify-content:center}.lock svg{display:block;height:96px;width:auto;max-width:100%}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px;background:var(--card);padding:22px;border-radius:4px}
+.px svg{width:100%;height:100%;display:block}
+.tab{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--bg);border-radius:8px 8px 0 0;padding:9px 14px;max-width:290px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+.fav svg{width:16px;height:16px;display:block}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:820px}
+.poster svg{display:block;width:100%;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px -12px rgba(0,0,0,.25)}
+.lists{margin-top:36px}.lists ul{margin:0;padding-left:1.1em}.lists li{margin-bottom:9px}
+.risk h4{color:var(--warn)}
+
+.dancer{background:light-dark(#FFF6D6,#211d12);max-width:none}.dancer>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.srcs{display:flex;gap:16px;margin:18px auto 0;flex-wrap:wrap}.src img{height:180px;width:auto;border-radius:4px;display:block}
+@media(max-width:760px){.two,.locks,.photos{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+{{ROUTES}}
+
+<style>
+.h2h{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--mute);font-weight:700}
+.score td{white-space:nowrap;text-align:center}.score thead th{text-align:center}.score thead th:first-child{text-align:left}
+.sc{letter-spacing:2px;font-size:15px}.s3{color:var(--ok)}.s1{color:var(--warn)}
+.score .tot th,.score .tot td{font-weight:800;font-size:17px;border-bottom:0}
+.rtrow{display:grid;grid-template-columns:repeat(4,minmax(0,96px));gap:10px}
+.rtrow svg{border:1px solid var(--line)}
+tbody th{font-weight:700}
+.lvl{font-weight:700;white-space:nowrap}.lvl.low{color:var(--ok)}
+@media(max-width:760px){.rtt th,.rtt td{display:block;padding-inline:0}.rtt th{border:0;padding-bottom:0}.rtrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<section class="band h2h" id="compare">
+  <p class="kick">Head to head</p>
+  <h2>How the four compare</h2>
+  <p>This is my scoring, and it is meant to be argued with. Three dots means strong and one means weak.</p>
+  {{SCORE}}
+  <h3>Safeguarding red-team</h3>
+  <p>Each mark was turned, flipped and shrunk. Then a separate reviewer who was shown only the images and posters (never the brief) read them the way a cynical teenager, a tabloid or a worried parent would. Gates Up passed this in wave 2.</p>
+  <div class="scroll"><table class="rtt"><tbody>{{RTROWS}}</tbody></table></div>
+  <div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Route</th><th>First read</th><th>What it flagged</th><th>What I changed</th><th>Risk</th></tr></thead><tbody>{{COLD}}</tbody></table></div>
+</section>
+
+<style>
+.rec{background:var(--card);max-width:none;border-top:1px solid var(--line)}
+.rec .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.rec .pick{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-bottom:16px}
+.rec ol{padding-left:1.2em;margin:0}.rec li{margin-bottom:10px}
+.rec .ask{border:2px solid var(--ink);border-radius:6px;padding:20px 22px}
+.retired{display:flex;gap:14px;align-items:center;margin-top:22px;color:var(--mute);font-size:14px}.retired svg{width:56px;height:56px;border-radius:3px;flex:none}
+@media(max-width:760px){.rec .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rec" id="decision">
+  <div class="in">
+    <div>
+      <p class="kick">My recommendation</p>
+      <p class="pick">It’s Gates Up against The Stoop for the mark. Use The Corner for the campaign either way.</p>
+      <p><b>The Stoop is the only route that tells Ms. Faye’s own story.</b> She started on her block, so it is literally where she began. It shows a destination (steps up to a lit, open door), it is the warmest for parents (the Look B appeal you were worried about), and it holds up at 16 px. Its second meaning, steps, lands with anyone who has ever taken a class.</p>
+      <p><b>Gates Up is still the sharpest piece of design</b> because of the hidden H, and it is the most ownable. If you want wit, pick Gates Up. If you want warmth, pick The Stoop. I lean slightly toward The Stoop, because this logo has to win over parents before it impresses designers.</p>
+      <p><b>The Corner is the best idea for campaigns, even though it isn’t the best logo.</b> “Shy St & Center Stage. It’s only one block.” is the line I would put on every bus shelter in Harlem. It works with either mark, as the headline system, the website navigation and the tee.</p>
+      <p><b>The Marquee becomes a website feature rather than the logo.</b> It is a sign at the top of the homepage that Ms. Faye changes from her phone. I’ll add it to the admin-backend scope.</p>
+    </div>
+    <div>
+      <div class="ask">
+        <h4>What I need from you</h4>
+        <ol>
+          <li><b>Gates Up or The Stoop?</b> Or neither, if a new route stole it.</li>
+          <li><b>Keep The Corner as the campaign system?</b> Yes or no.</li>
+          <li>Anything that made you wince, even if it’s small.</li>
+        </ol>
+        <h4 style="margin-top:18px">Once you pick</h4>
+        <ol>
+          <li>A craft pass and the final masters for both looks, built in Figma so they stay editable for you or any designer.</li>
+          <li>Faye’s review hub gets a logo page showing only your pick, in these same real-world mockups.</li>
+          <li>After Faye says yes: it goes on both sites, the posters, the films’ end cards and the social avatars.</li>
+        </ol>
+      </div>
+      <div class="retired">{{RETIRED}}<span>Retired after your notes: The And (too subtle) and Floor Up (didn’t land). Their safeguarding lessons are now standing rules. <a href="wave2.html">Wave 2 page</a>.</span></div>
+    </div>
+  </div>
+</section>
+<script>{for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}}</script>
+</body>
+</html>

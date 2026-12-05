@@ -103,3 +103,17 @@ Both looks keep the type and palette defined in their `*-Look` / `*-Identity` bo
   - No developer phrasing ("Built for Harlem").
 - **Scores out of 24:** Gates 21, Barre 18, Lights On 17, Truss 13.
 - **Recommendation:** lock Gates Up and do a craft pass. New ideas have hit diminishing returns.
+
+## Wave 5: Ms. Faye's silhouette as the focal point (Dec 5, 2026)
+- **Silhouette:** traced from her own barre photo. I redrew the head and bun, softened the hand, and lifted the arm 14° (the earlier "salute" read). Ms. Faye must approve its use.
+- **Routes:**
+  - **10 · At the Barre:** she stands at a wooden barre, and the barre forms an H. The first version had thin black posts and a red rail, which drew nightclub velvet-rope and dance-pole reads. With wooden posts on wide feet it rates low. The favicon is the wooden H alone.
+  - **11 · Her Stage:** she stands on a HARLEM riser. The red box version read as Supreme. Even after the fix: upright it reads as a propaganda monument or go-go box, and upside down as a body hanging under a HARLEM sign (racially loaded). Not recommended.
+  - **12 · The Seal:** a disc she breaks out of. Low risk. Look B leads with pink, since purple and gold read as Lakers colours.
+- **Dropped:** The Painted Gate (her silhouette on a closed roll-down gate). It read as a woman behind bars or a peep-show window. High risk.
+- **Scores out of 24:** Gates 21, At the Barre 20, Seal 18, Her Stage 16.
+- **The decision is Gates Up vs At the Barre.**
+- **New rules:**
+  - Never a female figure between thin vertical poles.
+  - No barre/bar puns.
+  - No red rope between posts.

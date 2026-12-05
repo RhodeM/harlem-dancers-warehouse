@@ -1,0 +1,59 @@
+{
+ "proc": "Ms. Faye’s own barre photo, from her training years, is the source for all three. I traced it, then cleaned it by hand: I redrew the head and bun, softened the hand, and lifted the raised arm by 14°. The straight arm and pointed hand had drawn a “salute” read in an earlier safety check. It is still recognizably her pose, and Ms. Faye should see and approve it before it goes anywhere public.",
+ "dropped": "<p><b>Dropped after the first safety check: The Painted Gate</b> (her silhouette painted on a closed Harlem roll-down gate). I loved the idea. The blind reviewer didn’t: they read it as <b>a woman behind bars, or in a peep-show window</b>, and the poster line “When the gate goes up, we dance” made it worse. It was rated high risk, so it’s gone.</p>",
+ "barre": {
+  "becomes": ["<b>The H stands without her at small sizes.</b> At 16 px, the wooden H alone becomes the favicon and the dancer stays in every larger use.",
+              "<b>Line:</b> “Where every dancer begins.”",
+              "<b>Recital:</b> a real wooden barre on stage for the opening number, matching the logo."],
+  "risks": ["<b>The first version had thin black posts and a red rail.</b> One reviewer read the red rail as a nightclub velvet rope. Another made the obvious dance-pole joke about a woman between two poles. <b>The fix:</b> broad wooden posts on wide feet, like the furniture a real barre is. On the re-check: low risk, with “a ballet dancer bursting through a serif H.”",
+            "I dropped the line “Every dancer starts at the barre”: bar/barre is a drinking pun, and next to poles it invited the worst joke.",
+            "Upside down, the figure hangs from the rail. Never rotate the mark (a standing rule).",
+            "At 32 px the figure turns to scribble, so the small version is the H alone."]
+ },
+ "stage": {
+  "becomes": ["<b>Line:</b> “Harlem is a stage.” Every flyer becomes a casting call.",
+              "<b>Merch:</b> the riser can carry other words (RECITAL, ALUMNI, CLASS OF ’27)."],
+  "risks": ["<b>Not recommended, and I want to be direct about why.</b> Upside down, the reviewer saw a body hanging by the foot under a sign that says HARLEM. That is a racially loaded image, and printed things do get flipped (a tote, a sticker, a screenshot). I won’t put that risk on Ms. Faye.",
+            "Upright, black, red and a figure on a plinth read as a propaganda monument or a club go-go box. The first version, a red box with a bold word, read as Supreme’s logo.",
+            "“Harlem is a stage” was read by one cynic as “Harlem is a phase,” a gentrification jab."]
+ },
+ "seal": {
+  "becomes": ["<b>The best Instagram avatar of the three:</b> a circle crop is its natural shape.",
+              "<b>Line:</b> “Dance outside the lines.” “Reach further.”",
+              "<b>Merch:</b> the strongest chest print and enamel pin."],
+  "risks": ["It is less ownable: a dancer against a circle is a common dance-school format. Her real silhouette and the break-out are what make it ours.",
+            "A white figure in a black disc read faintly as a spotlight or peephole, so I lead with the pink disc in Look B. Purple on gold read as Lakers colours.",
+            "Her raised hand was read as possibly holding something (a torch or baton). That is harmless but worth refining."]
+ },
+ "cold": [
+  {"route":"Painted Gate","gut":"“A woman behind bars, or a dancer in a peep-show window.”","flag":"Bars, a peep-show window, a shuttered warehouse plus kids. The poster line made it worse.","fix":"Dropped.","risk":"High → dropped"},
+  {"route":"10 · At the Barre","gut":"First version: “a dancer at the barre forming an H.” After the fix: “a ballet dancer bursting through a serif H.”","flag":"Thin black posts with a red rail read as a nightclub velvet rope and a dance-pole joke. The “barre/bar” line was a drinking pun.","fix":"Broad wooden posts on wide feet, a wood rail, and a new line: “Where every dancer begins.”","risk":"Medium → low"},
+  {"route":"11 · Her Stage","gut":"“A dancer statue on a HARLEM plinth.”","flag":"First version: the Supreme box logo. After the fix: a propaganda monument or go-go box. Upside down: a body hanging under a HARLEM sign, which is racially loaded.","fix":"I moved from the box to a stage riser. The upside-down reading can’t be designed away, so I don’t recommend it.","risk":"Medium"},
+  {"route":"12 · The Seal","gut":"“A dancer leaping in front of the sun or moon.”","flag":"The black disc is faintly a spotlight or peephole. Purple and gold are Lakers colours. The raised hand may look like it holds something.","fix":"Look B leads with the pink disc. The hand gets refined in the craft pass.","risk":"Low"}
+ ],
+ "score": [
+  ["Instant first read (any parent, any age)", 2, 3, 3, 3],
+  ["A second read that rewards a second look", 3, 3, 2, 2],
+  ["Could only be a Harlem school", 3, 2, 3, 1],
+  ["Ownable as a symbol", 3, 3, 2, 2],
+  ["Works at 16 px", 3, 1, 1, 2],
+  ["Starts a campaign", 2, 2, 2, 2],
+  ["Warmth for parents (Look B appeal)", 2, 3, 2, 3],
+  ["Safeguarding (red-team result)", 3, 3, 1, 3]
+ ],
+ "leader": [
+  ["Gates Up", "2", "8.8", "Still the top score.", false],
+  ["At the Barre (Ms. Faye)", "5", "8.3", "The best of the Faye routes and a close second overall. It is her, at her barre, as the H.", true],
+  ["The Corner", "3", "7.9", "The campaign system.", false],
+  ["The Seal (Ms. Faye)", "5", "7.5", "The best avatar and merch mark, but less ownable.", true],
+  ["The Barre (no figure)", "4", "7.5", "Became the favicon for At the Barre.", false],
+  ["Gates Up + dancer", "3", "7.1", "Use the dancer in the motion instead.", false],
+  ["Lights On", "4", "7.1", "Reads as a tenement.", false],
+  ["Her Stage (Ms. Faye)", "5", "6.7", "Clear upright, but carries a loaded upside-down reading. Not recommended.", true],
+  ["The Marquee", "3", "6.7", "A website feature.", false],
+  ["The And · Floor Up", "2", "6.3", "Retired.", false],
+  ["The Truss", "4", "5.4", "Loaded readings.", false],
+  ["The Stoop", "3", "—", "Your veto.", false]
+ ],
+ "rec_html": "<section class=\"band rec\" id=\"decision\"><div class=\"in\"><div><p class=\"kick\">My recommendation</p><p class=\"pick\">If Ms. Faye is the focal point, it’s At the Barre.</p><p><b>It is the only Faye route that is three things at once:</b> it is her (her own photo), it is where every dancer begins (the barre), and it is Harlem (the H). After one fix (wooden posts, no red rope), it passed the blind check at low risk with exactly the right first read. At small sizes the wooden H stands on its own, so the favicon problem is solved.</p><p><b>Gates Up vs At the Barre</b> is now the real decision. Gates Up is about the neighborhood opening its doors; At the Barre is about the woman who opened them. Gates Up scores slightly higher on wit and small sizes. At the Barre has more heart, and it puts Ms. Faye’s story at the center, which is what you asked for.</p><p><b>The Seal</b> is a good merch and avatar mark in either case. I don’t recommend <b>Her Stage</b> or <b>The Painted Gate</b>: both carry readings a children’s school can’t risk.</p></div><div><div class=\"ask\"><h4>What I need from you</h4><ol><li><b>Gates Up or At the Barre?</b></li><li><b>Ms. Faye’s consent</b> to use her silhouette, if At the Barre wins. I’d show her the photo-to-mark steps above, plainly, before any logo review.</li></ol><h4 style=\"margin-top:18px\">Earlier rounds</h4><p><a href=\"wave4.html\">Wave 4</a> (Barre, Truss, Lights On) · <a href=\"wave3.html\">Wave 3</a> (Corner, Stoop, Marquee, dancer in the doorway) · <a href=\"wave2.html\">Wave 2</a> (Gates Up, The And, Floor Up)</p></div></div></div></section>"
+}

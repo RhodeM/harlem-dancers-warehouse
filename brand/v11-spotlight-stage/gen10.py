@@ -2,6 +2,10 @@ import sys, json, os, re
 sys.path[:0]=['/home/claude/brand/v10']
 R='/home/claude/brand/rt/svg/'
 L=json.load(open('/home/claude/brand/v11/lockups11.json'))
+sys.path.insert(0,'/home/claude/brand/v10')
+import importlib.util
+_spec=importlib.util.spec_from_file_location('bl10','/home/claude/brand/v10/build_lockups.py'); _bl=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_bl)
+ST=_bl.OUT['stencil'][1]
 SC=json.load(open('/home/claude/brand/v11/scores11.json'))
 def inl(s): return s.replace('<svg ','<svg role="img" ',1)
 def uq(s,tag):
@@ -29,6 +33,7 @@ sec=f'''<section class="band" id="wave10"><p class="kick">Your challenge: 2+ poi
 <p class="note">{SC['method']}</p>
 {route('Route 2 · The violet stage', SC['r2kick'], L['r2-stack-A'], L['r2-stack-B'], L['r2-horiz-B'], ic2, ic2b, SC['r2note'], 'w2')}
 {route('Route 1 · The navy stage', SC['r1kick'], L['r1-stack-A'], L['r1-stack-B'], L['r1-horiz-B'], ic1, ic1b, SC['r1note'], 'w1')}
+{route('The Stencil · still in contention', SC['stkick'], ST['primary-A'], ST['primary-B'], ST['horizontal-B'], open(R+'stencil-icon.svg').read(), open(R+'stencil-icon.svg').read(), SC['stnote'], 'wst')}
 <div class="card" style="margin-top:20px"><p>{SC['verdict']}</p></div>
 </section>
 '''

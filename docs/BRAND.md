@@ -44,3 +44,25 @@ Process:
 
 ## Type and colour
 Both looks keep the type and palette defined in their `*-Look` / `*-Identity` boards (`website/boards/`).
+
+## Wave 3 (Dec 5, 2026)
+- **Rhoden's notes on wave 2:**
+  - Gates Up is the strongest.
+  - The "&" is too subtle for most people.
+  - The tape H is last.
+- **New routes**, built the Gates Up way (an everyday Harlem object with a second read):
+  - **4 · The Corner:** a HARLEM / DANCE street-corner sign.
+  - **5 · The Stoop:** brownstone steps up to a lit door. "Steps."
+  - **6 · The Marquee:** an HDW letterboard that says something new every week.
+- **Scores:** Gates Up 21, Corner 19, Stoop 22, Marquee 16 (out of 24).
+- **Recommendation:**
+  - The mark is Gates Up vs The Stoop. I lean slightly toward The Stoop for warmth and parent appeal.
+  - The Corner becomes the campaign and headline system ("Shy St & Center Stage. It's only one block.").
+  - The Marquee becomes an admin-editable homepage sign.
+- **Mockups:** photo scenes (tote, tee, brick wall, recital program) were generated in Figma, in the file "HDW logo v2 · mockup scenes" (key e653KUgFATZL5qNJbI3PsN). The marks were composited onto them by `brand/v3-proposals/composite.py`.
+- **New standing rules from cold read 4:**
+  - Never rotate any mark. The Stoop upside down reads as a handgun.
+  - No letter may hang crooked. It reads as a typo.
+  - Copy aimed at kids always also speaks to parents.
+  - "Harlem, we've only just begun" stays inside the recital. On the street it reads as a gentrification boast.
+  - No "meet us at the corner" copy.

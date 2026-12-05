@@ -74,3 +74,10 @@ Cloudflare Access controls who can sign in; a `users` table maps each email to a
 2. Which three things do you change most often?
 3. Do you want trial-class requests to come to you by email, by text, or both?
 4. Is there an Akada link for each class, or one general signup link?
+
+## Addition (Dec 5): homepage marquee
+- A single "marquee message" field: 1–2 lines, uppercase, max 18 characters per line.
+- Shown as a letterboard sign at the top of the homepage and reused in the Instagram story template.
+- Editing shows a preview first.
+- Publishing applies the copy red-team checklist from `docs/BRAND.md`.
+- Phase 1.

@@ -47,6 +47,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
   <p class="sub">First the red-team ranking of all eight live designs. Then your sloped-vs-square question, with the square A’s roof thickened. Then the craft pass on the Gate A, Gate Street and Gates Up with Ms. Faye, with the gates rolling up.</p>
 </section>
 
+<section class="band"><div class="card" style="max-width:820px"><p class="kick">New</p><h2 style="margin-bottom:8px">Lockups for every design</h2><p>THE, HARLEM and DANCER’S WAREHOUSE together: primary logo, horizontal logo and icon, in both looks and at actual size. <a href="lockups.html"><b>Open the lockup sheets →</b></a></p></div></section>
 {RANK_HTML}<section class="band"><p class="kick">Your question</p><h2>Sloped A or square A?</h2>
 <div class="two anim">
 <div><p class="kick">Sloped <span class="tag low">Safety check: {R['SL_RISK']}</span></p>{wm(gate_a('A', anim=.3, uid='c1'), LOOKS['A']['bg'])}<div style="height:10px"></div>{wm(gate_a('B', anim=.5, uid='c2'), '#fff')}

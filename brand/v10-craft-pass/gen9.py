@@ -46,7 +46,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="stack anim">{wm(gate_a('A', anim=.3, uid='h1'), LOOKS['A']['bg'])}{wm(gate_a('B', anim=.6, uid='h2'), '#fff')}</div>
 <button class="replay" type="button">▶ Roll the gates again</button>
 <div class="two"><figure class="photos"><img src="img/b9-gatea-tote.jpg" alt="The Gate A on a tote"><figcaption>Tote, Look A</figcaption></figure>
-<div class="card"><p><b>What the polish fixed:</b> this was Low-medium in wave 8 (“a woman in a lit window”). Redrawn, with the gate’s bar as the A’s crossbar, handles, and light spilling onto the pavement, the blind reader rated both looks <b>Low</b>: it now reads as a gate lifted and a dancer inside, word first.</p>
+<div class="card"><p><b>What the polish fixed:</b> this was Low-medium in wave 8 (“a woman in a lit window”). Redrawn, with the gate’s bar as the A’s crossbar and light spilling onto the pavement, the blind reader rated both looks <b>Low</b>: it now reads as a gate lifted and a dancer inside, word first.</p>
 <p>It reads at every size, it keeps HARLEM whole, and it carries both of your instincts: Ms. Faye in the A, and the gate.</p>
 <p class="note">Reviewer’s one suggestion: give her a bigger movement so she reads as dance even at 40 px. Her pose comes from her photo, so a new photo of her (or her OK on a leap) is the way to do that.</p></div></div></section>
 
@@ -65,14 +65,14 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <figure class="photos"><img src="img/b9-gatesup-tee.jpg" alt="Gates Up on a black tee"><figcaption>Chest print</figcaption></figure></div>
 <button class="replay" type="button">▶ Roll the gate again</button>
 <div class="two"><figure class="photos"><img src="img/b9-gatesup-program.jpg" alt="Gates Up on a recital program"><figcaption>Recital program, Look B</figcaption></figure>
-<div class="card"><p>Same gate vocabulary as the wordmarks: ribbed shutter, wood bar with handles, light on the floor. The red bar is gone (with a woman in a lit doorway, red read as a red-light district).</p>
+<div class="card"><p>Same gate vocabulary as the wordmarks: ribbed shutter, wood bar, light on the floor. The red bar is gone (with a woman in a lit doorway, red read as a red-light district).</p>
 <p class="note">Still Low-medium on its own: “a woman alone in a lit doorway”. Next to the wordmark, on a program or a tee, it reads as the studio. As a standalone avatar I’d use the Gate A’s A instead.</p></div></div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><p class="kick">The craft pass</p><h2>What changed</h2>
 <ul class="craft">
 <li><b>One grid.</b> Cap height 80, verticals 16, horizontals 14, flat terminals, hand-kerned pairs.</li>
 <li><b>The gate’s bar is the crossbar.</b> In the H and the A, the lifted bar sits exactly where the crossbar belongs, so the letters read as letters first.</li>
-<li><b>Real gates.</b> Ribs bunch tighter near the top, like a rolled coil; two handles hang under the bar; light spills onto the pavement.</li>
+<li><b>Real gates, clean light.</b> Ribs bunch tighter near the top, like a rolled coil. Below the bar, nothing but light: the bar, the glow and the spill on the pavement read as one spotlight beam.</li>
 <li><b>A true R.</b> A round bowl, with its counter as a closed shutter.</li>
 <li><b>A shallower M</b>, so its opening feels like a room, not a wedge.</li>
 <li><b>No red anywhere</b> near a figure in a doorway. Bars are wood (Look A) or yellow (Look B).</li>

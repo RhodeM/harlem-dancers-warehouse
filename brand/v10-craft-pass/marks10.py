@@ -45,7 +45,7 @@ def glyphs():
 
 KERN = {('H', 'A'): 4, ('A', 'R'): 4, ('R', 'L'): 6, ('L', 'E'): 8, ('E', 'M'): 8}
 
-def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spill_col=None, handles=True, bar_h=5,
+def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spill_col=None, handles=False, bar_h=5,
               clip_d=None, anim=None):
     """One roll-up gate inside poly. Returns (back, front): back = lit opening + spill (drawn under dancers),
     front = the shutter, bar and handles (drawn over dancers). anim = delay in seconds to roll the gate up."""

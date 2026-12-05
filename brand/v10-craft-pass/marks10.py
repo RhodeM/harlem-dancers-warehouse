@@ -11,6 +11,7 @@ SIL = {k: f'/home/claude/brand/v9/sil_{k}.png' for k in ('girl', 'hips', 'lunge'
 SIL['faye'] = '/home/claude/brand/v8/sil_faye_fifth.png'
 SIL['faye_soft'] = '/home/claude/brand/v8/sil_faye_soft.png'
 TOP, FLOOR, V, Hs = 10, 90, 16, 14
+RIB0 = None   # where the first rib starts below a gate's top edge
 WOOD = '#B9874E'
 
 def P(pts):
@@ -35,8 +36,8 @@ def glyphs():
             f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')
     # 'Q' = the square A: the Gates Up portal used as the letter. Thin header like the Gates Up mark,
     # 16-unit legs, the gate's bar is the crossbar.
-    G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + V), (V, TOP + V), (V, FLOOR), (0, FLOOR)])],
-              [([(V, TOP + V), (70 - V, TOP + V), (70 - V, FLOOR), (V, FLOOR)], 46, 12, None)],      # roof as thick as the legs (Rhoden)
+    G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + Hs), (V, TOP + Hs), (V, FLOOR), (0, FLOOR)])],
+              [([(V, TOP + Hs), (70 - V, TOP + Hs), (70 - V, FLOOR), (V, FLOOR)], 46, 12, None)],     # roof = the E's top bar (Rhoden)
               P([(V, 46), (70 - V, 46), (70 - V, 58), (V, 58)]))
     G['R'] = (64, [bowl, P([(28, 55), (45, 55), (64, FLOOR), (46, FLOOR)])],
               [([(V, 24), (44, 24), (44, 43), (V, 43)], 43, 0, f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')], None)
@@ -71,7 +72,7 @@ def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spil
     # the shutter extends upward past the housing so it can slide down to closed for the animation
     ext = (y1 - y0) if anim is not None else 0
     sh = f'<rect x="-2" y="{f(y0 - ext)}" width="{w + 4}" height="{f(bar_y - y0 + ext)}" fill="{ink}"/>'
-    yy = y0 + 3.2; gap = 3.6
+    yy = y0 + (RIB0 if RIB0 is not None else 3.2); gap = 3.6
     while yy < bar_y - 3:
         sh += f'<rect x="-2" y="{f(yy)}" width="{w + 4}" height="1.8" fill="{slat}"/>'
         yy += gap; gap = min(gap + 0.9, 6.2)

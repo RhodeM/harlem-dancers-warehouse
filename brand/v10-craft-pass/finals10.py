@@ -44,7 +44,14 @@ def street_open2(look, anim=None, uid='sp'):
                 light_shutter={0}, paper=L['bg'])[0]
 
 def gate_sq(look, anim=None, uid='gq'):
-    """HARLEM with the square Gates Up portal as the A, Ms. Faye in the light."""
+    """HARLEM with the square Gates Up portal as the A, Ms. Faye in the light.
+    The first rib sits right under the roof, so the roof reads exactly as thick as the E's top bar."""
+    import marks10; marks10.RIB0 = 0.0
     L = LOOKS[look]
+    try:
+        return _gsq(L, anim, uid + look)
+    finally:
+        marks10.RIB0 = None
+def _gsq(L, anim, uid):
     return word('HQRLEM', L['ink'], L['slat'], L['bar'], L['light'], gates={1}, dancers=[(1, 'faye', 29, 35, False, L['fig'])],
-                spill_col=L['spill_col'], uid=uid + look, anim=anim)[0]
+                spill_col=L['spill_col'], uid=uid, anim=anim)[0]

@@ -175,3 +175,4 @@ Eight live designs, three blind reviewers on unlabelled boards (brand/redteam-20
 - Next step recommended for #1: solid shutter (no slats) so bar + light read only as a spotlight; dancer ~30% larger; flat one-colour version (no glow) for embroidery and vinyl.
 - Square A roof thickened to the leg thickness at Rhoden's request: legibility 5 → 6/10, still read "H▯RLEM", Medium.
 - Other notes: drop Gates Up's red colourway (red-lit door); Stencil's triangle tile can read as a warning sign (soften corners if used); a bare HARLEM wordmark reads as neighbourhood merch, so always lock up with the school's full name.
+- Square A roof set to the E's top-bar height (14 units), first rib directly under it (Rhoden: leg-thick roof was too heavy).

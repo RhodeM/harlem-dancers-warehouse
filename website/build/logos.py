@@ -132,10 +132,12 @@ def js(look):
       var want = cur === 'current' ? 'current-' + kind : src(kind, el.parentElement || el);
       if (el.getAttribute('data-on') === want) return;
       var h = kind === 'primary' ? (LOOK === 'a' ? 132 : 104) : (phone ? 40 : 64);
-      if (cur === 'current') {      // the school's logo as it is used today: the two-dancer mark on its black tile
+      if (cur === 'current') {      // the school's logo: its black tile on dark grounds; black and red on light grounds
+        var onDark = dark(el.parentElement || el);
         el.innerHTML = kind === 'primary'
-          ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
-          : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + (nameOnly(el.getAttribute('data-orig')) || PHONE_NAME) + '</span>';
+          ? (onDark ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
+                    : '<img class="hdw-logo" src="logos/current/full-light.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px">')
+          : '<span style="display:inline-flex;align-items:center;gap:12px">' + (onDark ? '<img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' : '<img class="hdw-logo" src="logos/current/mark-light.png" alt="" style="height:' + (phone ? 30 : 42) + 'px">') + '' + (nameOnly(el.getAttribute('data-orig')) || PHONE_NAME) + '</span>';
         el.setAttribute('style', el.getAttribute('data-style'));
         if ((el.getAttribute('data-txt') || '').trim() === 'HDW') { el.style.border = '0'; el.style.padding = '0'; el.style.background = 'none'; }
         el.setAttribute('data-on', want);

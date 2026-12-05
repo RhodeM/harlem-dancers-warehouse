@@ -6,8 +6,6 @@ DESIGNS = [
  ('gatea','The Gate A','wm','gatea','aicon',{'A':FIG,'B':FIG}),
  ('stencil','The Stencil','wm','stencil','stencil-icon',{'A':'BigShouldersDisplay-900','B':'BricolageGrotesque-800'}),
  ('barre','Barre H','ic',None,'barre',{'A':FIG,'B':FIG}),
- ('harlem','Har·lem','wm','harlem','harlemicon',{'A':'BigShouldersDisplay-900','B':'BricolageGrotesque-800'}),
- ('gatesup','Gates Up','ic',None,'gatesup',{'A':FIG,'B':FIG}),
  ('gufaye','Gates Up with Ms. Faye','ic',None,'gufaye',{'A':FIG,'B':FIG}),
  ('square','The square A','wm','square2','gufaye',{'A':FIG,'B':FIG}),
 ]

@@ -45,7 +45,7 @@
   "legib": 6,
   "score": 6.49,
   "worst": "A dancer squeezed between letters; a smudge at small sizes.",
-  "verdict": "Safe and clearly dance, but generic, and it splits the word."
+  "verdict": "<b style=\"color:var(--warn)\">Out: not a contender (your call).</b> Safe and clearly dance, but generic, and it splits the word."
  },
  {
   "key": "gatesup",
@@ -57,7 +57,7 @@
   "legib": 9,
   "score": 6.44,
   "worst": "The red version reads as a red-light door; the yellow as a battery or floppy disk.",
-  "verdict": "Beautifully reduced and very legible, but cold: \u201cnobody\u2019s child\u201d. Drop the red colourway."
+  "verdict": "<b style=\"color:var(--warn)\">Out: not a contender (your call).</b> Beautifully reduced and very legible, but cold: \u201cnobody\u2019s child\u201d. Drop the red colourway."
  },
  {
   "key": "gufaye",

@@ -4,7 +4,7 @@ OUTD='/home/claude/brand/v3/review'
 src6=open('/home/claude/brand/v7/gen6.py').read()
 CSS=re.search(r'<style>\n/\* VOICE.*?</style>', src6, re.S).group(0).replace('{{','{').replace('}}','}')
 def inl(s): return s.replace('<svg ','<svg role="img" ',1)
-RANKS={'gatea':(1,'6.89'),'stencil':(2,'6.85'),'barre':(3,'6.79'),'harlem':(4,'6.49'),'gatesup':(5,'6.44'),'gufaye':(6,'6.11'),'square':(7,'4.95')}
+RANKS={'gatea':(1,'6.89'),'stencil':(2,'6.85'),'barre':(3,'6.79'),'gufaye':(4,'6.11'),'square':(5,'4.95')}
 NOTES={
  'gatea':'The wordmark carries HARLEM; THE sits on the H, and DANCER’S WAREHOUSE runs the full width underneath. The icon is the A on its own: the spotlight, Ms. Faye, and the gate.',
  'stencil':'Same structure; the descriptor uses the wordmark’s own typeface. The icon is the spotlit A on a purple tile.',
@@ -39,10 +39,10 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 @media(max-width:760px){{.two{{grid-template-columns:minmax(0,1fr)}}}}</style></head><body>
 <section class="band"><span class="private">For Rhoden only. Faye sees only the route you choose.</span>
 <h1>Lockups: THE · HARLEM · DANCER’S WAREHOUSE</h1>
-<p class="sub">Every live design, in the three forms you’d actually use: the primary logo, the horizontal logo, and the icon, in both looks and at actual size. In order of the red-team ranking.</p>
+<p class="sub">Every live design, in the three forms you’d actually use: the primary logo, the horizontal logo, and the icon, in both looks and at actual size. The five still in contention, in order of the red-team ranking.</p>
 <p class="toc">{toc}</p>
 <div class="card" style="max-width:820px"><p><b>One rule for all of them:</b> HARLEM is the hero, so THE stays small above the H and DANCER’S WAREHOUSE is set in spaced capitals the exact width of the word. The Harlem parent in the red team was right that a bare HARLEM reads as neighbourhood merch, so the full name is always locked up with it. The icon is the only form that appears without the name.</p>
-<p class="note">Gate Street isn’t here: it’s headline lettering, not a logo. <a href="index.html">Back to the ranking and review</a>.</p></div></section>
+<p class="note">Gate Street isn’t here: it’s headline lettering, not a logo. Har·lem and the original Gates Up (no dancer) are out, per your call. <a href="index.html">Back to the ranking and review</a>.</p></div></section>
 {cards}
 </body></html>'''
 open(f'{OUTD}/lockups.html','w').write(html); print('ok')

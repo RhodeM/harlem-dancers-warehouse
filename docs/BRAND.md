@@ -256,3 +256,4 @@ Final blind safety read and fixes:
   - Barre H can read as a dumbbell, and it repeats the H in the horizontal lockup.
   - The Gate A slats can read as a traffic cone at icon size.
   - The Stencil wordmark can read "H ΔRLEM".
+- 2026-12-05 · THE is now centred over the H in every lockup (over the gate H, or between the Stencil's barre posts), replacing flush-left. Centring on the stem alone was tested and rejected: THE is twice the stem's width, so it overhung the edge.

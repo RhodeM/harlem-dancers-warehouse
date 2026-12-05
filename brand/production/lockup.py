@@ -34,9 +34,15 @@ def svg(body, W, H, title):
 TITLE = 'The Harlem Dancer’s Warehouse'
 FIG = 'Figtree-700'
 
+def the_over_h(wm, vb, fn, left, ink, base):
+    """THE centred over the H (Rhoden, Dec 5): over the gate H (0-64) or between the Stencil's barre posts (0-100)."""
+    hc = 50 if wm.startswith('stencil') else 32
+    _, w = text_at('THE', fn, 11, 0, 0, ink, 160)
+    return text_at('THE', fn, 11, left + (hc - vb[0]) * 100 / vb[3] - w / 2, base, ink, 160)
+
 def stacked_wm(wm, fn, ink, tag, pad=24):
     inner, vb = load(wm); m = 4
-    the, _ = text_at('THE', fn, 11, pad + m, pad + 11, ink, 160)
+    the, _ = the_over_h(wm, vb, fn, pad, ink, pad + 11)
     wy = pad + 11 + 6 - 10
     g, W = place(inner, vb, pad, wy, 100, tag)
     base = wy + 90 + 16 + 15
@@ -44,7 +50,7 @@ def stacked_wm(wm, fn, ink, tag, pad=24):
     return svg(the + g + desc, W + 2 * pad, base + pad, TITLE)
 def horizontal_wm(wm, fn, ink, tag, pad=24):
     inner, vb = load(wm); m = 4
-    the, _ = text_at('THE', fn, 11, pad + m, pad + 11, ink, 160)
+    the, _ = the_over_h(wm, vb, fn, pad, ink, pad + 11)
     wy = pad + 11 + 6 - 10
     g, W = place(inner, vb, pad, wy, 100, tag)
     x2 = pad + W + 10
@@ -55,7 +61,7 @@ def stacked_icon(icon, plain, fn, ink, tag, pad=24):
     ii, ivb = load(icon); inner, vb = load(plain)
     W = vb[2]
     ic, _ = place(ii, ivb, pad + (W - 150) / 2, pad, 150, tag + 'i')
-    the, _ = text_at('THE', fn, 11, pad + 4, pad + 150 + 18 + 11, ink, 160)
+    the, _ = the_over_h(plain, vb, fn, pad, ink, pad + 150 + 18 + 11)
     wy = pad + 150 + 18 + 11 + 6 - 10
     g, _ = place(inner, vb, pad, wy, 100, tag)
     base = wy + 90 + 14 + 15
@@ -66,7 +72,7 @@ def horizontal_icon(icon, plain, fn, ink, tag, pad=24):
     H = 11 + 6 + 80 + 14 + 15
     ic, iw = place(ii, ivb, pad, pad - 6, H + 12, tag + 'i')
     x = pad + iw + 14
-    the, _ = text_at('THE', fn, 11, x + 4, pad + 11, ink, 160)
+    the, _ = the_over_h(plain, vb, fn, x, ink, pad + 11)
     wy = pad + 11 + 6 - 10
     g, W = place(inner, vb, x, wy, 100, tag)
     desc, _ = text_fit('DANCER’S WAREHOUSE', fn, 15, x + 4, wy + 90 + 14 + 15, vb[2] - 8, ink)

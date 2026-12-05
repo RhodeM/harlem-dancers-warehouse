@@ -195,3 +195,64 @@ Rhoden asked for designs scoring 2+ above the top (6.89). Three routes drawn (br
 - Caps named by reviewers: CD "a dancer inside a letter is a known move"; parent "can't tell it's Ms. Faye". Next sprint: (1) A as a true roll-up warehouse door with light onto a Harlem sidewalk, without blinds; (2) a more recognisable photo of Ms. Faye; (3) **purple + gold = Omega Psi Phi colours (and Lakers): move to a sunlit amber and a non-royal violet**; (4) custom-cut DANCER'S WAREHOUSE on the HARLEM grid.
 - Recommendation: Route 2 (violet stage) replaces the Gate A as #1, pending the colour change.
 - The Stencil (original, wave 7) is still in contention (Rhoden, Dec 5): only my Route 3 rebuild was dropped. Flag: in its wordmark Faye is a white cut-out (same representation note as Route 3); the icon already shows her violet on cream. To be re-scored in the next panel.
+
+## Look B palette v2: "ink + stage light" (2026-12-05)
+Rhoden asked whether Look B's purple + gold (Omega Psi Phi in Harlem; the Lakers in a Knicks town) is a problem and to make the right call. Full record: brand/palette-2026-12-05/DECISION.md.
+
+**Discovery.** Most Divine Nine pairs include gold:
+- Alpha: black and old gold
+- Omega: purple and old gold
+- SGRho: royal blue and gold
+- Iota: brown and gold
+
+So the risk comes from *any* two-colour signature at equal weight, not from violet alone. Look B also had AKA pink beside AKA green: our pink measures ΔE 9.1 from AKA salmon and our green 9.3 from apple green.
+
+**Blind red team, two rounds** (cultural/D9, Harlem parent, hostile meme, CD). Scores are composites:
+
+| Round | Option | Score |
+|---|---|---|
+| 1 | Violet + yellow (current) | 6.68 |
+| 1 | Violet + tangerine | 6.70 |
+| 1 | Ink + tangerine | 7.71 |
+| 1 | Ink + yellow light | **7.99** |
+| 2 | Ink logo + violet buttons (still purple and gold at page level) | 7.12 |
+| 2 | Ink + warm class colours | 7.87 |
+| 2 | Ink everywhere, gold only as light | **8.03** |
+
+**Decision: ink + stage light.**
+- The logo is ink with the light.
+- Yellow means stage light only.
+- Violet retires as a brand colour; buttons and bands are ink.
+- Big bands are lit stages: an ink panel with a soft light cone.
+- The rainbow means classes only. Tap moves to Aqua #4FC3C9, step cards are neutral, and pink never sits beside green.
+- Migration script: website/build/palette_b_v2.py (idempotent).
+
+**Look A** was checked too and stays ("Faint" on every read). Rules:
+- The red stays bright, never crimson.
+- The Barre H rail is wood. The red rail broke the "no red rail between black posts" rule and is fixed.
+
+**Guardrails:**
+- Keep the ink indigo-tinted, not pure black.
+- Keep the yellow bright, not metallic or old gold.
+- No Greek-style lettering, crests or founding-year styling with the marks.
+
+**To confirm before launch:** Ms. Faye plus two or three Harlem parents, including a Divine Nine member. The readers so far are simulated.
+
+## Production set, top 5 (2026-12-05)
+brand/production/dist/: Spotlight Stage, Gate A, Stencil, Barre H, Gates Up + Ms. Faye, each in Look A and Look B. Files:
+- primary and horizontal, each also reversed
+- wordmark
+- square icon (SVG plus 512/180/32 PNG)
+- one-colour
+
+Text is outlined. Builds with brand/production/build.py, lockup.py and raster.py.
+
+Final blind safety read and fixes:
+- **The Stencil:** Ms. Faye is now dark in every version (ink figure on a wood A). The pale or white cut-out read as "whitened". The one-colour version is an outlined A, so she never becomes a cut-out.
+- **Gates Up:** Ms. Faye is 30% larger and steps over the sill onto the lit pavement. The small figure read as "displayed in a box" (Low-medium).
+- **Reversed versions:** the beam takes the stronger spill tone so the light stays visible inside a cream letter.
+- **Small sizes:** the figure is illegible at 16 px in all five, so treat the 32 px favicon as the minimum.
+- **Remaining Low notes:**
+  - Barre H can read as a dumbbell, and it repeats the H in the horizontal lockup.
+  - The Gate A slats can read as a traffic cone at icon size.
+  - The Stencil wordmark can read "H ΔRLEM".

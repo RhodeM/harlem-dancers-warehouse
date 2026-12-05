@@ -6,3 +6,5 @@ marketing/qa/
 *.tmp.mp4
 .wrangler/
 .dev.vars
+website/dist-logos/
+__pycache__/

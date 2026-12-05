@@ -82,3 +82,6 @@ Read this before changing anything. Newest decisions are at the bottom of each s
   - Answers are sent through WhatsApp (`wa.me/?text=`), email (`mailto:`) or copy to clipboard.
 - **Sending:** each section has its own send button, plus a "send everything" panel.
 - **Share pages:** each piece of content has one so Faye can collect other people's opinions. They don't link back to the hub.
+- 2026-12-05 · **Look B palette v2: ink + stage light.** Purple + gold (Omega/Lakers) and pink beside green (AKA) are retired. Yellow is stage light only. Violet is kept only as the House class colour. Tap is Aqua. Basis: discovery plus two blind red-team rounds (8.03 vs 6.68 for the current palette). Record: brand/palette-2026-12-05/DECISION.md.
+- 2026-12-05 · **Barre is wood in every look.** Look A's red barre rail broke the standing rule and is fixed. Look A red stays bright, never crimson.
+- 2026-12-05 · **Logo switcher lives only on a separate staging build** (`build.py --logos` → website/dist-logos, deployed as a preview branch). The main review site Ms. Faye uses stays logo-free until Rhoden picks.

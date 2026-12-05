@@ -32,6 +32,15 @@ Browser-automation agents can only attach files of about 3.8 MB. The workaround 
 4. Verify its SHA-256 against the local zip.
 5. Assign it to the file input with a DataTransfer object.
 
+## Logo staging (top-5 logo switcher)
+- Build it with `python3 website/build/build.py --logos`. The output goes to `website/dist-logos/`.
+- Deploy it as a **preview branch** of `hdw-review`, never to main:
+  `wrangler pages deploy website/dist-logos --project-name hdw-review --branch logos`
+  That gives https://logos.hdw-review.pages.dev.
+- Pick a logo in the review bar. `?logo=spotlight|gatea|stencil|barre|gatesup|original` links to a specific view, and the choice sticks across pages.
+- Logo assets are read from `brand/production/dist/`.
+- Ms. Faye's link (main) stays unchanged until Rhoden picks a logo.
+
 ## Rules
 - Unknown paths fall back to `index.html`, so a removed file stops resolving without a 404.
 - Old deployments stay reachable at their hash URLs. Delete deployments that hold retired content only with Rhoden's OK.

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build the standalone review site from the design-canvas boards."""
-import re, os, shutil, html, json
+import re, os, shutil, html, json, sys
+import logos as LG
+LOGOS = '--logos' in sys.argv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', 'boards')
-OUT = os.path.join(HERE, '..', 'dist')
+OUT = os.path.join(HERE, '..', 'dist-logos' if '--logos' in sys.argv else 'dist')
 
 LOOKS = {
     'a': {'name': 'A · The Warehouse', 'short': 'Look A', 'prefix': 'A'},
@@ -168,6 +170,7 @@ def bar(look, slug):
             f'<span class="rv-look">{LOOKS[look]["name"]}</span>{"".join(items)}'
             f'<a class="rv-notebtn" href="https://hdw-promo.pages.dev/#website" style="text-decoration:none">✎ Give feedback ↗</a>'
             f'<a href="{other}-{slug}.html">View in {LOOKS[other]["short"]} →</a>'
+            f'{LG.control(look) if LOGOS else ""}'
             f'<a class="rv-home" href="index.html">← Overview</a></nav>')
 
 
@@ -197,7 +200,7 @@ def build():
 <meta name="robots" content="noindex,nofollow">
 <title>{html.escape(LOOKS[look]['name'])} · {label} · HDW website draft</title>
 {helmet}
-<style>{BAR_CSS}{PHONE_CSS if slug == 'phone' else ''}{STICKY_CSS[look] if slug not in ('phone', 'look') else ''}</style>
+<style>{BAR_CSS}{LG.CSS if LOGOS else ''}{PHONE_CSS if slug == 'phone' else ''}{STICKY_CSS[look] if slug not in ('phone', 'look') else ''}</style>
 </head>
 <body>
 {bar(look, slug)}
@@ -211,11 +214,14 @@ def build():
 <script>
 {script}
 </script>
+{'<script>' + LG.js(look) + '</script>' if LOGOS else ''}
 </body>
 </html>
 """
             open(f'{OUT}/{look}-{slug}.html', 'w').write(page)
     shutil.copy(os.path.join(HERE, 'overview.html'), f'{OUT}/index.html')
+    if LOGOS:
+        LG.copy_assets(OUT)
     print(sorted(os.listdir(OUT)))
 
 

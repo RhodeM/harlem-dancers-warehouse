@@ -1,0 +1,130 @@
+"""Logo switcher for the staging build (python3 website/build/build.py --logos -> website/dist-logos).
+
+Lets Rhoden try each of the top-5 logos in the real Look A and Look B pages: header, footer, phone frames and
+favicon. The choice sticks across pages (localStorage, with ?logo=<key> to share a specific view).
+Kept out of the main build on purpose: Ms. Faye sees a logo only after Rhoden picks.
+"""
+import os, shutil, json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(HERE, '..', '..', 'brand', 'production', 'dist')
+
+LOGOS = [  # key, label (rank by the composite rubric)
+    ('spotlight', '1 · The Spotlight Stage'),
+    ('gatea', '2 · The Gate A'),
+    ('stencil', '3 · The Stencil'),
+    ('barre', '4 · Barre H'),
+    ('gatesup', '5 · Gates Up with Ms. Faye'),
+]
+DEFAULT = 'spotlight'
+
+
+def copy_assets(out):
+    dst = os.path.join(out, 'logos')
+    for key, _ in LOGOS:
+        for look in 'AB':
+            src = os.path.join(ASSETS, key, look)
+            d = os.path.join(dst, key, look.lower())
+            os.makedirs(d, exist_ok=True)
+            for f in os.listdir(src):
+                if f.endswith('.svg') or f.endswith('-32.png') or f.endswith('-180.png'):
+                    shutil.copy(os.path.join(src, f), os.path.join(d, f.replace(f'hdw-{key}-{look.lower()}-', '')))
+
+
+CSS = """
+.rv-logo{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.rv-logo select{font:600 14px system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#111;border:0;border-radius:6px;padding:6px 8px;min-height:32px;max-width:220px}
+.rv-logo select:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
+img.hdw-logo{display:block;width:auto;max-width:100%}
+@media (max-width:760px){#dc-root header img.hdw-logo{height:44px!important}}
+"""
+
+
+def control(look):
+    opts = ''.join(f'<option value="{k}">{l}</option>' for k, l in LOGOS)
+    return (f'<label class="rv-logo">Logo <select id="rv-logo" aria-label="Try a logo on this page">'
+            f'{opts}<option value="original">Current placeholder type</option></select></label>')
+
+
+def js(look):
+    return """
+(function () {
+  var LOOK = '%s', DEF = '%s', KEYS = %s;
+  function pick() {
+    var q = (location.search.match(/[?&]logo=([a-z]+)/) || [])[1];
+    if (q && (KEYS.indexOf(q) > -1 || q === 'original')) { try { localStorage.setItem('hdw-logo', q); } catch (e) {} return q; }
+    try { var s = localStorage.getItem('hdw-logo'); if (s && (KEYS.indexOf(s) > -1 || s === 'original')) return s; } catch (e) {}
+    return DEF;
+  }
+  var cur = pick();
+  function dark(el) {            // is the nearest painted background dark?
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      var c = getComputedStyle(n).backgroundColor.match(/[\\d.]+/g);
+      if (c && (c.length < 4 || +c[3] > 0.5)) return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.45;
+    }
+    return false;
+  }
+  function src(kind, el) { return 'logos/' + cur + '/' + LOOK + '/' + kind + (dark(el) ? '-reversed' : '') + '.svg'; }
+  function slots() {
+    var out = [], root = document.getElementById('dc-root'); if (!root) return out;
+    // header and phone-frame brand links: links home that carry the name
+    root.querySelectorAll('a[href$="-home.html"]').forEach(function (a) {
+      if (/dancer|HDW/i.test(a.getAttribute('data-orig') || a.innerHTML)) out.push([a, 'horizontal']);
+    });
+    // phone frames and any other name lockup set in type (not links): the type logo, plus its colour dots
+    root.querySelectorAll('span').forEach(function (sp) {
+      if (sp.closest('footer') || sp.closest('a[href$="-home.html"]')) return;
+      var t = (sp.getAttribute('data-orig') ? sp.getAttribute('data-txt') : sp.textContent).replace(/\\s+/g, ' ').trim();
+      if (!/^(harlem dancer.s ?warehouse|HDW)$/i.test(t)) return;
+      var p = sp.parentElement;
+      var grp = (p && p.tagName === 'SPAN' && p.children.length === 2) ? p : sp;
+      if (out.some(function (o) { return o[0] === grp || o[0].contains(grp) || grp.contains(o[0]); })) return;
+      out.push([grp, 'horizontal']);
+    });
+    // footer name block
+    root.querySelectorAll('footer div').forEach(function (d) {
+      if (d.children.length <= 1 && /^(harlem dancer.s\\s*warehouse|warehouse)$/i.test((d.getAttribute('data-orig') ? d.getAttribute('data-txt') : d.textContent).trim())) out.push([d, 'primary']);
+    });
+    return out;
+  }
+  var busy = false;
+  function apply() {
+    if (busy) return; busy = true;
+    slots().forEach(function (s) {
+      var el = s[0], kind = s[1];
+      if (!el.hasAttribute('data-orig')) { el.setAttribute('data-orig', el.innerHTML); el.setAttribute('data-txt', el.textContent); el.setAttribute('data-h', el.getBoundingClientRect().height); el.setAttribute('data-style', el.getAttribute('style') || ''); }
+      if (cur === 'original') { if (el.getAttribute('data-on')) { el.innerHTML = el.getAttribute('data-orig'); el.setAttribute('style', el.getAttribute('data-style')); el.removeAttribute('data-on'); } return; }
+      var want = src(kind, el.parentElement || el);
+      if (el.getAttribute('data-on') === want) return;
+      var phone = /phone/.test(location.pathname);
+      var h = kind === 'primary' ? (LOOK === 'a' ? 132 : 104) : (phone ? 40 : 64);
+      el.innerHTML = '<img class="hdw-logo" src="' + want + '" alt="The Harlem Dancer\\u2019s Warehouse" style="height:' + h + 'px">';
+      el.setAttribute('data-on', want);
+      el.style.border = '0'; el.style.padding = '0'; el.style.background = 'none';
+    });
+    var ico = document.querySelector('link[rel=icon]');
+    if (cur === 'original') { if (ico) ico.remove(); }
+    else {
+      if (!ico) { ico = document.createElement('link'); ico.rel = 'icon'; document.head.appendChild(ico); }
+      ico.href = 'logos/' + cur + '/' + LOOK + '/icon.svg'; ico.type = 'image/svg+xml';
+    }
+    busy = false;
+  }
+  function start() {
+    var sel = document.getElementById('rv-logo');
+    if (sel) {
+      sel.value = cur;
+      sel.addEventListener('change', function () {
+        cur = sel.value; try { localStorage.setItem('hdw-logo', cur); } catch (e) {}
+        var u = new URL(location.href); u.searchParams.set('logo', cur); history.replaceState(null, '', u);
+        apply();
+      });
+    }
+    var root = document.getElementById('dc-root');
+    if (root) new MutationObserver(function () { apply(); }).observe(root, { childList: true, subtree: true });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.addEventListener('load', apply);
+})();
+""" % (look, DEFAULT, json.dumps([k for k, _ in LOGOS]))

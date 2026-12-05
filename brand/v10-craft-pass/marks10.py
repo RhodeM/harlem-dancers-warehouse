@@ -11,7 +11,8 @@ SIL = {k: f'/home/claude/brand/v9/sil_{k}.png' for k in ('girl', 'hips', 'lunge'
 SIL['faye'] = '/home/claude/brand/v8/sil_faye_fifth.png'
 SIL['faye_soft'] = '/home/claude/brand/v8/sil_faye_soft.png'
 TOP, FLOOR, V, Hs = 10, 90, 16, 14
-RIB0 = None   # where the first rib starts below a gate's top edge
+RIB0 = None
+RIB_PITCH, RIB_H = 5.0, 2.0   # evenly spaced shutter ribs
 WOOD = '#B9874E'
 
 def P(pts):
@@ -29,7 +30,7 @@ def glyphs():
               P([(V, 43), (64 - V, 43), (64 - V, 57), (V, 57)]))                       # crossbar when not a gate
     # A: flat apex 24 wide, legs 17 across horizontally, inner counter opens at y 27
     G['A'] = (70, [P([(22, TOP), (48, TOP), (70, FLOOR), (53, FLOOR), (40.5, 27), (29.5, 27), (17, FLOOR), (0, FLOOR)])],
-              [([(29.5, 27), (40.5, 27), (53, FLOOR), (17, FLOOR)], 47, 12, None)],      # and the A's crossbar
+              [([(29.5, 27), (40.5, 27), (53, FLOOR), (17, FLOOR)], 43, Hs, None)],      # and the A's crossbar
               P([(21, 55), (49, 55), (51.5, 68), (18.5, 68)]))
     # R: true bowl with round shoulder; counter is a closed shutter
     bowl = (f'M0 {TOP} L36 {TOP} C52 {TOP} 60 19 60 33 C60 46 52 56 38 57 L{V} 57 L{V} {FLOOR} L0 {FLOOR} Z '
@@ -37,7 +38,7 @@ def glyphs():
     # 'Q' = the square A: the Gates Up portal used as the letter. Thin header like the Gates Up mark,
     # 16-unit legs, the gate's bar is the crossbar.
     G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + Hs), (V, TOP + Hs), (V, FLOOR), (0, FLOOR)])],
-              [([(V, TOP + Hs), (70 - V, TOP + Hs), (70 - V, FLOOR), (V, FLOOR)], 46, 12, None)],     # roof = the E's top bar (Rhoden)
+              [([(V, TOP + Hs), (70 - V, TOP + Hs), (70 - V, FLOOR), (V, FLOOR)], 43, Hs, None)],     # roof = the E's top bar (Rhoden)
               P([(V, 46), (70 - V, 46), (70 - V, 58), (V, 58)]))
     G['R'] = (64, [bowl, P([(28, 55), (45, 55), (64, FLOOR), (46, FLOOR)])],
               [([(V, 24), (44, 24), (44, 43), (V, 43)], 43, 0, f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')], None)
@@ -46,7 +47,7 @@ def glyphs():
                       (52, FLOOR - Hs), (52, FLOOR), (0, FLOOR)])], [], None)
     G['M'] = (88, [P([(0, TOP), (22, TOP), (44, 36), (66, TOP), (88, TOP), (88, FLOOR), (72, FLOOR), (72, 34), (48, 57),
                       (40, 57), (V, 34), (V, FLOOR), (0, FLOOR)])],
-              [([(V, 34), (40, 57), (48, 57), (72, 34), (72, FLOOR), (V, FLOOR)], 50, 5, None)], None)
+              [([(V, 34), (40, 57), (48, 57), (72, 34), (72, FLOOR), (V, FLOOR)], 50, Hs, None)], None)
     return G
 
 KERN = {('H', 'A'): 4, ('A', 'R'): 4, ('H', 'Q'): 7, ('Q', 'R'): 7, ('R', 'L'): 6, ('L', 'E'): 8, ('E', 'M'): 8}
@@ -72,13 +73,16 @@ def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spil
     # the shutter extends upward past the housing so it can slide down to closed for the animation
     ext = (y1 - y0) if anim is not None else 0
     sh = f'<rect x="-2" y="{f(y0 - ext)}" width="{w + 4}" height="{f(bar_y - y0 + ext)}" fill="{ink}"/>'
-    yy = y0 + (RIB0 if RIB0 is not None else 3.2); gap = 3.6
-    while yy < bar_y - 3:
-        sh += f'<rect x="-2" y="{f(yy)}" width="{w + 4}" height="1.8" fill="{slat}"/>'
-        yy += gap; gap = min(gap + 0.9, 6.2)
-    yy = y0 + 3.2 - 6.2
-    while yy > y0 - ext:
-        sh += f'<rect x="-2" y="{f(yy)}" width="{w + 4}" height="1.8" fill="{slat}"/>'; yy -= 6.2
+    # evenly spaced ribs: one rib at the top edge, then a fixed pitch down to the bar, so every gap is equal
+    # (including the last one above the bar)
+    Lr = bar_y - y0
+    n = max(2, round(Lr / RIB_PITCH))
+    pitch = Lr / n
+    for k in range(n):
+        sh += f'<rect x="-2" y="{f(y0 + k * pitch)}" width="{w + 4}" height="{RIB_H}" fill="{slat}"/>'
+    k = 1
+    while y0 - k * pitch > y0 - ext:        # ribs continue upward for the roll-up animation
+        sh += f'<rect x="-2" y="{f(y0 - k * pitch)}" width="{w + 4}" height="{RIB_H}" fill="{slat}"/>'; k += 1
     if open_ and bar_h:
         sh += f'<rect x="-2" y="{f(bar_y)}" width="{w + 4}" height="{bar_h}" fill="{bar}"/>'
         if handles:

@@ -176,3 +176,4 @@ Eight live designs, three blind reviewers on unlabelled boards (brand/redteam-20
 - Square A roof thickened to the leg thickness at Rhoden's request: legibility 5 → 6/10, still read "H▯RLEM", Medium.
 - Other notes: drop Gates Up's red colourway (red-lit door); Stencil's triangle tile can read as a warning sign (soften corners if used); a bare HARLEM wordmark reads as neighbourhood merch, so always lock up with the school's full name.
 - Square A roof set to the E's top-bar height (14 units), first rib directly under it (Rhoden: leg-thick roof was too heavy).
+- Gate bars (the 'spotlight') set to the E's top-bar thickness (14) and to crossbar height (y 43, aligned with the H and E); shutter ribs evenly spaced (one rib at the top edge, fixed pitch, equal gaps down to the bar). Applies to every gate letter (Rhoden, Dec 5). Not re-tested; geometric refinement only.

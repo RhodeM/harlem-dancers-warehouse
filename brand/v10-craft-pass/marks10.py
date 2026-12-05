@@ -35,8 +35,8 @@ def glyphs():
             f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')
     # 'Q' = the square A: the Gates Up portal used as the letter. Thin header like the Gates Up mark,
     # 16-unit legs, the gate's bar is the crossbar.
-    G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + 6), (V, TOP + 6), (V, FLOOR), (0, FLOOR)])],
-              [([(V, TOP + 6), (70 - V, TOP + 6), (70 - V, FLOOR), (V, FLOOR)], 46, 12, None)],
+    G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + V), (V, TOP + V), (V, FLOOR), (0, FLOOR)])],
+              [([(V, TOP + V), (70 - V, TOP + V), (70 - V, FLOOR), (V, FLOOR)], 46, 12, None)],      # roof as thick as the legs (Rhoden)
               P([(V, 46), (70 - V, 46), (70 - V, 58), (V, 58)]))
     G['R'] = (64, [bowl, P([(28, 55), (45, 55), (64, FLOOR), (46, FLOOR)])],
               [([(V, 24), (44, 24), (44, 43), (V, 43)], 43, 0, f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')], None)

@@ -1,0 +1,98 @@
+[
+ {
+  "key": "gatea",
+  "name": "The Gate A (sloped)",
+  "svg": "gatea-B",
+  "safety": 5.55,
+  "cd": 8.1,
+  "parent": 6.6,
+  "legib": 8,
+  "score": 6.89,
+  "worst": "A woman in a lit spotlight \u201ctent\u201d under blinds (hostile reader: plausible to strong). Three earlier neutral reads: Low, Low, Low-medium.",
+  "verdict": "The best idea in the set and the creative director\u2019s hero. The one thing to fix: the slats read as venetian blinds. Make the shutter solid, so the bar and light become pure spotlight, and enlarge her ~30%."
+ },
+ {
+  "key": "stencil",
+  "name": "The Stencil",
+  "svg": "stencil-B",
+  "safety": 8.2,
+  "cd": 5.2,
+  "parent": 7.6,
+  "legib": 6,
+  "score": 6.85,
+  "worst": "The A tile can read as a warning-sign triangle.",
+  "verdict": "The parent\u2019s favourite: \u201ca place for kids\u201d. Safe. The creative director found it busy: three ideas, two typefaces."
+ },
+ {
+  "key": "barre",
+  "name": "Barre H (wave 4)",
+  "svg": "barre-B",
+  "safety": 8.8,
+  "cd": 5.5,
+  "parent": 4.3,
+  "legib": 8,
+  "score": 6.79,
+  "worst": "\u201cA hot dog on a towel rail.\u201d",
+  "verdict": "The safest in the set, but it says little about dance or Harlem. The parent saw a dumbbell."
+ },
+ {
+  "key": "harlem",
+  "name": "Har\u00b7lem",
+  "svg": "harlem-B",
+  "safety": 8.55,
+  "cd": 4.8,
+  "parent": 5.8,
+  "legib": 6,
+  "score": 6.49,
+  "worst": "A dancer squeezed between letters; a smudge at small sizes.",
+  "verdict": "Safe and clearly dance, but generic, and it splits the word."
+ },
+ {
+  "key": "gatesup",
+  "name": "Gates Up (wave 2, no dancer)",
+  "svg": "gatesup-B",
+  "safety": 7.35,
+  "cd": 6.6,
+  "parent": 2.7,
+  "legib": 9,
+  "score": 6.44,
+  "worst": "The red version reads as a red-light door; the yellow as a battery or floppy disk.",
+  "verdict": "Beautifully reduced and very legible, but cold: \u201cnobody\u2019s child\u201d. Drop the red colourway."
+ },
+ {
+  "key": "gufaye",
+  "name": "Gates Up with Ms. Faye",
+  "svg": "gufaye-B",
+  "safety": 4.3,
+  "cd": 7.6,
+  "parent": 7.1,
+  "legib": 6,
+  "score": 6.11,
+  "worst": "A woman on display in a lit shuttered doorway (hostile reader: strong).",
+  "verdict": "The best story (the gate rolls up, she steps into the light) and the second-best idea, but the riskiest on its own. It only works next to the name."
+ },
+ {
+  "key": "square",
+  "name": "The square A (thick roof)",
+  "svg": "square2-B",
+  "safety": 3.45,
+  "cd": 6.2,
+  "parent": 4.9,
+  "legib": 6,
+  "score": 4.95,
+  "worst": "\u201cH\u25afRLEM\u201d, plus the lit-window reading.",
+  "verdict": "The thicker roof helped a little (legibility 5 \u2192 6), but the letter still reads as a door, not an A. At 40 px it reads \u201cH\u25afRLEM\u201d."
+ },
+ {
+  "key": "street",
+  "name": "Gate Street (all gates)",
+  "svg": "street-B",
+  "safety": 4.9,
+  "cd": 5.7,
+  "parent": 3.6,
+  "legib": 4,
+  "score": 4.74,
+  "worst": "Pried-open shutters or bars on Harlem storefronts.",
+  "verdict": "Strong as headline lettering on posters and banners. As a logo it\u2019s noisy, has no dancer, and is mush at small sizes."
+ }
+]

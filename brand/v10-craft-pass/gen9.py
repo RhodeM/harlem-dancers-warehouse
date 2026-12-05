@@ -10,8 +10,11 @@ def inl(s): return s.replace('<svg ', '<svg role="img" ', 1)
 def wm(s, bg, cls=''): return f'<div class="wm {cls}" style="background:{bg}">{inl(s)}</div>'
 R = dict(STUDIO_RISK='Low-medium', STUDIO_NOTE='', CMP_SQ='', CMP_SL='', CMP_VERDICT='', SQ_RISK='Low', SL_RISK='Low')
 import json
+RANK=json.load(open('/home/claude/brand/v10/rank.json'))
+def rsvg(n): return inl(open(f'/home/claude/brand/rt/svg/{n}.svg').read())
 if os.path.exists('/home/claude/brand/v10/cmp.json'): R.update(json.load(open('/home/claude/brand/v10/cmp.json')))
 R.update(eval(open('/home/claude/brand/v10/studio_result.py').read()) if os.path.exists('/home/claude/brand/v10/studio_result.py') else {})
+RANK_HTML = '<section class="band"><p class="kick">Red team · 8 live designs · 3 blind reviewers</p><h2>The ranking, highest to lowest</h2>\n<p>Three new blind reviewers saw all eight designs side by side, unlabelled: a <b>hostile meme account</b> hunting for the screenshot, a <b>Harlem parent</b> deciding whether to walk in with an 8-year-old, and an <b>agency creative director</b> scoring idea, craft, legibility, ownability and system. The score is a weighted blend: safety 35% (the hostile reader averaged with every earlier blind read), creative director 30%, parent 20%, legibility 15%. These aren’t comparable with the scores from earlier waves.</p>\n<style>.rank{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.rank th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}\n.rank td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}.rank .rk{font-size:22px;font-weight:800}.rank .th{width:200px}.rank .th svg{background:#fff;border-radius:4px;padding:6px;max-height:80px}\n.rank .sc{font-size:22px;font-weight:800}.vd{margin-top:4px;max-width:52ch}.wr{margin-top:6px;color:var(--mute);font-size:13px;max-width:52ch}\n@media(max-width:760px){.rank .th{width:90px}.rank th:nth-child(n+5),.rank td:nth-child(n+5){display:none}}</style>\n<div style="overflow-x:auto"><table class="rank"><thead><tr><th>#</th><th></th><th>Design</th><th>Score</th><th>Safety</th><th>Creative dir.</th><th>Parent</th><th>Legibility</th></tr></thead><tbody>\n' + ''.join(f'''<tr><td class="rk">{i}</td><td class="th">{rsvg(d['svg'])}</td><td><b>{d['name']}</b><div class="vd">{d['verdict']}</div><div class="wr"><b>Worst reading:</b> {d['worst']}</div></td><td class="sc">{d['score']:.2f}</td><td>{d['safety']:.1f}</td><td>{d['cd']:.1f}</td><td>{d['parent']:.1f}</td><td>{d['legib']}</td></tr>''' for i,d in enumerate(RANK,1)) + '</tbody></table></div>\n<div class="two"><div class="card"><p><b>What the red team agreed on:</b> the danger isn’t the dancer, it’s the <b>lit opening with horizontal slats</b>. Read as venetian blinds over a lit window, it’s the one shot a hostile account would take. It hits the Gate A, Gates Up with Ms. Faye and the square A. Designs with no frame around her (The Stencil, Har·lem) are safe.</p></div>\n<div class="card"><p><b>How to make #1 a clear winner:</b> keep the Gate A, but make the shutter <b>solid</b> (no slats), so the bar and light read only as a spotlight beam, which is the thing you love about it. Then make her about 30% larger, and draw a flat one-colour version for embroidery and vinyl. That removes the blinds attack and fixes its two craft weaknesses.</p></div></div>\n</section>\n\n'
 html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HDW logo v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -40,11 +43,11 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 
 <section class="band">
   <span class="private">For Rhoden only. Faye sees only the route you choose.</span>
-  <h1>Wave 9: the craft pass, and which A</h1>
-  <p class="sub">The Gate A (your strongest contender since Gates Up, and mine), Gate Street, and Gates Up with Ms. Faye. I redrew every letter on one grid, made each gate a real roll-up gate, and taught them to open. Press play on any of them.</p>
+  <h1>Wave 9: the red team, the ranking, and which A</h1>
+  <p class="sub">First the red-team ranking of all eight live designs. Then your sloped-vs-square question, with the square A’s roof thickened. Then the craft pass on the Gate A, Gate Street and Gates Up with Ms. Faye, with the gates rolling up.</p>
 </section>
 
-<section class="band"><p class="kick">Your question</p><h2>Sloped A or square A?</h2>
+{RANK_HTML}<section class="band"><p class="kick">Your question</p><h2>Sloped A or square A?</h2>
 <div class="two anim">
 <div><p class="kick">Sloped <span class="tag low">Safety check: {R['SL_RISK']}</span></p>{wm(gate_a('A', anim=.3, uid='c1'), LOOKS['A']['bg'])}<div style="height:10px"></div>{wm(gate_a('B', anim=.5, uid='c2'), '#fff')}
 <p class="note" style="margin-top:10px">{R['CMP_SL']}</p></div>

@@ -18,6 +18,9 @@ def tote(s, look, ink):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380">{body}</svg>'
 J=[x for x in [('b9-studio-wall','wall',wall(street_class2('A'),'A',A['ink']),QUADS['wall'],1280,860,0.8,0.6),
    ('b9-gatea-tote','tote',tote(gate_a('A'),'A',A['ink']),TOTE,600,760,0.9,0.8),
+   ('b9-square-tote','tote',tote(gate_sq('A'),'A',A['ink']),TOTE,600,760,0.9,0.8),
+   ('b9-sloped-wall','wall',wall(gate_a('B'),'B',B['ink']),QUADS['wall'],1280,860,0.8,0.6),
+   ('b9-square-wall','wall',wall(gate_sq('B'),'B',B['ink']),QUADS['wall'],1280,860,0.8,0.6),
    ('b9-gatesup-program','program',cover(inner(gates_up_faye('B'))[0],'B',B['paper'],B['ink']),QUADS['program'],900,1380,0.9,0.7),
    ('b9-gatesup-tee','tee',merch(inner(gates_up('#EFE9DC','#141414',WOOD,LIT,A['ink'],uid='tee'))[0],'A','#EFE9DC'),TEE,600,760,0.6,0.6)] if x[0] in sys.argv[1:] or not sys.argv[1:]]
 for name,scene,svg,quad,w,h,sh,tx in J:

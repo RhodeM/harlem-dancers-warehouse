@@ -33,6 +33,11 @@ def glyphs():
     # R: true bowl with round shoulder; counter is a closed shutter
     bowl = (f'M0 {TOP} L36 {TOP} C52 {TOP} 60 19 60 33 C60 46 52 56 38 57 L{V} 57 L{V} {FLOOR} L0 {FLOOR} Z '
             f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')
+    # 'Q' = the square A: the Gates Up portal used as the letter. Thin header like the Gates Up mark,
+    # 16-unit legs, the gate's bar is the crossbar.
+    G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + 6), (V, TOP + 6), (V, FLOOR), (0, FLOOR)])],
+              [([(V, TOP + 6), (70 - V, TOP + 6), (70 - V, FLOOR), (V, FLOOR)], 46, 12, None)],
+              P([(V, 46), (70 - V, 46), (70 - V, 58), (V, 58)]))
     G['R'] = (64, [bowl, P([(28, 55), (45, 55), (64, FLOOR), (46, FLOOR)])],
               [([(V, 24), (44, 24), (44, 43), (V, 43)], 43, 0, f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')], None)
     G['L'] = (50, [P([(0, TOP), (V, TOP), (V, FLOOR - Hs), (50, FLOOR - Hs), (50, FLOOR), (0, FLOOR)])], [], None)
@@ -43,7 +48,7 @@ def glyphs():
               [([(V, 34), (40, 57), (48, 57), (72, 34), (72, FLOOR), (V, FLOOR)], 50, 5, None)], None)
     return G
 
-KERN = {('H', 'A'): 4, ('A', 'R'): 4, ('R', 'L'): 6, ('L', 'E'): 8, ('E', 'M'): 8}
+KERN = {('H', 'A'): 4, ('A', 'R'): 4, ('H', 'Q'): 7, ('Q', 'R'): 7, ('R', 'L'): 6, ('L', 'E'): 8, ('E', 'M'): 8}
 
 def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spill_col=None, handles=False, bar_h=5,
               clip_d=None, anim=None):

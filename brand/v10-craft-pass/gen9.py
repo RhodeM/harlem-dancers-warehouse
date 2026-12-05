@@ -8,7 +8,9 @@ src6 = open('/home/claude/brand/v7/gen6.py').read()
 CSS = re.search(r'<style>\n/\* VOICE.*?</style>', src6, re.S).group(0).replace('{{', '{').replace('}}', '}')
 def inl(s): return s.replace('<svg ', '<svg role="img" ', 1)
 def wm(s, bg, cls=''): return f'<div class="wm {cls}" style="background:{bg}">{inl(s)}</div>'
-R = dict(STUDIO_RISK='Low-medium', STUDIO_NOTE='')
+R = dict(STUDIO_RISK='Low-medium', STUDIO_NOTE='', CMP_SQ='', CMP_SL='', CMP_VERDICT='', SQ_RISK='Low', SL_RISK='Low')
+import json
+if os.path.exists('/home/claude/brand/v10/cmp.json'): R.update(json.load(open('/home/claude/brand/v10/cmp.json')))
 R.update(eval(open('/home/claude/brand/v10/studio_result.py').read()) if os.path.exists('/home/claude/brand/v10/studio_result.py') else {})
 html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HDW logo v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,8 +40,22 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 
 <section class="band">
   <span class="private">For Rhoden only. Faye sees only the route you choose.</span>
-  <h1>Wave 9: the craft pass on your three picks</h1>
+  <h1>Wave 9: the craft pass, and which A</h1>
   <p class="sub">The Gate A (your strongest contender since Gates Up, and mine), Gate Street, and Gates Up with Ms. Faye. I redrew every letter on one grid, made each gate a real roll-up gate, and taught them to open. Press play on any of them.</p>
+</section>
+
+<section class="band"><p class="kick">Your question</p><h2>Sloped A or square A?</h2>
+<div class="two anim">
+<div><p class="kick">Sloped <span class="tag low">Safety check: {R['SL_RISK']}</span></p>{wm(gate_a('A', anim=.3, uid='c1'), LOOKS['A']['bg'])}<div style="height:10px"></div>{wm(gate_a('B', anim=.5, uid='c2'), '#fff')}
+<p class="note" style="margin-top:10px">{R['CMP_SL']}</p></div>
+<div><p class="kick">Square (the Gates Up portal) <span class="tag low">Safety check: {R['SQ_RISK']}</span></p>{wm(gate_sq('A', anim=.3, uid='c3'), LOOKS['A']['bg'])}<div style="height:10px"></div>{wm(gate_sq('B', anim=.5, uid='c4'), '#fff')}
+<p class="note" style="margin-top:10px">{R['CMP_SQ']}</p></div></div>
+<button class="replay" type="button">▶ Roll the gates again</button>
+<p class="kick" style="margin-top:22px">Actual size, 40 px</p>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center"><img src="img/b9-cmp-sl.png" alt="sloped A at 40 pixels" height="40"><img src="img/b9-cmp-sq.png" alt="square A at 40 pixels" height="40"></div>
+<div class="two"><figure class="photos"><img src="img/b9-sloped-wall.jpg" alt="Sloped A on a wall"><figcaption>Sloped, Look B</figcaption></figure><figure class="photos"><img src="img/b9-square-wall.jpg" alt="Square A on a wall"><figcaption>Square, Look B</figcaption></figure></div>
+<div class="two"><figure class="photos"><img src="img/b9-gatea-tote.jpg" alt="Sloped A on a tote"><figcaption>Sloped, tote</figcaption></figure><figure class="photos"><img src="img/b9-square-tote.jpg" alt="Square A on a tote"><figcaption>Square, tote</figcaption></figure></div>
+<div class="ask" style="margin-top:22px"><h4 style="margin:0 0 8px">My verdict</h4><p>{R['CMP_VERDICT']}</p></div>
 </section>
 
 <section class="band hero"><p class="kick">1 · The logo <span class="tag low">Safety check: Low</span></p><h2>The Gate A</h2>

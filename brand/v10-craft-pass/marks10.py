@@ -13,6 +13,7 @@ SIL['faye_soft'] = '/home/claude/brand/v8/sil_faye_soft.png'
 TOP, FLOOR, V, Hs = 10, 90, 16, 14
 RIB0 = None
 RIB_PITCH, RIB_H = 5.0, 2.0   # evenly spaced shutter ribs
+FLAT_SPILL = False            # True: the light on the pavement is a flat shape (prints in one colour)
 WOOD = '#B9874E'
 
 def P(pts):
@@ -27,7 +28,7 @@ def glyphs():
     G = {}
     G['H'] = (64, [P([(0, TOP), (V, TOP), (V, FLOOR), (0, FLOOR)]), P([(64 - V, TOP), (64, TOP), (64, FLOOR), (64 - V, FLOOR)])],
               [([(V, TOP), (64 - V, TOP), (64 - V, FLOOR), (V, FLOOR)], 43, Hs, None)],   # the gate's bar IS the crossbar
-              P([(V, 43), (64 - V, 43), (64 - V, 57), (V, 57)]))                       # crossbar when not a gate
+              P([(V - .5, 43), (64 - V + .5, 43), (64 - V + .5, 57), (V - .5, 57)]))     # crossbar (overlaps stems: no seam)
     # A: flat apex 24 wide, legs 17 across horizontally, inner counter opens at y 27
     G['A'] = (70, [P([(22, TOP), (48, TOP), (70, FLOOR), (53, FLOOR), (40.5, 27), (29.5, 27), (17, FLOOR), (0, FLOOR)])],
               [([(29.5, 27), (40.5, 27), (53, FLOOR), (17, FLOOR)], 43, Hs, None)],      # and the A's crossbar
@@ -39,7 +40,7 @@ def glyphs():
     # 16-unit legs, the gate's bar is the crossbar.
     G['Q'] = (70, [P([(0, TOP), (70, TOP), (70, FLOOR), (70 - V, FLOOR), (70 - V, TOP + Hs), (V, TOP + Hs), (V, FLOOR), (0, FLOOR)])],
               [([(V, TOP + Hs), (70 - V, TOP + Hs), (70 - V, FLOOR), (V, FLOOR)], 43, Hs, None)],     # roof = the E's top bar (Rhoden)
-              P([(V, 46), (70 - V, 46), (70 - V, 58), (V, 58)]))
+              P([(V - .5, 43), (70 - V + .5, 43), (70 - V + .5, 57), (V - .5, 57)]))
     G['R'] = (64, [bowl, P([(28, 55), (45, 55), (64, FLOOR), (46, FLOOR)])],
               [([(V, 24), (44, 24), (44, 43), (V, 43)], 43, 0, f'M{V} 24 L35 24 C42 24 44 28 44 33 C44 39 41 43 35 43 L{V} 43 Z')], None)
     G['L'] = (50, [P([(0, TOP), (V, TOP), (V, FLOOR - Hs), (50, FLOOR - Hs), (50, FLOOR), (0, FLOOR)])], [], None)
@@ -69,7 +70,10 @@ def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spil
             defs.append(f'<linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sc}" stop-opacity=".95"/>'
                         f'<stop offset="1" stop-color="{sc}" stop-opacity="0"/></linearGradient>')
             cls = f' class="spill" style="animation-delay:{anim + 0.5:.2f}s"' if anim is not None else ''
-            back = f'<path{cls} d="{P([(lx, FLOOR), (rx, FLOOR), (rx + 14, FLOOR + 8), (lx - 14, FLOOR + 8)])}" fill="url(#{uid}s)"/>' + back
+            if FLAT_SPILL:
+                back = f'<path{cls} d="{P([(lx, FLOOR), (rx, FLOOR), (rx + 9, FLOOR + 5), (lx - 9, FLOOR + 5)])}" fill="{sc}"/>' + back
+            else:
+                back = f'<path{cls} d="{P([(lx, FLOOR), (rx, FLOOR), (rx + 14, FLOOR + 8), (lx - 14, FLOOR + 8)])}" fill="url(#{uid}s)"/>' + back
     # the shutter extends upward past the housing so it can slide down to closed for the animation
     ext = (y1 - y0) if anim is not None else 0
     sh = f'<rect x="-2" y="{f(y0 - ext)}" width="{w + 4}" height="{f(bar_y - y0 + ext)}" fill="{ink}"/>'
@@ -95,6 +99,9 @@ def gate_fill(poly, bar_y, w, ink, slat, bar, light, uid, defs, spill=True, spil
         sh = f'<g class="lift" style="--d:{f(y1 - bar_y - bar_h + 3)}px;animation-delay:{anim:.2f}s">{sh}</g>'
     # handles hang just below the clip edge of the bar, so let the shutter group overflow by 3 units downward
     front = f'<g clip-path="url(#{cid}x)">{sh}</g>'
+    if RIB_PITCH > 100 and clip_d is None:      # solid shutter: paint it unclipped and slightly oversized, so no seam shows
+        lx0, rx0 = _span(poly, y0 + 0.01); lx1, rx1 = _span(poly, bar_y)
+        front += f'<path d="{P([(lx0 - .6, y0 - .6), (rx0 + .6, y0 - .6), (rx1 + .6, bar_y + .2), (lx1 - .6, bar_y + .2)])}" fill="{ink}"/>'
     defs.append(f'<clipPath id="{cid}x"><path d="{clip_d or P(poly)}"/></clipPath>')
     return back, front
 

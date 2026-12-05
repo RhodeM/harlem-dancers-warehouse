@@ -34,9 +34,9 @@ def svg(body, W, H, bg):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(W)} {f(H)}"><rect width="{f(W)}" height="{f(H)}" fill="{bg}"/>{body}</svg>'
 
 # ---- wordmark designs: the wordmark itself is HARLEM; THE sits above the H, DANCER'S WAREHOUSE below, justified.
-def stacked_wm(wm, look, fn, tag, pad=24):
+def stacked_wm(wm, look, fn, tag, pad=24, ink=None):
     inner, vb = load(f'{wm}-{look}')
-    ink = INK[look]; m = 4                         # wordmark viewBox pad
+    ink = ink or INK[look]; m = 4                         # wordmark viewBox pad
     th_cap, d_cap = 11, 15
     top = pad
     the, _ = text_at('THE', fn, th_cap, pad + m * 1.0, top + th_cap, ink, 160)
@@ -46,9 +46,9 @@ def stacked_wm(wm, look, fn, tag, pad=24):
     base = wy + 90 + 16 + d_cap
     desc, _ = text_fit('DANCER’S WAREHOUSE', fn, d_cap, pad + m, base, ink_w, ink)
     return svg(the + g + desc, W + 2 * pad, base + pad, BG[look])
-def horizontal_wm(wm, look, fn, tag, pad=24):
+def horizontal_wm(wm, look, fn, tag, pad=24, ink=None):
     inner, vb = load(f'{wm}-{look}')
-    ink = INK[look]; m = 4
+    ink = ink or INK[look]; m = 4
     th_cap = 11
     the, _ = text_at('THE', fn, th_cap, pad + m, pad + th_cap, ink, 160)
     wy = pad + th_cap + 6 - 10

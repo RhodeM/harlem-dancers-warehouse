@@ -186,3 +186,11 @@ Rhoden asked how THE, DANCER'S and WAREHOUSE fit with each design. brand/v10-cra
 - Descriptor type: Figtree 700 for the gate designs; the wordmark's own face for The Stencil and Har·lem (Big Shoulders in Look A, Bricolage in Look B). The custom gate letters only cover H A R L E M; drawing the rest of the alphabet is the Gate Street A–Z task.
 - The icon is the only form used without the full name (a bare HARLEM reads as neighbourhood merch).
 - Rhoden ruled out Har·lem and the original Gates Up (no dancer) as contenders (Dec 5). Contenders now: Gate A, The Stencil, Barre H, Gates Up + Faye, square A.
+
+## The spotlight stage (2026-12-05): attempt at +2 over 6.89
+Rhoden asked for designs scoring 2+ above the top (6.89). Three routes drawn (brand/v11-spotlight-stage/): Route 1 navy stage, Route 2 violet stage (Gate A with a **solid** shutter, no ribs, Faye larger), Route 3 rebuilt Stencil. A "Light A" with a full-width band was killed before testing (read as a traffic cone).
+- Panel 2 (hostile, parent, CD, neutral; anchor = current #1): R2 7.86, R1 7.59, R3 6.36, anchor 5.12. R3 out: the founder rendered as a white cut-out (representation, flagged by both safety readers).
+- Polish: H seam fixed (crossbars overlap stems), flat one-colour light spill (FLAT_SPILL), one colour logic (dancer and type in brand violet), solid-shutter seam fixed, social icon cropped to the stage (~2x figure size).
+- Panel 3 (polished, with full lockup + social icon): R2 7.20, anchor 6.81, R1 6.33. **Averages: R2 7.53, R1 6.96, anchor 5.97.** Nothing reached 8.9; panel variance is about ±1.
+- Caps named by reviewers: CD "a dancer inside a letter is a known move"; parent "can't tell it's Ms. Faye". Next sprint: (1) A as a true roll-up warehouse door with light onto a Harlem sidewalk, without blinds; (2) a more recognisable photo of Ms. Faye; (3) **purple + gold = Omega Psi Phi colours (and Lakers): move to a sunlit amber and a non-royal violet**; (4) custom-cut DANCER'S WAREHOUSE on the HARLEM grid.
+- Recommendation: Route 2 (violet stage) replaces the Gate A as #1, pending the colour change.

@@ -119,6 +119,8 @@ def js(look):
     if (t.textContent.trim() === 'HDW') return '';
     return t.innerHTML;
   }
+  // Look A's phone header carried only the HDW monogram; with it gone, the mark gets the name beside it
+  var PHONE_NAME = '<span style="font-family:Big Shoulders Display,sans-serif;font-weight:700;font-size:16px;line-height:1.05;text-transform:uppercase;letter-spacing:.04em;color:#F4EFE6">The Harlem<br>Dancer\u2019s Warehouse</span>';
   var busy = false;
   function apply() {
     if (busy) return; busy = true;
@@ -133,7 +135,7 @@ def js(look):
       if (cur === 'current') {      // the school's logo as it is used today: the two-dancer mark on its black tile
         el.innerHTML = kind === 'primary'
           ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
-          : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + nameOnly(el.getAttribute('data-orig')) + '</span>';
+          : '<span style="display:inline-flex;align-items:center;gap:12px"><img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' + (nameOnly(el.getAttribute('data-orig')) || PHONE_NAME) + '</span>';
         el.setAttribute('style', el.getAttribute('data-style'));
         if ((el.getAttribute('data-txt') || '').trim() === 'HDW') { el.style.border = '0'; el.style.padding = '0'; el.style.background = 'none'; }
         el.setAttribute('data-on', want);

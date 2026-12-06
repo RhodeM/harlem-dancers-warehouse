@@ -30,6 +30,12 @@ UI = [
     ('Close video', 'ui-video'),
     ('Watch on YouTube ↗', 'ui-video'),
     ('Class video', 'ui-video'),
+    ('Previous video', 'ui-video'),
+    ('Next video', 'ui-video'),
+    ('All videos →', 'ui-video'),
+    ('{n} of {total}', 'ui-video'),
+    ('More videos', 'ui-video'),
+    ('Play: {title}', 'ui-video'),
     # gallery "show all" button (built in the gallery board's script)
     ('Show all {n} photos', 'ui-gallery'),
     ('Show fewer', 'ui-gallery'),

@@ -11,16 +11,7 @@ import re, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, '..', 'boards')
 
-AGES = {'T1': 'Ages 2–3', 'T2': 'Ages 3–4', 'T3': 'Ages 4–5', 'K1': 'Ages 5–6', 'PW': 'Ages 7–9', 'PT': 'Ages 10–12', 'TN': 'Ages 13–18'}
-VIDS = [
-    ('5xpA8q8bAaE', 'Tap, ballet and tumbling', 'T3', 'Class', '0:28'),
-    ('gjj-lyCln04', 'Ballet', 'K1', 'Class', '0:41'),
-    ('k09IbBE0nS0', 'Tap', 'T3', 'Class', '1:44'),
-    ('LJpJwPXovFo', 'Tap and ballet', 'T3', 'Class', '0:45'),
-    ('yTqLp73FmMI', 'Creative dance warm-up', 'T1', 'In the studio', '0:53'),
-    ('cr4v_TJFEpM', 'Tap', 'T2', 'Class', '1:02'),
-    ('cpbv_ARzRX0', 'Pom Pom Party', 'T1', 'Recital dress rehearsal', '2:02'),
-]
+from videos import AGES, VIDS, meta  # one list for the gallery and the site-wide player
 RECITALS = [('2024', 'We’ve Only Just Begun', 'June 22, 2024'), ('2025', 'Dance Guide', 'June 28, 2025'), ('2026', 'Ain’t No Stoppin’ Us Now', 'June 20, 2026')]
 SECTIONS = [
     ('picture', 'picture', 'Picture day', 'PORTRAITS', 'Class portraits from picture day, props and all.'),
@@ -97,7 +88,7 @@ def markup(look):
             f'<div data-m="vrow" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:24px">\n'
             '<sc-for list="{{vids}}" as="v" hint-placeholder-count="6">\n'
             '<a href="{{v.href}}" data-yt="{{v.id}}" data-title="{{v.title}}" data-meta="{{v.meta}}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit">'
-            f'<span style="{s["thumb"]}"><img src="{{{{v.src}}}}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span aria-hidden="true" style="{s["play"]}"><span style="display:block;width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:19px solid #FFFFFF;margin-left:4px"></span></span><span style="{s["dur"]}">{{{{v.dur}}}}</span></span>'
+            f'<span style="{s["thumb"]}"><img src="{{{{v.src}}}}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span aria-hidden="true" style="{s["play"]}"><span style="display:block;width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:19px solid #FFFFFF;margin-left:4px"></span></span><span data-m="dur" style="{s["dur"]}">{{{{v.dur}}}}</span></span>'
             f'<span style="display:flex;flex-direction:column;gap:4px;padding:0 2px"><span style="{s["vtitle"]}">{{{{v.title}}}}</span><span style="{s["vmeta"]}">{{{{v.meta}}}}</span></span></a>\n'
             '</sc-for>\n</div>\n</section>\n')
     photos = ('<sc-for list="{{sections}}" as="s" hint-placeholder-count="3">\n'
@@ -124,8 +115,8 @@ def markup(look):
 
 
 def render_js(photos_json, look):
-    vids = [{'id': i, 'title': t, 'meta': AGES[c] + (' · ' + k if k != 'Class' else ''), 'dur': d,
-             'src': 'img/gallery/v-%s.jpg' % i, 'href': 'https://www.youtube.com/watch?v=%s' % i} for i, t, c, k, d in VIDS]
+    vids = [{'id': i, 'title': t, 'meta': meta(c, k), 'dur': d,
+             'src': 'img/gallery/v-%s.jpg' % i, 'href': 'https://www.youtube.com/watch?v=%s' % i} for i, t, c, k, d, g in VIDS]
     secs = [{'key': k, 'cat': c, 'title': t, 'eyebrow': e, 'lede': l, 'short': ('In class' if k == 'inclass' else t)} for k, c, t, e, l in SECTIONS]
     rec = [{'year': y, 'title': t, 'date': d.upper() if look == 'a' else d} for y, t, d in RECITALS]
     return ("class Component extends DCLogic {\n"

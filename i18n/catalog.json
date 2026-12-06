@@ -1045,6 +1045,26 @@
    "b-phone"
   ]
  },
+ "03cdfaa69d": {
+  "en": "Recital dress rehearsal",
+  "es": "Ensayo general del recital",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
+ "048dc0eaca": {
+  "en": "Ages 2–3 · In the studio",
+  "es": "2–3 años · En el estudio",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "0799174851": {
   "en": "Dancers performing at the recital",
   "es": "Bailarines en el recital",
@@ -1090,6 +1110,16 @@
   "es": "La clase de los más pequeños, en fila y lista para empezar",
   "status": "done",
   "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
+ "123e38fae2": {
+  "en": "Videos <1>8</1>",
+  "es": "Videos <1>8</1>",
+  "status": "done",
+  "kind": "text",
   "where": [
    "a-gallery",
    "b-gallery"
@@ -1309,7 +1339,7 @@
  "3be94fcf64": {
   "en": "Videos <1>7</1>",
   "es": "Videos <1>7</1>",
-  "status": "done",
+  "status": "unused",
   "kind": "text",
   "where": [
    "a-gallery",
@@ -1346,6 +1376,16 @@
    "a-gallery"
   ]
  },
+ "45dec6c7d7": {
+  "en": "Tap and ballet",
+  "es": "Tap y ballet",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "46f7205213": {
   "en": "A young dancer in a bow tie among giant lollipops",
   "es": "Un bailarín pequeño con corbatín entre paletas gigantes",
@@ -1366,6 +1406,16 @@
    "b-gallery"
   ]
  },
+ "47ac52949c": {
+  "en": "On stage, June 2026",
+  "es": "En el escenario, junio de 2026",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "49cde4f97f": {
   "en": "A toddler in a pink tutu, smiling",
   "es": "Una niña pequeña con tutú rosado, sonriendo",
@@ -1379,6 +1429,16 @@
  "4a4ef8ce24": {
   "en": "Saturday classes on the 4th floor, and the moments behind the curtain.",
   "es": "Las clases de los sábados en el 4.º piso y los momentos detrás del telón.",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
+ "4d0af95a48": {
+  "en": "Ages 5–6",
+  "es": "5–6 años",
   "status": "done",
   "kind": "script",
   "where": [
@@ -1497,6 +1557,16 @@
    "a-gallery"
   ]
  },
+ "5db2a4358e": {
+  "en": "Pom Pom Party",
+  "es": "Pom Pom Party",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "5e323143d0": {
   "en": "Gallery sections",
   "es": "Secciones de la galería",
@@ -1537,6 +1607,16 @@
    "b-gallery"
   ]
  },
+ "64d7050690": {
+  "en": "LJpJwPXovFo",
+  "es": "",
+  "status": "unused",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "675ca2ed21": {
   "en": "Class portraits from picture day, props and all.",
   "es": "Retratos de clase del día de fotos, con todo y utilería.",
@@ -1565,6 +1645,20 @@
   "where": [
    "a-gallery",
    "b-gallery"
+  ]
+ },
+ "6aeb017fb9": {
+  "en": "Tap",
+  "es": "Tap",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-teachers",
+   "a-gallery",
+   "b-home",
+   "b-teachers",
+   "b-gallery",
+   "b-story"
   ]
  },
  "6cb3d9a30a": {
@@ -1637,6 +1731,16 @@
    "b-gallery"
   ]
  },
+ "8262440f28": {
+  "en": "Ages 3–4",
+  "es": "3–4 años",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "87df6c8b56": {
   "en": "The littlest ballerinas with their teacher in class",
   "es": "Las bailarinas más pequeñas con su maestra en clase",
@@ -1670,6 +1774,16 @@
  "8d6296ff27": {
   "en": "A teacher and dancers posing in front of the studio mural",
   "es": "Una maestra y bailarines posan frente al mural del estudio",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
+ "95609751b3": {
+  "en": "Creative dance warm-up",
+  "es": "Calentamiento de danza creativa",
   "status": "done",
   "kind": "script",
   "where": [
@@ -1907,6 +2021,16 @@
    "b-gallery"
   ]
  },
+ "d1df0d350c": {
+  "en": "Ages 2–3 · Recital dress rehearsal",
+  "es": "2–3 años · Ensayo general del recital",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "d1f76eaf5a": {
   "en": "A young dancer in a bow tie, smiling with one arm raised",
   "es": "Un bailarín pequeño con corbatín, sonriendo con un brazo en alto",
@@ -1977,6 +2101,18 @@
   "kind": "script",
   "where": [
    "a-gallery",
+   "b-gallery"
+  ]
+ },
+ "e91ae83c92": {
+  "en": "Ballet",
+  "es": "Ballet",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-teachers",
+   "a-gallery",
+   "b-teachers",
    "b-gallery"
   ]
  },
@@ -2914,6 +3050,18 @@
    "b-home"
   ]
  },
+ "92454c1b03": {
+  "en": "Play video: the 2026 dress rehearsal",
+  "es": "Reproducir video: el ensayo general de 2026",
+  "status": "done",
+  "kind": "attr:aria-label",
+  "where": [
+   "a-home",
+   "a-recital",
+   "b-home",
+   "b-recital"
+  ]
+ },
  "982d87540f": {
   "en": "HIP-HOP · HOUSE",
   "es": "HIP-HOP · HOUSE",
@@ -2975,6 +3123,16 @@
  "a956cfa280": {
   "en": "Watch the recital reel",
   "es": "Ver el video del recital",
+  "status": "unused",
+  "kind": "text",
+  "where": [
+   "a-home",
+   "b-home"
+  ]
+ },
+ "ac54ebe1fa": {
+  "en": "Watch the 2026 dress rehearsal",
+  "es": "Ver el ensayo general de 2026",
   "status": "done",
   "kind": "text",
   "where": [
@@ -4448,7 +4606,7 @@
  "8bd6065bfa": {
   "en": "60-second recap",
   "es": "Resumen en 60 segundos",
-  "status": "done",
+  "status": "unused",
   "kind": "text",
   "where": [
    "a-recital",
@@ -4535,7 +4693,7 @@
   "en": "Dress rehearsal",
   "es": "Ensayo general",
   "status": "done",
-  "kind": "script",
+  "kind": "text",
   "where": [
    "a-recital",
    "b-recital"
@@ -5624,18 +5782,6 @@
    "a-teachers"
   ]
  },
- "6aeb017fb9": {
-  "en": "Tap",
-  "es": "Tap",
-  "status": "done",
-  "kind": "script",
-  "where": [
-   "a-teachers",
-   "b-home",
-   "b-teachers",
-   "b-story"
-  ]
- },
  "6d5df5c3bf": {
   "en": "A singer, dancer, actor and choreographer who has performed since she was eight, training and performing with the Alvin Ailey American Dance Theater, NJPAC and Vanguard Theater Co. She choreographs music videos and stage shows and teaches the Legacy Dance Troupe in South Orange, N.J.",
   "es": "Cantante, bailarina, actriz y coreógrafa que se presenta desde los ocho años; se formó y bailó con el Alvin Ailey American Dance Theater, NJPAC y Vanguard Theater Co. Hace coreografías para videos musicales y espectáculos, y enseña a la Legacy Dance Troupe en South Orange, N.J.",
@@ -6052,16 +6198,6 @@
   "kind": "text",
   "where": [
    "a-teachers"
-  ]
- },
- "e91ae83c92": {
-  "en": "Ballet",
-  "es": "Ballet",
-  "status": "done",
-  "kind": "script",
-  "where": [
-   "a-teachers",
-   "b-teachers"
   ]
  },
  "f05b5250af": {
@@ -7601,6 +7737,51 @@
    "ui-lightbox"
   ]
  },
+ "0e9f7be095": {
+  "en": "{n} of {total}",
+  "es": "{n} de {total}",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-video"
+  ]
+ },
+ "3a02b7b36c": {
+  "en": "Previous video",
+  "es": "Video anterior",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-video"
+  ]
+ },
+ "65d49e942f": {
+  "en": "All videos →",
+  "es": "Todos los videos →",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-video"
+  ]
+ },
+ "68ef4ca210": {
+  "en": "Next video",
+  "es": "Video siguiente",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-video"
+  ]
+ },
+ "729f59883e": {
+  "en": "Play: {title}",
+  "es": "Reproducir: {title}",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-video"
+  ]
+ },
  "91e08c4937": {
   "en": "Close video",
   "es": "Cerrar el video",
@@ -7622,6 +7803,15 @@
  "aec3201574": {
   "en": "Video: {title}",
   "es": "Video: {title}",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-video"
+  ]
+ },
+ "b3be70f424": {
+  "en": "More videos",
+  "es": "Más videos",
   "status": "done",
   "kind": "ui",
   "where": [

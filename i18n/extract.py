@@ -107,7 +107,7 @@ def script_units(soup):
         if sc.get('type') != 'text/x-dc':
             continue
         js = sc.string or ''
-        js = re.sub(r'//[^\n]*', '', js)
+        js = re.sub(r'(?<![:"\'\w])//[^\n]*', '', js)  # comments, not the // in https://
         for m in STR.finditer(js):
             raw = next(g for g in m.groups() if g is not None)
             s = raw.replace("\\'", "'").replace('\\"', '"')
@@ -116,6 +116,8 @@ def script_units(soup):
                 continue
             if '<' in t and re.search(r'<\w+[^>]*style=', t):
                 continue  # markup builders, not copy
+            if re.fullmatch(r'[\w-]{11}', t) and re.search(r'[A-Z]', t[1:]) and re.search(r'[a-z]', t):
+                continue  # YouTube video ids
             if ' ' not in t and not re.match(r'^[A-Z]', t) and not re.search(r'[^\x00-\x7f]', t):
                 continue  # identifiers and keys
             kind = 'script:fragment' if s != t or t.endswith((' ·', ':')) else 'script'

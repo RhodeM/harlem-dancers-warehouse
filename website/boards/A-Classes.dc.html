@@ -49,9 +49,9 @@ button{cursor:pointer}
 <sc-if value="{{isAge}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:18px">
 <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:.9;text-transform:uppercase">How old is your dancer?</h2>
-<div role="group" aria-label="Choose an age" style="display:flex;flex-wrap:wrap;border:2px solid #141414;align-self:flex-start">
+<div role="group" aria-label="Choose an age" class="age-grid" style="display:grid;grid-template-columns:repeat(8,minmax(72px,auto));gap:2px;background:#141414;border:2px solid #141414;align-self:flex-start">
 <sc-for list="{{ages}}" as="a" hint-placeholder-count="8">
-<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:72px;min-height:56px;padding:0 16px;border:0;border-right:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
+<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:72px;min-height:56px;padding:0 16px;border:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
 </sc-for>
 </div>
 <p aria-live="polite" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C">{{countLabel}}</p>

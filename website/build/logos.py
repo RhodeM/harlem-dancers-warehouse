@@ -86,9 +86,12 @@ def js(look):
     return 'logos/' + cur + '/' + LOOK + '/' + kind + (dark(el) ? '-reversed' : '') + '.svg'; }
   function slots() {
     var out = [], root = document.getElementById('dc-root'); if (!root) return out;
+    // slots already swapped keep their kind: once a logo replaces the type, the text that found them is gone
+    root.querySelectorAll('[data-kind]').forEach(function (el) { out.push([el, el.getAttribute('data-kind')]); });
+    function seen(el) { return out.some(function (o) { return o[0] === el || o[0].contains(el) || el.contains(o[0]); }); }
     // header and phone-frame brand links: links home that carry the name
     root.querySelectorAll('a[href$="-home.html"]').forEach(function (a) {
-      if (/dancer|HDW/i.test(a.getAttribute('data-orig') || a.innerHTML)) out.push([a, 'horizontal']);
+      if (!seen(a) && /dancer|HDW/i.test(a.getAttribute('data-orig') || a.innerHTML)) out.push([a, 'horizontal']);
     });
     // phone frames and any other name lockup set in type (not links): the type logo, plus its colour dots
     root.querySelectorAll('span').forEach(function (sp) {
@@ -97,12 +100,12 @@ def js(look):
       if (!/^(harlem dancer.s ?warehouse|HDW)$/i.test(t)) return;
       var p = sp.parentElement;
       var grp = (p && p.tagName === 'SPAN' && p.children.length === 2) ? p : sp;
-      if (out.some(function (o) { return o[0] === grp || o[0].contains(grp) || grp.contains(o[0]); })) return;
+      if (seen(grp)) return;
       out.push([grp, 'horizontal']);
     });
     // footer name block
     root.querySelectorAll('footer div').forEach(function (d) {
-      if (d.children.length <= 1 && /^(harlem dancer.s\\s*warehouse|warehouse)$/i.test((d.getAttribute('data-orig') ? d.getAttribute('data-txt') : d.textContent).trim())) out.push([d, 'primary']);
+      if (!seen(d) && d.children.length <= 1 && /^(harlem dancer.s\\s*warehouse|warehouse)$/i.test((d.getAttribute('data-orig') ? d.getAttribute('data-txt') : d.textContent).trim())) out.push([d, 'primary']);
     });
     return out;
   }
@@ -121,12 +124,18 @@ def js(look):
   }
   // Look A's phone header carried only the HDW monogram; with it gone, the mark gets the name beside it
   var PHONE_NAME = '<span style="font-family:Big Shoulders Display,sans-serif;font-weight:700;font-size:16px;line-height:1.05;text-transform:uppercase;letter-spacing:.04em;color:#F4EFE6">The Harlem<br>Dancer\u2019s Warehouse</span>';
+  // On a phone, a one-line name beside the dark tile pushes the menu button onto a second row: use the two-line name there.
+  function curName(el, onDark) {
+    var nm = nameOnly(el.getAttribute('data-orig'));
+    if (!nm || (onDark && window.innerWidth <= 600 && nm.indexOf('<br') < 0)) return PHONE_NAME;
+    return nm;
+  }
   var busy = false;
   function apply() {
     if (busy) return; busy = true;
     slots().forEach(function (s) {
       var el = s[0], kind = s[1];
-      if (!el.hasAttribute('data-orig')) { el.setAttribute('data-orig', el.innerHTML); el.setAttribute('data-txt', el.textContent); el.setAttribute('data-h', el.getBoundingClientRect().height); el.setAttribute('data-style', el.getAttribute('style') || ''); }
+      if (!el.hasAttribute('data-orig')) { el.setAttribute('data-orig', el.innerHTML); el.setAttribute('data-txt', el.textContent); el.setAttribute('data-h', el.getBoundingClientRect().height); el.setAttribute('data-style', el.getAttribute('style') || ''); el.setAttribute('data-kind', kind); }
       if (cur === 'original') { if (el.getAttribute('data-on')) { el.innerHTML = el.getAttribute('data-orig'); el.setAttribute('style', el.getAttribute('data-style')); el.removeAttribute('data-on'); } return; }
       var phone = /phone/.test(location.pathname);
       var want = cur === 'current' ? 'current-' + kind : src(kind, el.parentElement || el);
@@ -137,7 +146,7 @@ def js(look):
         el.innerHTML = kind === 'primary'
           ? (onDark ? '<img class="hdw-logo" src="logos/current/full.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px;border-radius:8px">'
                     : '<img class="hdw-logo" src="logos/current/full-light.png" alt="The Harlem Dancer\\u2019s Warehouse, Inc." style="height:' + (h + 40) + 'px">')
-          : '<span style="display:inline-flex;align-items:center;gap:12px">' + (onDark ? '<img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' : '<img class="hdw-logo" src="logos/current/mark-light.png" alt="" style="height:' + (phone ? 30 : 42) + 'px">') + '' + (nameOnly(el.getAttribute('data-orig')) || PHONE_NAME) + '</span>';
+          : '<span style="display:inline-flex;align-items:center;gap:12px">' + (onDark ? '<img class="hdw-logo" src="logos/current/mark.png" alt="" style="height:' + (phone ? 34 : 48) + 'px;border-radius:6px">' : '<img class="hdw-logo" src="logos/current/mark-light.png" alt="" style="height:' + (phone ? 30 : 42) + 'px">') + '' + curName(el, onDark) + '</span>';
         el.setAttribute('style', el.getAttribute('data-style'));
         if ((el.getAttribute('data-txt') || '').trim() === 'HDW') { el.style.border = '0'; el.style.padding = '0'; el.style.background = 'none'; }
         el.setAttribute('data-on', want);

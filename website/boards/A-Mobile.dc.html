@@ -48,9 +48,9 @@ button{cursor:pointer}
 </div>
 <div style="padding:20px 20px 0;display:flex;flex-direction:column;gap:14px">
 <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;line-height:.88;text-transform:uppercase">How old is your dancer?</h2>
-<div role="group" aria-label="Choose an age" style="display:flex;overflow-x:auto;border:2px solid #141414;margin-right:-20px">
+<div role="group" aria-label="Choose an age" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#141414;border:2px solid #141414">
 <sc-for list="{{ages}}" as="a" hint-placeholder-count="8">
-<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="flex:none;min-width:56px;height:48px;padding:0 12px;border:0;border-right:2px solid #141414;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
+<button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:0;height:48px;padding:0 6px;border:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
 </sc-for>
 </div>
 <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:#55524C">{{countLabel}}</div>

@@ -43,6 +43,8 @@ BAR_CSS = """
 .rv-foot a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:8px;padding:10px 16px}
 .rv-foot a:hover{background:#fff;color:#111}
 .rv-notebtn{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFD24A;color:#111;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;min-height:32px}
+.rv-bar a.rv-notebtn,.rv-bar a.rv-notebtn:visited{color:#111}
+.rv-bar a.rv-notebtn:hover{background:#FFE07A;color:#111}
 .rv-notebtn:focus-visible,.rv-note button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .rv-note{position:fixed;right:20px;bottom:20px;z-index:90;width:min(380px,calc(100vw - 24px));background:#fff;color:#111;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px;display:flex;flex-direction:column;gap:10px;font:16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
 .rv-note[hidden]{display:none}
@@ -60,8 +62,27 @@ BAR_CSS = """
 .rv-bar .rv-wide{display:none}
 .rv-bar .rv-look{font-size:13px}
 .rv-note{right:12px;bottom:96px}
+/* phone QA (Dec 5): timelines stack, tiny labels grow to 12px, footer links get room to tap */
+#dc-root li[style*="grid-template-columns:180px 1fr"],#dc-root li[style*="grid-template-columns:150px 1fr"]{grid-template-columns:1fr!important;gap:8px!important}
+#dc-root [style*="font-size:10px"],#dc-root [style*="font-size:11px"]{font-size:12px!important}
+#dc-root footer a{display:inline-block;padding-top:6px;padding-bottom:6px}
+  #dc-root .age-grid{grid-template-columns:repeat(4,1fr)!important;align-self:stretch!important;width:100%}
+  #dc-root .age-grid button{min-width:0!important;padding:0 4px!important;white-space:nowrap}
 }
 """
+
+
+# Colors-and-type pages are fixed-width brand canvases: on a phone, scale them to fit instead of scrolling sideways.
+FIT_JS = """<script>(function () {
+  function fit() {
+    var r = document.getElementById('dc-root'); if (!r) return;
+    r.style.zoom = '';
+    var w = Math.max(r.scrollWidth, document.documentElement.scrollWidth);
+    if (w > innerWidth + 4) r.style.zoom = (innerWidth / w).toFixed(4);
+  }
+  addEventListener('load', function () { setTimeout(fit, 300); });
+  addEventListener('resize', fit);
+})();</script>"""
 
 
 # Phone boards: let the two phone frames sit side by side on a computer and stack on a phone.
@@ -215,6 +236,7 @@ def build():
 {script}
 </script>
 {'<script>' + LG.js(look) + '</script>' if LOGOS else ''}
+{FIT_JS if slug == 'look' else ''}
 </body>
 </html>
 """

@@ -724,6 +724,7 @@ html.look-b [data-m="spy"] a[aria-current="true"]{background:#1B1530;color:#fff!
 [data-m="masonry"] img{margin-bottom:8px!important}
 html.look-b [data-m="masonry"] img{border-radius:14px!important}
 }
+@media (max-width:600px){[data-m="rmosaic"]{grid-template-columns:1fr 1fr!important;grid-template-rows:240px 150px 150px!important}[data-m="rmosaic"]>:first-child{grid-row:auto!important;grid-column:1/-1}}
 .m-vid{position:fixed;inset:0;z-index:110;background:rgba(10,8,12,.9);display:flex;align-items:center;justify-content:center;padding:16px}
 .m-vid .box{width:min(960px,100%);display:flex;flex-direction:column;gap:12px}
 .m-vid .frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}

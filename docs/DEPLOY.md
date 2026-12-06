@@ -65,3 +65,10 @@ These steps will be planned in Plane under the Launch module:
 - `?age=7–9` (or the last age picked, remembered on the device) opens Home/Classes filtered to that age.
 - Hero fonts are preloaded (`FONT_PRELOAD`), and `#dc-root:empty` reserves height in the head: layout shift < 0.05 on all 32 page/size combinations (was up to 0.78).
 - QA: `/home/claude/qa/motion_qa.py` pattern: every page, both looks, 1280 and 390: no errors, nothing left hidden after scrolling, class finder animates, phone bar, FAQ, reduced motion.
+
+## Production build (prod.py)
+- `python3 website/build/prod.py a` (or `b`) writes `website/dist-prod/a/`: one look, clean URLs (`/classes`), real titles and descriptions, canonical + Open Graph + schema.org DanceSchool, share image `og.jpg`, favicon (current logo until the new one is approved), standalone `404.html`, `robots.txt`, `sitemap.xml`, `_headers` (security + caching), `_redirects` (301s from the old Square URLs).
+- `--strict` is the launch gate: it fails while any `[bracketed placeholder]` is on a page.
+- Previews of both looks are built into the review site at https://hdw-review.pages.dev/prod-a/ and /prod-b/ (sharing its /img/; the review site sends `X-Robots-Tag: noindex`).
+- Dead-link fixes live in `website/build/link_fixes.py` (safe to run again). Akada class signup: https://app.akadadance.com/customer/classes?schoolId=AK605073J
+- The Cloudflare uploader rejects `_headers`/`_redirects` inside sub-folders; build.py removes them from the previews.

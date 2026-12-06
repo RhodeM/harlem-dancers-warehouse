@@ -222,7 +222,7 @@ def build():
 <script>try{{if(/[?&]embed=1/.test(location.search))sessionStorage.setItem("rv-embed","1");if(sessionStorage.getItem("rv-embed"))document.documentElement.className+=" rv-embed";}}catch(e){{}}</script>
 <meta name="viewport" content="{'width=device-width, initial-scale=1' if width == 1440 and slug != 'look' else 'width=' + str(width)}">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{MO.head(look)}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{MO.head(look, body)}
 <title>{html.escape(LOOKS[look]['name'])} · {label} · HDW website draft</title>
 {helmet}
 <style>{BAR_CSS}{LG.CSS if LOGOS else ''}{PHONE_CSS if slug == 'phone' else ''}{STICKY_CSS[look] if slug not in ('phone', 'look') else ''}</style>

@@ -64,6 +64,7 @@ JS = r"""
   function anim(el, kf, opt) { try { return el.animate(kf, opt); } catch (e) { return null; } }
   var EASE = 'cubic-bezier(.2,.7,.2,1)', SPRING = 'cubic-bezier(.34,1.32,.5,1)';
   function ease() { return D.classList.contains('look-b') ? SPRING : EASE; }
+  function B_LOOK() { return D.classList.contains('look-b'); }
 
   // ---------- before a re-render: remember where things were
   document.addEventListener('dc:before', function () {
@@ -93,7 +94,7 @@ JS = r"""
         var dx = o.x - n.x, dy = o.y - n.y;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) anim(el, [{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 320, easing: ease() });
       } else {
-        anim(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 40 * born++, easing: ease(), fill: 'backwards' });
+        anim(el, B_LOOK() ? [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 90 + 35 * born++, easing: ease(), fill: 'backwards' });
       }
     });
     Object.keys(s.clones).forEach(function (k) {
@@ -103,7 +104,7 @@ JS = r"""
       c.classList.add('m-ghost'); c.removeAttribute('data-key');
       c.style.left = r.x + 'px'; c.style.top = r.y + 'px'; c.style.width = r.w + 'px'; c.style.height = r.h + 'px';
       document.body.appendChild(c);
-      var a = anim(c, [{ opacity: 1 }, { opacity: 0, transform: 'scale(.98)' }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+      var a = anim(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 80, easing: 'ease-out', fill: 'forwards' });
       if (a) a.onfinish = function () { c.remove(); }; else c.remove();
     });
     // 2. the selected chip's highlight slides from the old choice to the new one
@@ -115,11 +116,10 @@ JS = r"""
       document.body.appendChild(g);
       var a = anim(g, [
         { transform: 'translate(0,0)', width: o.r.w + 'px', height: o.r.h + 'px', opacity: 1 },
-        { transform: 'translate(' + (n.x - o.r.x) + 'px,' + (n.y - o.r.y) + 'px)', width: n.w + 'px', height: n.h + 'px', opacity: 1, offset: .8 },
+        { transform: 'translate(' + (n.x - o.r.x) + 'px,' + (n.y - o.r.y) + 'px)', width: n.w + 'px', height: n.h + 'px', opacity: 1, offset: .65 },
         { transform: 'translate(' + (n.x - o.r.x) + 'px,' + (n.y - o.r.y) + 'px)', width: n.w + 'px', height: n.h + 'px', opacity: 0 }
       ], { duration: 300, easing: ease() });
       if (a) a.onfinish = function () { g.remove(); }; else g.remove();
-      anim(el, [{ opacity: .4 }, { opacity: .4, offset: .6 }, { opacity: 1 }], { duration: 300 });
     });
     // 3. the count label rolls to its new value
     root.querySelectorAll('[data-m="count"]').forEach(function (el, i) {
@@ -140,8 +140,10 @@ JS = r"""
       }
     });
     // photos: a soft color while loading, then a fade
+    var heroSec = root.querySelector('section');
     root.querySelectorAll('img').forEach(function (im) {
       if (im.complete && im.naturalWidth) return;
+      if (heroSec && heroSec.contains(im)) { var hc = COLORS[im.getAttribute('src')]; if (hc) im.style.backgroundColor = hc; return; }
       var c = COLORS[im.getAttribute('src')]; if (c && !im.style.backgroundColor) im.style.backgroundColor = c;
       im.classList.add('m-img');
       im.addEventListener('load', function () { im.classList.add('m-in'); }, { once: true });
@@ -638,6 +640,73 @@ JS3 = r"""
 FONT_PRELOAD = {'a': ['https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2', 'https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2', 'https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8-qxTOlOV.woff2'], 'b': ['https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2', 'https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DQ.woff2']}
 
 
+CSS4 = """
+/* ---------- review sprint: finishing touches */
+html.m-on{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){html.m-on{scroll-behavior:smooth}}
+/* the menu icon becomes a close mark */
+html.m-on .rv-menu span{transition:transform .26s cubic-bezier(.2,.7,.2,1),opacity .18s}
+html.m-on.look-a .rv-menu[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+html.m-on.look-a .rv-menu[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+html.m-on.look-b .rv-menu[aria-expanded=true] span:nth-child(1){transform:translateY(3px) rotate(45deg)}
+html.m-on.look-b .rv-menu[aria-expanded=true] span:nth-child(2){transform:translateY(-3px) rotate(-45deg);opacity:1}
+/* cards answer the pointer (desktop only) */
+@media (hover:hover) and (pointer:fine){
+html.m-on #dc-root [data-key^="t-"],html.m-on #dc-root [data-key^="cls-"],html.m-on #dc-root a[href*="youtu"]{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s}
+html.m-on.look-a #dc-root [data-key^="t-"]:hover,html.m-on.look-a #dc-root a[href*="youtu"]:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #141414}
+html.m-on.look-b #dc-root [data-key^="t-"]:hover,html.m-on.look-b #dc-root [data-key^="cls-"]:hover,html.m-on.look-b #dc-root a[href*="youtu"]:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(27,21,48,.14)}
+html.m-on #dc-root img[data-key^="p-"]{transition:outline-color .2s,outline-offset .2s;outline:3px solid transparent;outline-offset:0}
+html.m-on.look-a #dc-root img[data-key^="p-"]:hover{outline-color:#DA2A2F;outline-offset:3px}
+html.m-on.look-b #dc-root img[data-key^="p-"]:hover{outline-color:#1B1530;outline-offset:3px}
+}
+/* the header settles once you scroll (no size change) */
+html.m-on #dc-root header{transition:box-shadow .25s}
+html.m-on.look-a.m-scrolled #dc-root header{box-shadow:0 3px 0 #DA2A2F}
+html.m-on.look-b.m-scrolled #dc-root header{box-shadow:0 8px 24px rgba(27,21,48,.10)}
+/* fields ease into focus */
+html.m-on #dc-root input{transition:border-color .2s,box-shadow .2s}
+html.m-on.look-a #dc-root input:focus{box-shadow:4px 4px 0 #DA2A2F;outline:none}
+html.m-on.look-b #dc-root input:focus{box-shadow:0 0 0 4px rgba(79,195,201,.35);outline:none}
+/* the age picker says "here" after the hero button brings you down */
+@keyframes m-here-a{0%,100%{box-shadow:0 0 0 0 rgba(218,42,47,0)}30%{box-shadow:0 0 0 6px rgba(218,42,47,.55)}}
+@keyframes m-here-b{0%,100%{box-shadow:0 0 0 0 rgba(79,195,201,0)}30%{box-shadow:0 0 0 8px rgba(79,195,201,.45)}}
+html.look-a .m-here{animation:m-here-a 1.1s ease-out 2}
+html.look-b .m-here{animation:m-here-b 1.1s ease-out 2;border-radius:28px}
+.m-cal{align-self:flex-start;width:auto!important;max-width:100%}
+@media (prefers-reduced-motion:reduce){.m-here{animation:none}html.m-on .rv-menu span{transition:none}}
+"""
+
+JS4 = r"""
+(function () {
+  var D = document.documentElement, root = document.getElementById('dc-root'), RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  addEventListener('scroll', function () { D.classList.toggle('m-scrolled', scrollY > 8); }, { passive: true });
+  function here() {
+    var g = root.querySelector('[aria-label="Choose an age"]'); if (!g) return;
+    if (D.classList.contains('look-b')) {   // Look B: the pills do a quick wave
+      if (!RM.matches) Array.from(g.querySelectorAll('button')).forEach(function (b, i) {
+        try { b.animate([{ transform: 'none' }, { transform: 'translateY(-6px) scale(1.06)' }, { transform: 'none' }], { duration: 420, delay: 60 * i, easing: 'cubic-bezier(.34,1.56,.5,1)' }); } catch (x) {}
+      });
+    } else {
+      g.classList.remove('m-here'); void g.offsetWidth; g.classList.add('m-here');
+      setTimeout(function () { g.classList.remove('m-here'); }, 2400);
+    }
+    var first = g.querySelector('[aria-pressed="true"]') || g.querySelector('button'); if (first) first.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#finder"]'); if (!a) return;
+    var t = document.getElementById('finder'); if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    t.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#finder'); } catch (x) {}
+    var done = false, fin = function () { if (done) return; done = true; here(); };
+    if ('onscrollend' in window) addEventListener('scrollend', fin, { once: true });
+    setTimeout(fin, 900);
+  }, true);
+  if (location.hash === '#finder') document.addEventListener('dc:after', function f() { document.removeEventListener('dc:after', f); setTimeout(here, 400); });
+})();
+"""
+
+
 def colors(body_html, img_root):
     """Average color of each photo the page uses, so it can show a soft color while it loads."""
     try:
@@ -659,12 +728,14 @@ def colors(body_html, img_root):
 
 def tags(look, body_html, img_root):
     c = colors(body_html, img_root)
-    return ('<style>' + CSS + CSS2 + CSS3 + '</style>'
+    return ('<style>' + CSS + CSS2 + CSS3 + CSS4 + '</style>'
             + '<script>document.documentElement.classList.add("look-' + look + '");window.__imgc=' + json.dumps(c, separators=(',', ':')) + ';</script>'
-            + '<script>' + JS + '</script><script>' + JS2 + '</script><script>' + JS3.replace('__SCHEDULE__', json.dumps(SCHEDULE, ensure_ascii=False)).replace('__RECITAL__', RECITAL_START) + '</script>')
+            + '<script>' + JS + '</script><script>' + JS2 + '</script><script>' + JS3.replace('__SCHEDULE__', json.dumps(SCHEDULE, ensure_ascii=False)).replace('__RECITAL__', RECITAL_START) + '</script><script>' + JS4 + '</script>')
 
 
-def head(look):
-    """Preload tags for the <head>."""
-    return ('<style>#dc-root:empty{min-height:250vh}</style>'
+def head(look, body=''):
+    """Preload tags for the <head>: hero fonts and the first screen's photos."""
+    m = re.search(r'<section[^>]*>(.*?)</section>', body, re.S)
+    hero = re.findall(r'src="(img/[^"{}]+)"', m.group(1))[:2] if m else []
+    return (''.join('<link rel="preload" as="image" href="%s" fetchpriority="high">' % h for h in hero) + '<style>#dc-root:empty{min-height:250vh}</style>'
             + ''.join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%s">' % u for u in FONT_PRELOAD.get(look, [])))

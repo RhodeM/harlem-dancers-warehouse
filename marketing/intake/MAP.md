@@ -26,5 +26,5 @@
 | give_platform, give_link, gift_25/50/100/250, sponsors, volunteer | "[Zeffy or Givebutter]", "[What it funds…]", "[Sponsor levels…]", "[Recital-day and Saturday help…]" | Give |
 | board, ein, reports, report_files, story_fix | "[Names to add]", "[Links to add]", "[To add]" (EIN), timeline fixes | Our story |
 | quotes.N, quotes_ok | "[Parent quote…]", "[FIRST NAME]", "[AGE]". **Use only if quotes_ok = Yes.** | Home |
-| contact_ok, dec_line | footer contact block; "Enrollment open through December" on video/flyers | All, marketing |
+| contact_ok, email_pick, dec_line | footer contact block (phone/address; which email parents use; our footer currently shows the Gmail address); "Enrollment open through December" on video/flyers | All, marketing |
 | files, photos_ok, links, notes | source material. **Use child photos only if photos_ok = Yes** (and the AGENTS.md privacy rule) | n/a |

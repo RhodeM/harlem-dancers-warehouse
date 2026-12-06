@@ -32,7 +32,21 @@
 </header>
 <main class="band">
   <div class="wrap">
+    <div class="dstart">
+      <div class="dquick">
+        <p><b>Fastest start:</b> have a registration packet, handbook or flyer? Upload it here, and we’ll pull out everything it answers.</p>
+        <div id="quickup"></div>
+      </div>
+      <div class="dview" role="group" aria-label="Which questions to show">
+        <button type="button" class="chip" id="v-all" aria-pressed="true">All questions</button>
+        <button type="button" class="chip" id="v-ess" aria-pressed="false">Launch essentials only</button>
+      </div>
+    </div>
     <div class="dprog" aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
+    <div class="dask" id="dask" hidden>
+      <div><b id="askcount"></b> To ask Ms. Faye or the team: <span id="asklist"></span></div>
+      <button type="button" class="ghost" id="askcopy">Copy the list</button>
+    </div>
     <form id="details" novalidate></form>
   </div>
 </main>
@@ -71,11 +85,44 @@
   function textField(f, long) {
     var id = 'f-' + f.id;
     var inp = el(long ? 'textarea' : 'input', { id: id, class: 't', placeholder: f.ph || '' });
-    if (!long) inp.type = 'text';
+    if (!long) inp.type = f.kind === 'email' ? 'email' : f.kind === 'url' ? 'url' : 'text';
+    if (f.kind === 'money') { inp.setAttribute('inputmode', 'text'); }
     if (f.auto) inp.setAttribute('autocomplete', f.auto);
     inp.value = V(f.id) || '';
-    inp.addEventListener('input', function () { set(f.id, inp.value); });
-    return wrap(f, inp, id);
+    inp.addEventListener('input', function () { set(f.id, inp.value); paintAsk(f.id); });
+    var box = inp;
+    if (f.kind === 'money') {
+      // a $ in front, plus one-tap units, so "50" becomes "$50 a month"
+      var units = el('div', { class: 'chips units' });
+      ['a month', 'a semester', 'a year', 'per class'].forEach(function (u) {
+        var b = el('button', { type: 'button', class: 'chip small', text: u });
+        b.addEventListener('click', function () {
+          var v = inp.value.replace(/\s*(a month|a semester|a year|per class)\s*$/i, '').trim();
+          if (v && !/^\$/.test(v) && /^\d/.test(v)) v = '$' + v;
+          inp.value = (v ? v + ' ' : '') + u; set(f.id, inp.value); inp.focus();
+        });
+        units.appendChild(b);
+      });
+      inp.addEventListener('blur', function () { if (/^\d/.test(inp.value)) { inp.value = '$' + inp.value; set(f.id, inp.value); } });
+      box = el('div', { class: 'money' }, [inp, units]);
+    }
+    if (f.suggest) {
+      var sg = el('div', { class: 'chips sugg' }, [el('span', { class: 'sl2', text: f.append ? 'Tap any that apply:' : 'Tap to use:' })]);
+      f.suggest.forEach(function (t) {
+        var b = el('button', { type: 'button', class: 'chip small sug', text: t.length > 48 ? t.replace(/^https?:\/\/(www\.)?/, '').slice(0, 44) + '…' : t, title: t });
+        b.addEventListener('click', function () {
+          if (f.append) {
+            var parts = inp.value.split(/,\s*/).filter(Boolean);
+            var i = parts.indexOf(t); if (i > -1) parts.splice(i, 1); else parts.push(t);
+            inp.value = parts.join(', ');
+          } else inp.value = t;
+          set(f.id, inp.value); paintAsk(f.id);
+        });
+        sg.appendChild(b);
+      });
+      box = el('div', {}, [box, sg]);
+    }
+    return wrap(f, box, id);
   }
   function choiceField(f, multi) {
     var v = V(f.id) || (multi ? { picks: [] } : {});
@@ -95,7 +142,7 @@
       extra.hidden = !a; extra.placeholder = a; extra.setAttribute('aria-label', a || 'Details');
     }
     f.opts.forEach(function (o) {
-      var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', text: lab(o) });
+      var b = el('button', { type: 'button', class: 'chip' + (f.suggestPick === lab(o) ? ' suggested' : ''), 'aria-pressed': 'false', text: lab(o) });
       b.addEventListener('click', function () {
         var L = lab(o);
         if (multi) {
@@ -103,7 +150,7 @@
           if (i > -1) v.picks.splice(i, 1); else v.picks.push(L);
           if (/^(None|Not right now)/.test(L) && i < 0) v.picks = [L]; else v.picks = v.picks.filter(function (p) { return p === L || !/^(None|Not right now)/.test(p); });
         } else v.pick = v.pick === L ? '' : L;
-        set(f.id, v); paint();
+        set(f.id, v); paint(); paintAsk(f.id);
         if (!extra.hidden) extra.focus();
       });
       box.appendChild(b);
@@ -120,8 +167,9 @@
     c.addEventListener('change', function () { set(f.id, c.checked); });
     return el('div', { class: 'dq dcheck' }, [c, el('label', { for: id, text: f.label }), f.hint ? el('p', { class: 'dh', text: f.hint }) : null]);
   }
+  var painters = {}, upN = 0;
   function filePicker(key, accept, onchange) {
-    var id = 'up-' + key.replace(/\W/g, '-');
+    var id = 'up-' + key.replace(/\W/g, '-') + (upN++ ? '-' + upN : '');
     var inp = el('input', { type: 'file', id: id, multiple: '', class: 'vh' });
     if (accept) inp.setAttribute('accept', accept);
     var btn = el('label', { for: id, class: 'ghost upbtn', text: 'Choose files' });
@@ -131,13 +179,14 @@
       (files[key] || []).forEach(function (fl, i) {
         var big = fl.size > IN.MAX;
         var rm = el('button', { type: 'button', class: 'rm', 'aria-label': 'Remove ' + fl.name, text: '×' });
-        rm.addEventListener('click', function () { files[key].splice(i, 1); paint(); onchange && onchange(); progress(); });
+        rm.addEventListener('click', function () { files[key].splice(i, 1); painters[key].forEach(function (p) { p(); }); onchange && onchange(); progress(); });
         list.appendChild(el('li', { class: big ? 'big' : '' }, [el('span', { text: fl.name + ' · ' + mb(fl.size) + (big ? ' · too big, paste a link instead' : '') }), rm]));
       });
     }
+    (painters[key] = painters[key] || []).push(paint);
     inp.addEventListener('change', function () {
       files[key] = (files[key] || []).concat(Array.from(inp.files || [])); inp.value = '';
-      paint(); onchange && onchange(); progress();
+      painters[key].forEach(function (p) { p(); }); onchange && onchange(); progress();
     });
     return el('div', { class: 'fpick' }, [inp, btn, list]);
   }
@@ -188,10 +237,40 @@
     paint();
     return wrap(f, holder);
   }
+  var NO_ASK = { from: 1, role: 1, contact: 1 };
   function wrap(f, control, forId) {
     var head = forId ? el('label', { for: forId, class: 'dl-lab', text: f.label }) : el('p', { class: 'dl-lab', text: f.label });
     if (f.required) head.appendChild(el('span', { class: 'req', text: ' (needed to send)' }));
-    return el('div', { class: 'dq' }, [head, f.hint ? el('p', { class: 'dh', text: f.hint }) : null, control]);
+    var tags = el('div', { class: 'qtags' });
+    if (f.essential) tags.appendChild(el('span', { class: 'ess', text: 'Needed for launch' }));
+    tags.appendChild(el('span', { class: 'sentmark', id: 'sent-' + f.id, hidden: '', text: '✓ Sent' }));
+    var know = f.know ? el('p', { class: 'know' }, [el('b', { text: 'What we already know: ' }), document.createTextNode(f.know)]) : null;
+    var why = f.why ? el('p', { class: 'dh why', text: 'Why we ask: ' + f.why }) : null;
+    var ask = null;
+    if (!NO_ASK[f.id] && f.type !== 'check' && f.type !== 'files') {
+      ask = el('button', { type: 'button', class: 'notsure', id: 'ask-' + f.id, 'aria-pressed': 'false', text: 'Not sure, I’ll ask' });
+      ask.addEventListener('click', function () {
+        st.ask = st.ask || {}; st.ask[f.id] = !st.ask[f.id]; save(); paintAsk(f.id);
+      });
+    }
+    var d = el('div', { class: 'dq' + (f.essential ? ' is-ess' : ''), 'data-f': f.id }, [tags.childNodes.length ? tags : null, head, f.hint ? el('p', { class: 'dh', text: f.hint }) : null, know, why, control, ask]);
+    return d;
+  }
+  function paintAsk(id) {
+    var b = document.getElementById('ask-' + id); if (!b) return;
+    var on = !!(st.ask && st.ask[id]);
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '✓ On the list to ask' : 'Not sure, I’ll ask';
+    askPanel();
+  }
+  function askPanel() {
+    var items = [];
+    S.forEach(function (s) { s.fields.forEach(function (f) { if (st.ask && st.ask[f.id] && !hasF(f)) items.push(f.label); }); });
+    var p = document.getElementById('dask'); if (!p) return;
+    p.hidden = !items.length;
+    document.getElementById('askcount').textContent = items.length + (items.length === 1 ? ' question' : ' questions');
+    document.getElementById('asklist').textContent = items.slice(0, 3).join(' · ') + (items.length > 3 ? ' · and ' + (items.length - 3) + ' more' : '');
+    p._items = items;
   }
   var R = { text: function (f) { return textField(f, false); }, long: function (f) { return textField(f, true); },
     choice: function (f) { return choiceField(f, false); }, multi: function (f) { return choiceField(f, true); },
@@ -199,7 +278,7 @@
 
   // ---------- sections ----------
   S.forEach(function (s, i) {
-    var sum = el('summary', {}, [el('span', { class: 'n', text: String(i + 1) }), el('span', { class: 'ttl', text: s.title }), el('span', { class: 'cnt', id: 'cnt-' + s.id })]);
+    var sum = el('summary', {}, [el('span', { class: 'n', text: String(i + 1) }), el('span', { class: 'ttl' }, [document.createTextNode(s.title), s.mins ? el('small', { text: 'about ' + s.mins + ' min' }) : null]), el('span', { class: 'cnt', id: 'cnt-' + s.id })]);
     var body = el('div', { class: 'dbody' });
     if (s.intro) body.appendChild(el('p', { class: 'dintro', text: s.intro }));
     if (s.on) {
@@ -213,12 +292,22 @@
       body.appendChild(see);
     }
     s.fields.forEach(function (f) { body.appendChild(R[f.type](f)); });
+    if (i < S.length - 1) {
+      var nx = el('button', { type: 'button', class: 'ghost nextsec', text: 'Next: ' + S[i + 1].title + ' →' });
+      nx.addEventListener('click', function () {
+        d.open = false; var n = document.getElementById('s-' + S[i + 1].id); n.open = true;
+        n.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var first = n.querySelector('input,textarea,button.chip'); if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
+      });
+      body.appendChild(el('div', { class: 'secfoot' }, [nx]));
+    }
     var d = el('details', { class: 'dsec', id: 's-' + s.id }, [sum, body]);
     if (i < 2) d.open = true;
     form.appendChild(d);
   });
 
   // ---------- answers ----------
+  function hasF(f) { return has(f); }
   function has(f) {
     var v = V(f.id);
     if (f.type === 'files') return (files[f.id] || []).length > 0;
@@ -238,6 +327,16 @@
       var c = document.getElementById('cnt-' + s.id); if (c) c.textContent = n ? n + ' of ' + t + ' answered' : t + (t === 1 ? ' question' : ' questions');
       if (c) c.classList.toggle('some', n > 0);
     });
+    var fresh = 0, sent = st.sentVals || {};
+    S.forEach(function (s) { s.fields.forEach(function (f) {
+      var m = document.getElementById('sent-' + f.id); var cur = JSON.stringify(V(f.id) == null ? null : V(f.id));
+      var isSent = has(f) && f.type !== 'files' && sent[f.id] === cur;
+      if (m) m.hidden = !isSent;
+      if (has(f) && !isSent && f.id !== 'from' && f.id !== 'role' && f.id !== 'contact') fresh++;
+    }); });
+    Object.keys(files).forEach(function (k) { fresh += (files[k] || []).length; });
+    var sb = document.getElementById('sendbtn');
+    if (sb && !sb.disabled) sb.textContent = fresh ? 'Send ' + fresh + ' new answer' + (fresh === 1 ? '' : 's') : 'Send what I have';
     document.getElementById('pbar').style.width = (tot ? Math.round(100 * done / tot) : 0) + '%';
     document.getElementById('ptext').textContent = done + ' of ' + tot + ' answered' + (st.sentAt ? ' · last sent ' + new Date(st.sentAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
   }
@@ -254,6 +353,9 @@
         else if (f.type === 'quotes') (v || []).forEach(function (r, i) { if ((r.quote || '').trim()) push(f.id + '.' + (i + 1), 'Parent quote ' + (i + 1), '“' + r.quote.trim() + '” — ' + [r.name, r.age].filter(Boolean).join(', ')); });
       });
     });
+    S.forEach(function (s) { s.fields.forEach(function (f) {
+      if (st.ask && st.ask[f.id] && !has(f)) out.push({ section: s.title, id: f.id, label: f.label, value: 'Not sure yet (will ask)' });
+    }); });
     Object.keys(sub).forEach(function (k) { out.push({ section: 'Files', id: k, label: 'Uploaded files', value: sub[k].join(', ') }); });
     return out;
   }
@@ -281,14 +383,40 @@
       return IN.sendAnswers({ submission: sub, from: from, contact: V('contact') || '', answers: r, files: Object.keys(sentNames) });
     }
     next().then(function () {
-      st.sentAt = Date.now(); save(); files = {};
+      st.sentAt = Date.now(); st.sentVals = {}; S.forEach(function (s) { s.fields.forEach(function (f) { st.sentVals[f.id] = JSON.stringify(V(f.id) == null ? null : V(f.id)); }); });
+      save(); files = {};
       document.querySelectorAll('.flist').forEach(function (l) { l.textContent = ''; });
       progress();
       status.textContent = 'Sent. Thank you! Rhoden has your answers' + (queue.length ? ' and ' + queue.length + ' file' + (queue.length > 1 ? 's' : '') : '') + '. Add more anytime and send again.';
     }).catch(function (e) {
       status.textContent = (/nothing to send/.test(e.message) ? 'Answer at least one question first.' : 'That didn’t go through (' + e.message + '). Your answers are still saved here. Please try again in a minute.');
-    }).then(function () { btn.disabled = false; });
+    }).then(function () { btn.disabled = false; progress(); });
   });
+  // launch essentials only
+  function view(ess) {
+    document.getElementById('v-all').setAttribute('aria-pressed', String(!ess));
+    document.getElementById('v-ess').setAttribute('aria-pressed', String(ess));
+    document.body.classList.toggle('only-ess', ess);
+    S.forEach(function (s) {
+      var d = document.getElementById('s-' + s.id), n = s.fields.filter(function (f) { return f.essential; }).length;
+      d.hidden = ess && !n && s.id !== 'you';
+      if (ess && (n || s.id === 'you')) d.open = true;
+    });
+    st.ess = ess; save();
+  }
+  document.getElementById('v-all').addEventListener('click', function () { view(false); });
+  document.getElementById('v-ess').addEventListener('click', function () { view(true); });
+  var essN = 0; S.forEach(function (s) { s.fields.forEach(function (f) { if (f.essential) essN++; }); });
+  document.getElementById('v-ess').textContent = 'Launch essentials only (' + essN + ')';
+  if (st.ess) view(true);
+  // the general upload, offered first
+  document.getElementById('quickup').appendChild(filePicker('files', null));
+  document.getElementById('askcopy').addEventListener('click', function () {
+    var p = document.getElementById('dask'), t = 'Questions for the website:\n' + (p._items || []).map(function (x) { return '• ' + x; }).join('\n');
+    var done = function () { document.getElementById('askcopy').textContent = 'Copied'; setTimeout(function () { document.getElementById('askcopy').textContent = 'Copy the list'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); else { var ta = el('textarea', {}); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  });
+  S.forEach(function (s) { s.fields.forEach(function (f) { paintAsk(f.id); }); });
   progress();
 })();
 </script>

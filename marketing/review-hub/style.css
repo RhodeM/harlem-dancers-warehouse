@@ -211,3 +211,31 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:13px}
 .detailscard h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
 .detailscard p{margin:0;color:var(--soft);max-width:60ch}
 .detailscard .dl{margin-top:0}
+/* details form: easier answering */
+.dstart{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-start;justify-content:space-between;margin:0 0 18px}
+.dquick{flex:1 1 420px;background:var(--card);border:2px dashed #c9bda8;border-radius:16px;padding:14px 16px;font-size:15px;display:flex;flex-direction:column;gap:10px}
+.dview{display:flex;flex-wrap:wrap;gap:8px}
+.only-ess .dq:not(.is-ess){display:none}
+.only-ess .dsec[id="s-you"] .dq{display:flex}
+.qtags{display:flex;gap:8px;align-items:center;min-height:0}
+.qtags:empty{display:none}
+.ess{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--red);background:#fbe3e3;border-radius:99px;padding:2px 9px}
+.sentmark{font-size:12px;font-weight:800;color:var(--green);background:#dcefdf;border-radius:99px;padding:2px 9px}
+.know{margin:0;font-size:14px;background:#fff6d6;border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px}
+.why{font-style:italic}
+.chip.small{min-height:36px;padding:5px 12px;font-size:14px}
+.chip.suggested{border-color:var(--gold);border-width:2px}
+.chip.suggested::after{content:" · suggested";font-weight:600;font-size:12px;color:var(--soft)}
+.chip.suggested[aria-pressed=true]::after{color:#d8cfc2}
+.sugg{margin-top:8px;align-items:center}
+.sugg .sl2{font-size:13px;color:var(--soft);font-weight:600}
+.money .units{margin-top:8px}
+.notsure{align-self:flex-start;background:none;border:0;padding:6px 0;font:600 14px Montserrat,Arial,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
+.notsure[aria-pressed=true]{color:#8a5a00;text-decoration:none}
+.dask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff6d6;border:1px solid #f0d77a;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.dask .ghost{margin-top:0;min-height:38px}
+.ttl small{display:block;font:600 12px Montserrat,Arial,sans-serif;color:var(--soft);margin-top:2px}
+.secfoot{padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.nextsec{margin-top:0;cursor:pointer;background:var(--card);font-family:Montserrat,Arial,sans-serif}
+.dask[hidden],.sentmark[hidden]{display:none}
+.dquick p{margin:0}

@@ -168,9 +168,15 @@
 <!-- 6 FACTS -->
 <section class="band sec" id="facts" data-title="Details we need">
   <div class="wrap">
-    <div class="shead"><span class="num">6</span><h2>Details we need from you</h2><span class="tag">Quick taps</span></div>
-    <p class="lede">The website can’t go live until these are filled in, and the first three appear on the videos and posts too. Most are a single tap. Skip anything you’re not ready to answer.</p>
-    <div class="fb" data-fb="facts"></div>
+    <div class="shead"><span class="num">6</span><h2>Details for the website</h2><span class="tag">Form + uploads</span></div>
+    <p class="lede">The website can’t go live until the notes in [brackets] are filled in: tuition, Saturdays, the recital, giving and more. The form walks through every one, page by page. Fill in what you know, skip the rest, and send anytime. If a flyer, handbook or registration form already has the answers, just upload it.</p>
+    <div class="detailscard">
+      <div>
+        <h3>Website details form</h3>
+        <p>About 75 short questions in 11 sections, with file uploads. Answers save on your device as you go, and you can send more later.</p>
+      </div>
+      <div class="btns"><a class="dl" href="/details/">Open the form →</a></div>
+    </div>
   </div>
 </section>
 
@@ -192,7 +198,8 @@ window.HDW = {
   sendLabel: 'Send this part to Rhoden',
   waHint: 'WhatsApp is opening. Choose Rhoden and press send.',
   emailHint: 'Your email app is opening. Add Rhoden’s email address and press send.',
-  order: ['website', 'promo', 'faye', 'images', 'posts', 'facts'], general: 'general',
+  order: ['website', 'promo', 'faye', 'images', 'posts'], general: 'general',
+  navExtra: [{anchor: 'facts', short: 'Details', doneKey: 'hdw-details-v1'}],
   forms: {
     website: {title: '1. Your new website', short: 'Website', qs: [
       {id: 'pick', type: 'single', short: 'Feels more like the Warehouse', label: 'Which look feels more like the Warehouse?', opts: ['Look A · The Warehouse', 'Look B · Every Saturday', 'A mix of both', 'Not sure yet']},
@@ -221,23 +228,11 @@ window.HDW = {
       {id: 'change', type: 'multi', short: 'Would change', label: 'What would you change?', hint: 'Pick any', opts: ['Nothing', 'The words', 'The photos', 'The order of the slides'], other: true},
       {id: 'donate', type: 'single', short: 'Donation link', label: 'Do you have a link where people can donate online?', opts: [{label: 'Yes, here it is', ask: 'Paste the donation link'}, 'Not yet', 'I’ll send it later']}
     ]},
-    facts: {title: '6. Details we need', short: 'Details', heading: 'Quick taps', qs: [
-      {id: 'classes', type: 'single', short: 'Classes and ages', label: 'Is this right? Every Saturday, ages 2½ to teens: ballet, tap, hip-hop, African dance and creative dance.', opts: ['All correct', {label: 'Something’s wrong', ask: 'What should it say?'}]},
-      {id: 'contact', type: 'single', short: 'Contact details', label: 'Is this right? 929-358-5330 · 6 Edgecombe Ave, New York, NY 10030 · www.theharlemdancerswarehouse.org', opts: ['All correct', {label: 'Something’s wrong', ask: 'What should it say?'}]},
-      {id: 'dec', type: 'single', short: 'December enrollment line', label: '“Enrollment open through December” is on the promo video and Style 2 images. In January it will be out of date.', opts: ['Keep it for now', {label: 'Use a different date', ask: 'What date?'}, 'Take it off']},
-      {id: 'price', type: 'single', short: 'Prices on the website', label: 'Should the website show tuition and fees?', opts: [{label: 'Yes, show them', ask: 'Tuition, registration fee, any sibling discount'}, 'Yes, I’ll send them', 'No, have parents call']},
-      {id: 'aid', type: 'multi', short: 'Financial help', label: 'Is there any financial help for families?', hint: 'Pick any', opts: ['Scholarships', 'Sliding scale', 'Sibling discount', 'None right now'], other: true},
-      {id: 'trial', type: 'single', short: 'Trial class', label: 'Can a child try a class before signing up?', opts: ['Yes, free', 'Yes, for a fee', 'No']},
-      {id: 'dropoff', type: 'single', short: 'During class, parents', label: 'During class, do parents…', opts: ['Drop off and come back', 'Stay and wait', 'Stay with the youngest only'], other: true},
-      {id: 'photos', type: 'single', short: 'Photo permission form', label: 'Do families sign a photo permission form when they register? This decides whether we can show class photos on the website and in ads.', opts: ['Yes, every family', 'Some families', 'No', 'Not sure']},
-      {id: 'recital', type: 'single', short: '2027 recital', label: 'Is the June 2027 recital date set?', opts: [{label: 'Yes', ask: 'Date and place'}, 'Not yet']},
-      {id: 'lift', type: 'single', short: 'Elevator to the 4th floor', label: 'Is there an elevator to the 4th floor on Saturdays? Families with strollers or wheelchairs will ask.', opts: ['Yes', 'No', 'Not sure']},
-      {id: 'tweetie', type: 'single', short: 'Tweetie Boogie', label: 'Tweetie Boogie doesn’t have a photo or bio on the website yet.', opts: ['I’ll send them', 'Leave Tweetie off for now']}
-    ]},
     general: {title: 'Anything else', short: 'Anything else', anchor: 'all', heading: 'Your other thoughts', hint: 'Anything we haven’t asked about.', notesLabel: 'Your notes', notesPh: 'Write anything here…', sendLabel: 'Send all your answers at once', qs: []}
   }
 };
 </script>
+<script src="/intake.js"></script>
 <script src="/feedback.js"></script>
 </body>
 </html>

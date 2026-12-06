@@ -151,6 +151,9 @@
     who.appendChild(wi);
     send.appendChild(who);
     var row = el('div', {class: 'row'});
+    var IN = window.HDW_INTAKE;
+    var dn = IN ? el('button', {class: 'btn go', type: 'button', text: sec === GEN ? 'Send everything' : 'Send'}) : null;
+    if (dn) row.appendChild(dn);
     var wa = el('button', {class: 'btn wa', type: 'button', text: 'Send on WhatsApp'});
     var em = el('button', {class: 'btn em', type: 'button', text: 'Send by email'});
     var cp = el('button', {class: 'btn cp', type: 'button', text: 'Copy'});
@@ -181,6 +184,17 @@
       var m = txt(); if (!m) return;
       location.href = 'mailto:?subject=' + encodeURIComponent((C.subject || 'Feedback') + (getName() ? ' from ' + getName() : '') + ': ' + (form.short || form.title)) + '&body=' + encodeURIComponent(m);
       status.textContent = C.emailHint || 'Your email app is opening. Add who it’s for and press send.';
+    });
+    if (dn) dn.addEventListener('click', function () {
+      var m = txt(); if (!m) return;
+      if (!IN.ready) { status.textContent = 'Direct sending isn’t switched on yet. Use WhatsApp or email for now.'; return; }
+      var secs = sec === GEN ? ORDER.concat([GEN]) : [sec], ans = [];
+      secs.forEach(function (s2) { ans = ans.concat(items(s2)); });
+      dn.disabled = true; status.textContent = 'Sending…';
+      IN.sendAnswers({submission: IN.newId(), from: getName(), contact: '', answers: ans})
+        .then(function () { status.textContent = 'Sent. Thank you! Rhoden has it. You can change answers and send again anytime.'; })
+        .catch(function () { status.textContent = 'That didn’t go through. Try again in a minute, or use WhatsApp or email.'; })
+        .then(function () { dn.disabled = false; });
     });
     cp.addEventListener('click', function () {
       var m = txt(); if (!m) return;
@@ -234,6 +248,21 @@
     if (st.notes && st.notes.trim()) out.push('• Notes: ' + st.notes.trim());
     return out;
   }
+  function items(sec) {
+    var form = FORMS[sec], st = state[sec] || {}, out = [], where = (C.header || 'Feedback') + ' · ' + form.title;
+    form.qs.forEach(function (q) {
+      var v = st[q.id]; if (!v) return;
+      var parts = (v.picks || []).map(function (p) {
+        var ex = v.extra && v.extra[p] && v.extra[p].trim();
+        var base = p.replace(/…$/, '');
+        return ex ? base + ' (' + ex + ')' : base;
+      });
+      if ((q.type === 'photo' || q.type === 'text') && v.text && v.text.trim()) parts.unshift(v.text.trim());
+      if (parts.length) out.push({section: where, id: sec + '.' + q.id, label: q.short || q.label, value: parts.join(', ')});
+    });
+    if (st.notes && st.notes.trim()) out.push({section: where, id: sec + '.notes', label: 'Notes', value: st.notes.trim()});
+    return out;
+  }
   function message(sec) {
     var head = (C.header || 'Feedback') + (getName() ? '\nFrom: ' + getName() : '');
     if (sec !== GEN) {
@@ -250,8 +279,17 @@
   // ---------- progress nav (hub only) ----------
   var prog = document.getElementById('prog');
   if (prog) {
-    ORDER.concat(GEN ? [GEN] : []).forEach(function (s, i) {
-      var isGen = s === GEN;
+    var navN = 0;
+    ORDER.concat(C.navExtra || [], GEN ? [GEN] : []).forEach(function (s) {
+      if (typeof s === 'object') {
+        // a section with its own page (the details form): numbered, marked done once something was sent from it
+        var ax = el('a', {href: '#' + s.anchor});
+        var nx = el('span', {class: 'n'}); nx.appendChild(el('span', {text: String(++navN)}));
+        ax.appendChild(nx); ax.appendChild(document.createTextNode(s.short));
+        try { if ((JSON.parse(localStorage.getItem(s.doneKey)) || {}).sentAt) ax.classList.add('done'); } catch (e) {}
+        prog.appendChild(ax); return;
+      }
+      var isGen = s === GEN, i = isGen ? 0 : navN++;
       var a = el('a', {href: '#' + (FORMS[s].anchor || s), 'data-s': s});
       var n = el('span', {class: 'n'}); n.appendChild(el('span', {text: isGen ? '→' : String(i + 1)}));
       a.appendChild(n); a.appendChild(document.createTextNode(isGen ? 'Send all' : (FORMS[s].short || FORMS[s].title)));
@@ -260,7 +298,7 @@
   }
   function refresh() {
     if (prog) prog.querySelectorAll('a').forEach(function (a) {
-      var s = a.getAttribute('data-s'); if (s !== GEN) a.classList.toggle('done', answered(s));
+      var s = a.getAttribute('data-s'); if (s && s !== GEN) a.classList.toggle('done', answered(s));
     });
     var t = document.getElementById('tally');
     if (t) {

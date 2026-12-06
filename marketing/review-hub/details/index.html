@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details for the new website · The Harlem Dancer’s Warehouse</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Fill in the details only the school knows: tuition, Saturdays, the recital, giving and more. Upload files and we’ll pull the details out.">
+<meta property="og:title" content="Details for the new website · The Harlem Dancer’s Warehouse">
+<meta property="og:description" content="Fill in what you know, skip the rest, and send anytime. Upload files and we’ll pull the details out.">
+<meta property="og:image" content="https://hdw-promo.pages.dev/look-a.jpg">
+<meta property="og:url" content="https://hdw-promo.pages.dev/details/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="details-page">
+<nav class="topnav" aria-label="All content"><div class="wrap"><a class="home" href="/#facts">← All content</a><div class="sib"><a href="/website/">Website</a><a href="/details/" aria-current="page">Details form</a><a href="/promo/">Promo video</a><a href="/meet-ms-faye/">Meet Ms. Faye</a><a href="/images/">Images</a><a href="/story-posts/">Story posts</a></div></div></nav>
+<script>(function(){function f(){var c=document.querySelector(".topnav [aria-current]"),p=c&&c.parentElement;if(p&&p.scrollWidth>p.clientWidth){p.scrollLeft=c.offsetLeft-p.offsetLeft-p.clientWidth/2+c.offsetWidth/2;}}f();if(document.fonts)document.fonts.ready.then(f);window.addEventListener("load",f);})();</script>
+<header class="band hero">
+  <div class="wrap">
+    <div class="brand"><i></i>THE HARLEM DANCER’S WAREHOUSE</div>
+    <h1>Details for the new website</h1>
+    <p>Every note in [brackets] on the new website is something only the school can tell us. Fill in what you know, skip what you don’t, and press <b>Send</b> whenever you like. You can come back and send more later.</p>
+    <div class="how">
+      <div><b>Type or upload</b>If a flyer, handbook or registration form already has the answer, upload it and we’ll pull the details out.</div>
+      <div><b>Saved as you go</b>Your answers stay on this phone or computer until you send them, even if you close the page.</div>
+      <div><b>Sent to Rhoden</b>Answers and files go straight to a private folder Rhoden keeps for the school. Nothing is public.</div>
+    </div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <div class="dprog" aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
+    <form id="details" novalidate></form>
+  </div>
+</main>
+<div class="dsend" id="dsend">
+  <div class="wrap">
+    <span id="dstatus" role="status">Nothing sent yet.</span>
+    <button type="button" class="dl" id="sendbtn">Send what I have</button>
+  </div>
+</div>
+<footer><div class="wrap">Made as a gift for The Harlem Dancer’s Warehouse.</div></footer>
+<script src="/details/schema.js"></script>
+<script src="/intake.js"></script>
+<script>
+(function () {
+  var S = window.HDW_DETAILS, IN = window.HDW_INTAKE;
+  var KEY = 'hdw-details-v1', NAME_KEY = 'hdw-sender-name';
+  var REVIEW = 'https://hdw-review.pages.dev/';
+  var st = load(); var files = {}; // files[fieldKey] = [File]
+  var form = document.getElementById('details');
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { v: {} }; } catch (e) { return { v: {} }; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} progress(); }
+  function V(id) { return st.v[id]; }
+  function set(id, val) { st.v[id] = val; if (id === 'from') { try { localStorage.setItem(NAME_KEY, val); } catch (e) {} } save(); }
+  function el(tag, a, kids) {
+    var n = document.createElement(tag);
+    Object.keys(a || {}).forEach(function (k) { if (k === 'text') n.textContent = a[k]; else if (k === 'html') n.innerHTML = a[k]; else n.setAttribute(k, a[k]); });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+  function lab(o) { return typeof o === 'string' ? o : o.label; }
+  if (!V('from')) { try { var nm = localStorage.getItem(NAME_KEY); if (nm) st.v.from = nm; } catch (e) {} }
+
+  // ---------- field renderers ----------
+  function textField(f, long) {
+    var id = 'f-' + f.id;
+    var inp = el(long ? 'textarea' : 'input', { id: id, class: 't', placeholder: f.ph || '' });
+    if (!long) inp.type = 'text';
+    if (f.auto) inp.setAttribute('autocomplete', f.auto);
+    inp.value = V(f.id) || '';
+    inp.addEventListener('input', function () { set(f.id, inp.value); });
+    return wrap(f, inp, id);
+  }
+  function choiceField(f, multi) {
+    var v = V(f.id) || (multi ? { picks: [] } : {});
+    var box = el('div', { class: 'chips', role: 'group', 'aria-label': f.label });
+    var extra = el('textarea', { class: 't extra', rows: '2' });
+    function askFor() {
+      if (multi) return f.ask || '';
+      var o = (f.opts || []).filter(function (o) { return lab(o) === v.pick; })[0];
+      return (o && o.ask) || (v.pick && f.ask) || '';
+    }
+    function paint() {
+      box.querySelectorAll('.chip').forEach(function (c) {
+        var on = multi ? v.picks.indexOf(c.textContent) > -1 : v.pick === c.textContent;
+        c.setAttribute('aria-pressed', String(on));
+      });
+      var a = askFor();
+      extra.hidden = !a; extra.placeholder = a; extra.setAttribute('aria-label', a || 'Details');
+    }
+    f.opts.forEach(function (o) {
+      var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', text: lab(o) });
+      b.addEventListener('click', function () {
+        var L = lab(o);
+        if (multi) {
+          var i = v.picks.indexOf(L);
+          if (i > -1) v.picks.splice(i, 1); else v.picks.push(L);
+          if (/^(None|Not right now)/.test(L) && i < 0) v.picks = [L]; else v.picks = v.picks.filter(function (p) { return p === L || !/^(None|Not right now)/.test(p); });
+        } else v.pick = v.pick === L ? '' : L;
+        set(f.id, v); paint();
+        if (!extra.hidden) extra.focus();
+      });
+      box.appendChild(b);
+    });
+    extra.value = v.extra || '';
+    extra.addEventListener('input', function () { v.extra = extra.value; set(f.id, v); });
+    paint();
+    return wrap(f, el('div', {}, [box, extra]));
+  }
+  function checkField(f) {
+    var id = 'f-' + f.id;
+    var c = el('input', { type: 'checkbox', id: id });
+    c.checked = !!V(f.id);
+    c.addEventListener('change', function () { set(f.id, c.checked); });
+    return el('div', { class: 'dq dcheck' }, [c, el('label', { for: id, text: f.label }), f.hint ? el('p', { class: 'dh', text: f.hint }) : null]);
+  }
+  function filePicker(key, accept, onchange) {
+    var id = 'up-' + key.replace(/\W/g, '-');
+    var inp = el('input', { type: 'file', id: id, multiple: '', class: 'vh' });
+    if (accept) inp.setAttribute('accept', accept);
+    var btn = el('label', { for: id, class: 'ghost upbtn', text: 'Choose files' });
+    var list = el('ul', { class: 'flist' });
+    function paint() {
+      list.textContent = '';
+      (files[key] || []).forEach(function (fl, i) {
+        var big = fl.size > IN.MAX;
+        var rm = el('button', { type: 'button', class: 'rm', 'aria-label': 'Remove ' + fl.name, text: '×' });
+        rm.addEventListener('click', function () { files[key].splice(i, 1); paint(); onchange && onchange(); progress(); });
+        list.appendChild(el('li', { class: big ? 'big' : '' }, [el('span', { text: fl.name + ' · ' + mb(fl.size) + (big ? ' · too big, paste a link instead' : '') }), rm]));
+      });
+    }
+    inp.addEventListener('change', function () {
+      files[key] = (files[key] || []).concat(Array.from(inp.files || [])); inp.value = '';
+      paint(); onchange && onchange(); progress();
+    });
+    return el('div', { class: 'fpick' }, [inp, btn, list]);
+  }
+  function filesField(f) { return wrap(f, filePicker(f.id, f.accept)); }
+  function peopleField(f) {
+    var rows = V(f.id) || [{}, {}];
+    var holder = el('div', { class: 'people' });
+    function paint() {
+      holder.textContent = '';
+      rows.forEach(function (r, i) {
+        var n = el('input', { class: 't', type: 'text', placeholder: 'First name', 'aria-label': 'Assistant ' + (i + 1) + ' first name' });
+        var c = el('input', { class: 't', type: 'text', placeholder: 'Classes they help in', 'aria-label': 'Assistant ' + (i + 1) + ' classes' });
+        n.value = r.name || ''; c.value = r.classes || '';
+        n.addEventListener('input', function () { r.name = n.value; set(f.id, rows); });
+        c.addEventListener('input', function () { r.classes = c.value; set(f.id, rows); });
+        holder.appendChild(el('div', { class: 'person' }, [el('b', { text: 'Assistant ' + (i + 1) }), n, c, filePicker(f.id + '.' + (i + 1), 'image/*')]));
+      });
+      if (rows.length < (f.max || 10)) {
+        var add = el('button', { type: 'button', class: 'ghost', text: '+ Add another assistant' });
+        add.addEventListener('click', function () { rows.push({}); set(f.id, rows); paint(); });
+        holder.appendChild(add);
+      }
+    }
+    paint();
+    return wrap(f, holder);
+  }
+  function quotesField(f) {
+    var rows = V(f.id) || [{}, {}];
+    var holder = el('div', { class: 'people' });
+    function paint() {
+      holder.textContent = '';
+      rows.forEach(function (r, i) {
+        var q = el('textarea', { class: 't', rows: '3', placeholder: 'What they said', 'aria-label': 'Quote ' + (i + 1) });
+        var n = el('input', { class: 't', type: 'text', placeholder: 'Parent’s first name', 'aria-label': 'Quote ' + (i + 1) + ' parent first name' });
+        var a = el('input', { class: 't', type: 'text', placeholder: 'Parent of a __-year-old', 'aria-label': 'Quote ' + (i + 1) + ' child’s age' });
+        q.value = r.quote || ''; n.value = r.name || ''; a.value = r.age || '';
+        q.addEventListener('input', function () { r.quote = q.value; set(f.id, rows); });
+        n.addEventListener('input', function () { r.name = n.value; set(f.id, rows); });
+        a.addEventListener('input', function () { r.age = a.value; set(f.id, rows); });
+        holder.appendChild(el('div', { class: 'person quote' }, [el('b', { text: 'Quote ' + (i + 1) }), q, n, a]));
+      });
+      if (rows.length < (f.max || 4)) {
+        var add = el('button', { type: 'button', class: 'ghost', text: '+ Add another quote' });
+        add.addEventListener('click', function () { rows.push({}); set(f.id, rows); paint(); });
+        holder.appendChild(add);
+      }
+    }
+    paint();
+    return wrap(f, holder);
+  }
+  function wrap(f, control, forId) {
+    var head = forId ? el('label', { for: forId, class: 'dl-lab', text: f.label }) : el('p', { class: 'dl-lab', text: f.label });
+    if (f.required) head.appendChild(el('span', { class: 'req', text: ' (needed to send)' }));
+    return el('div', { class: 'dq' }, [head, f.hint ? el('p', { class: 'dh', text: f.hint }) : null, control]);
+  }
+  var R = { text: function (f) { return textField(f, false); }, long: function (f) { return textField(f, true); },
+    choice: function (f) { return choiceField(f, false); }, multi: function (f) { return choiceField(f, true); },
+    check: checkField, files: filesField, people: peopleField, quotes: quotesField };
+
+  // ---------- sections ----------
+  S.forEach(function (s, i) {
+    var sum = el('summary', {}, [el('span', { class: 'n', text: String(i + 1) }), el('span', { class: 'ttl', text: s.title }), el('span', { class: 'cnt', id: 'cnt-' + s.id })]);
+    var body = el('div', { class: 'dbody' });
+    if (s.intro) body.appendChild(el('p', { class: 'dintro', text: s.intro }));
+    if (s.on) {
+      var see = el('p', { class: 'see' }, [el('span', { text: 'See it on the site: ' })]);
+      s.on.forEach(function (p, k) {
+        if (k) see.appendChild(document.createTextNode(' · '));
+        see.appendChild(el('a', { href: REVIEW + 'a-' + p[1] + '.html', target: '_blank', rel: 'noopener', text: p[0] + ', Look A ↗' }));
+        see.appendChild(document.createTextNode(' · '));
+        see.appendChild(el('a', { href: REVIEW + 'b-' + p[1] + '.html', target: '_blank', rel: 'noopener', text: 'Look B ↗' }));
+      });
+      body.appendChild(see);
+    }
+    s.fields.forEach(function (f) { body.appendChild(R[f.type](f)); });
+    var d = el('details', { class: 'dsec', id: 's-' + s.id }, [sum, body]);
+    if (i < 2) d.open = true;
+    form.appendChild(d);
+  });
+
+  // ---------- answers ----------
+  function has(f) {
+    var v = V(f.id);
+    if (f.type === 'files') return (files[f.id] || []).length > 0;
+    if (f.type === 'people') return (v || []).some(function (r) { return (r.name || r.classes || '').trim(); }) || Object.keys(files).some(function (k) { return k.indexOf(f.id + '.') === 0 && files[k].length; });
+    if (f.type === 'quotes') return (v || []).some(function (r) { return (r.quote || '').trim(); });
+    if (f.type === 'choice') return !!(v && (v.pick || (v.extra || '').trim()));
+    if (f.type === 'multi') return !!(v && ((v.picks || []).length || (v.extra || '').trim()));
+    if (f.type === 'check') return !!v;
+    return !!(v && String(v).trim());
+  }
+  function progress() {
+    var tot = 0, done = 0;
+    S.forEach(function (s) {
+      var n = 0, t = 0;
+      s.fields.forEach(function (f) { if (f.type === 'check' || f.id === 'role' || f.id === 'contact') return; t++; if (has(f)) n++; });
+      tot += t; done += n;
+      var c = document.getElementById('cnt-' + s.id); if (c) c.textContent = n ? n + ' of ' + t + ' answered' : t + (t === 1 ? ' question' : ' questions');
+      if (c) c.classList.toggle('some', n > 0);
+    });
+    document.getElementById('pbar').style.width = (tot ? Math.round(100 * done / tot) : 0) + '%';
+    document.getElementById('ptext').textContent = done + ' of ' + tot + ' answered' + (st.sentAt ? ' · last sent ' + new Date(st.sentAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
+  }
+  function rows(sub) {
+    var out = [];
+    S.forEach(function (s) {
+      s.fields.forEach(function (f) {
+        var v = V(f.id), push = function (id, label, value) { if (String(value || '').trim()) out.push({ section: s.title, id: id, label: label, value: String(value).trim() }); };
+        if (f.type === 'text' || f.type === 'long') push(f.id, f.label, v);
+        else if (f.type === 'choice' && v) push(f.id, f.label, [v.pick, v.extra].filter(Boolean).join(': '));
+        else if (f.type === 'multi' && v) push(f.id, f.label, [(v.picks || []).join(', '), v.extra].filter(Boolean).join(': '));
+        else if (f.type === 'check') push(f.id, f.label, v ? 'Yes' : '');
+        else if (f.type === 'people') (v || []).forEach(function (r, i) { push(f.id + '.' + (i + 1), 'Assistant ' + (i + 1), [r.name, r.classes].filter(Boolean).join(' · ')); });
+        else if (f.type === 'quotes') (v || []).forEach(function (r, i) { if ((r.quote || '').trim()) push(f.id + '.' + (i + 1), 'Parent quote ' + (i + 1), '“' + r.quote.trim() + '” — ' + [r.name, r.age].filter(Boolean).join(', ')); });
+      });
+    });
+    Object.keys(sub).forEach(function (k) { out.push({ section: 'Files', id: k, label: 'Uploaded files', value: sub[k].join(', ') }); });
+    return out;
+  }
+
+  // ---------- send ----------
+  var btn = document.getElementById('sendbtn'), status = document.getElementById('dstatus');
+  btn.addEventListener('click', function () {
+    var from = (V('from') || '').trim();
+    if (!from) { status.textContent = 'Add your name at the top first.'; var s0 = document.getElementById('s-you'); s0.open = true; document.getElementById('f-from').focus(); return; }
+    if (!IN.ready) { status.textContent = 'Sending isn’t switched on yet. Your answers are saved on this device.'; return; }
+    var queue = [];
+    Object.keys(files).forEach(function (k) { (files[k] || []).forEach(function (fl) { if (fl.size <= IN.MAX) queue.push([k, fl]); }); });
+    var sub = IN.newId(), sentNames = {}, i = 0;
+    btn.disabled = true;
+    function next() {
+      if (i >= queue.length) return finish();
+      var k = queue[i][0], fl = queue[i][1];
+      status.textContent = 'Uploading file ' + (i + 1) + ' of ' + queue.length + ': ' + fl.name + '…';
+      return IN.sendFile(fl, { submission: sub, from: from, field: k }).then(function () { (sentNames[k] = sentNames[k] || []).push(fl.name); i++; return next(); });
+    }
+    function finish() {
+      status.textContent = 'Saving your answers…';
+      var r = rows(sentNames);
+      if (!r.length) throw new Error('nothing to send');
+      return IN.sendAnswers({ submission: sub, from: from, contact: V('contact') || '', answers: r, files: Object.keys(sentNames) });
+    }
+    next().then(function () {
+      st.sentAt = Date.now(); save(); files = {};
+      document.querySelectorAll('.flist').forEach(function (l) { l.textContent = ''; });
+      progress();
+      status.textContent = 'Sent. Thank you! Rhoden has your answers' + (queue.length ? ' and ' + queue.length + ' file' + (queue.length > 1 ? 's' : '') : '') + '. Add more anytime and send again.';
+    }).catch(function (e) {
+      status.textContent = (/nothing to send/.test(e.message) ? 'Answer at least one question first.' : 'That didn’t go through (' + e.message + '). Your answers are still saved here. Please try again in a minute.');
+    }).then(function () { btn.disabled = false; });
+  });
+  progress();
+})();
+</script>
+</body>
+</html>

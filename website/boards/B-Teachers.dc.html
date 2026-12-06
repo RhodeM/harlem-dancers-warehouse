@@ -87,6 +87,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #1A56DB;outline-offset:2p
 </article>
 </sc-for>
 </div>
+<div id="assistants" style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between">
+<h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.03em">Assistant teachers</h3>
+<span style="font-weight:700;color:#5E5872">Faces your child will see on Saturdays</span>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.6;max-width:680px">Alongside the teachers, assistants help in class every Saturday. [What assistants do in class: to confirm.]</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,44%),1fr));gap:16px">
+<div style="background:#FFFFFF;border-radius:26px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;border-radius:20px;background:#FFB59A;font-size:12px;font-weight:600;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end">Photo to come</div><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05;padding:0 4px">[First name]</b><span style="font-size:14px;font-weight:600;color:#5E5872;padding:0 4px">[Classes they help in]</span></div><div style="background:#FFFFFF;border-radius:26px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;border-radius:20px;background:#4FC3C9;font-size:12px;font-weight:600;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end">Photo to come</div><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05;padding:0 4px">[First name]</b><span style="font-size:14px;font-weight:600;color:#5E5872;padding:0 4px">[Classes they help in]</span></div><div style="background:#FFFFFF;border-radius:26px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;border-radius:20px;background:#F7B3CF;font-size:12px;font-weight:600;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end">Photo to come</div><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05;padding:0 4px">[First name]</b><span style="font-size:14px;font-weight:600;color:#5E5872;padding:0 4px">[Classes they help in]</span></div><div style="background:#FFFFFF;border-radius:26px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;border-radius:20px;background:#A8DE9A;font-size:12px;font-weight:600;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end">Photo to come</div><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05;padding:0 4px">[First name]</b><span style="font-size:14px;font-weight:600;color:#5E5872;padding:0 4px">[Classes they help in]</span></div>
+</div>
+</div>
 </section>
 
 <section style="background:#FFFFFF">
@@ -155,9 +165,9 @@ const schedule = [
 ['12:00 p.m.', 'Hip-Hop', 5, 6, 'Tweetie', 'hiphop'],
 ['12:00 p.m.', 'Tap, all levels', 2, 18, 'Josette', 'tap'],
 ['1:00 p.m.', 'Tap, Ballet & Tumbling', 4, 5, 'Faye', 'tumbling'],
-['1:00 p.m.', 'Hip-Hop', 7, 9, 'Conrad', 'hiphop'],
-['1:00 p.m.', 'Hip-Hop', 10, 12, 'Conrad', 'hiphop'],
-['1:00 p.m.', 'Hip-Hop', 13, 18, 'Conrad', 'hiphop']
+['1:00 p.m.', 'Hip-Hop & House', 7, 9, 'Conrad', 'hiphop'],
+['1:00 p.m.', 'Hip-Hop & House', 10, 12, 'Conrad', 'hiphop'],
+['1:00 p.m.', 'Hip-Hop & House', 13, 18, 'Conrad', 'hiphop']
 ];
 const classesOf = (k) => schedule.filter((s) => s[4] === k).map((s) => ({ time: s[0], name: s[1], dot: C[s[5]], ages: s[2] === 2 && s[3] === 18 ? 'All ages' : 'Ages ' + s[2] + '–' + s[3] }));
 const people = [

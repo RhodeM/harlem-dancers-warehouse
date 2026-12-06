@@ -90,6 +90,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #1A56DB;outline-offset:2p
 </article>
 </sc-for>
 </div>
+<div id="assistants" style="border-top:2px solid #141414;padding-top:30px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline;justify-content:space-between">
+<h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(36px,3.6vw,52px);line-height:.9;text-transform:uppercase">Assistant teachers</h3>
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:#55524C">FACES YOUR CHILD WILL SEE ON SATURDAYS</span>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.6;max-width:680px">Alongside the teachers, assistants help in class every Saturday. [What assistants do in class: to confirm.]</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,44%),1fr));gap:22px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;border-bottom:5px solid #DA2A2F">PHOTO TO COME</div><b style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1">[First name]</b><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#55524C">[CLASSES THEY HELP IN]</span></div><div style="display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;border-bottom:5px solid #DA2A2F">PHOTO TO COME</div><b style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1">[First name]</b><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#55524C">[CLASSES THEY HELP IN]</span></div><div style="display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;border-bottom:5px solid #DA2A2F">PHOTO TO COME</div><b style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1">[First name]</b><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#55524C">[CLASSES THEY HELP IN]</span></div><div style="display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;border-bottom:5px solid #DA2A2F">PHOTO TO COME</div><b style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1">[First name]</b><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#55524C">[CLASSES THEY HELP IN]</span></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -163,9 +173,9 @@ const schedule = [
 ['12:00 p.m.', 'Hip-Hop', 5, 6, 'Tweetie'],
 ['12:00 p.m.', 'Tap, all levels', 2, 18, 'Josette'],
 ['1:00 p.m.', 'Tap, Ballet & Tumbling', 4, 5, 'Faye'],
-['1:00 p.m.', 'Hip-Hop', 7, 9, 'Conrad'],
-['1:00 p.m.', 'Hip-Hop', 10, 12, 'Conrad'],
-['1:00 p.m.', 'Hip-Hop', 13, 18, 'Conrad']
+['1:00 p.m.', 'Hip-Hop & House', 7, 9, 'Conrad'],
+['1:00 p.m.', 'Hip-Hop & House', 10, 12, 'Conrad'],
+['1:00 p.m.', 'Hip-Hop & House', 13, 18, 'Conrad']
 ];
 const classesOf = (k) => schedule.filter((s) => s[4] === k).map((s) => ({ time: s[0], name: s[1], ages: s[2] === 2 && s[3] === 18 ? 'All ages' : 'Ages ' + s[2] + '–' + s[3] }));
 const people = [

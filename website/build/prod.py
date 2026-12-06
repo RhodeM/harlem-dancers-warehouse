@@ -134,7 +134,7 @@ NOSCRIPT = """<noscript><div style="max-width:640px;margin:40px auto;padding:0 2
 <p>Please turn on JavaScript to see the full site.</p></div></noscript>""".replace('__AKADA__', AKADA).replace('__EMAIL__', EMAIL)
 
 
-def page(look, slug, board, path, label, base):
+def page(look, slug, board, path, label, base, img_base=None):
     title, helmet, body, script = BL.split_board(open(f'{BL.SRC}/{look.upper()}-{board}.dc.html').read())
     # staging names (a-classes.html) -> clean production paths
     for s2, b2, p2, _ in PAGES:
@@ -178,20 +178,23 @@ def page(look, slug, board, path, label, base):
 </html>
 """
     # every asset path from the site root (or the preview's sub-path)
-    head = head.replace('"img/', f'"{base}img/').replace("'img/", f"'{base}img/").replace('src="dcrt.js"', f'src="{base}dcrt.js"')
+    ib = img_base if img_base is not None else base
+    head = head.replace('"img/', f'"{ib}img/').replace("'img/", f"'{ib}img/").replace('src="dcrt.js"', f'src="{base}dcrt.js"')
     return head, body
 
 
-def build(look, base='/', out=None, strict=False):
+def build(look, base='/', out=None, strict=False, img_base=None):
+    """img_base: serve photos from another folder (the review site's previews share its /img/)."""
     out = out or os.path.join(HERE, '..', 'dist-prod', look)
     if os.path.exists(out):
         shutil.rmtree(out)
     os.makedirs(out)
     shutil.copy(os.path.join(HERE, 'dcrt.js'), out)
-    shutil.copytree(os.path.join(BL.SRC, 'img'), os.path.join(out, 'img'))
+    if img_base is None:
+        shutil.copytree(os.path.join(BL.SRC, 'img'), os.path.join(out, 'img'))
     gate = {}
     for slug, board, path, label in PAGES:
-        doc, body = page(look, slug, board, path, label, base)
+        doc, body = page(look, slug, board, path, label, base, img_base)
         open(os.path.join(out, (path or 'index') + '.html'), 'w', encoding='utf-8').write(doc)
         found = placeholders(f'{BL.SRC}/{look.upper()}-{board}.dc.html')
         if found:

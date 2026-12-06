@@ -251,7 +251,7 @@ def build():
     # production previews (exactly what would launch, per look) under /prod-a/ and /prod-b/; the whole review site stays out of search
     import prod
     for lk in LOOKS:
-        prod.build(lk, base=f'/prod-{lk}/', out=f'{OUT}/prod-{lk}')
+        prod.build(lk, base=f'/prod-{lk}/', out=f'{OUT}/prod-{lk}', img_base='/')
     open(f'{OUT}/_headers', 'w').write('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
     if LOGOS:
         LG.copy_assets(OUT)

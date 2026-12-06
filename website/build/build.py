@@ -252,6 +252,8 @@ def build():
     import prod
     for lk in LOOKS:
         prod.build(lk, base=f'/prod-{lk}/', out=f'{OUT}/prod-{lk}', img_base='/')
+        for cfg in ('_headers', '_redirects'):  # only work at a site's root; the uploader rejects them in sub-folders
+            os.remove(f'{OUT}/prod-{lk}/{cfg}')
     open(f'{OUT}/_headers', 'w').write('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
     if LOGOS:
         LG.copy_assets(OUT)

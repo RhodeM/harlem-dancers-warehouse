@@ -31,6 +31,7 @@ for slug, _, src, _ in PAGES:
         LINKMAP[f + '.dc.html'] = f'{k}-{slug}.html'
 
 BAR_CSS = """
+html.rv-embed .rv-bar,html.rv-embed .rv-foot,html.rv-embed .rv-note,html.rv-embed .rv-notebtn{display:none!important}
 .rv-bar{font:500 14px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;background:#111;color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center}
 .rv-bar a{color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;min-height:20px}
 .rv-bar a:hover{background:#333;color:#fff}
@@ -217,6 +218,7 @@ def build():
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{{if(/[?&]embed=1/.test(location.search))sessionStorage.setItem("rv-embed","1");if(sessionStorage.getItem("rv-embed"))document.documentElement.className+=" rv-embed";}}catch(e){{}}</script>
 <meta name="viewport" content="{'width=device-width, initial-scale=1' if width == 1440 and slug != 'look' else 'width=' + str(width)}">
 <meta name="robots" content="noindex,nofollow">
 <title>{html.escape(LOOKS[look]['name'])} · {label} · HDW website draft</title>

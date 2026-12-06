@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side by side on a phone · The Harlem Dancer’s Warehouse</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The current website and the two new looks, live, each in a phone-sized window.">
+<meta property="og:title" content="Side by side on a phone · The Harlem Dancer’s Warehouse">
+<meta property="og:description" content="The current website and the two new looks, live, each in a phone-sized window.">
+<meta property="og:image" content="https://hdw-promo.pages.dev/look-a.jpg">
+<meta property="og:url" content="https://hdw-promo.pages.dev/compare/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="topnav" aria-label="All content"><div class="wrap"><a class="home" href="/#website">← All content</a><div class="sib"><a href="/website/" aria-current="page">Website</a><a href="/promo/">Promo video</a><a href="/meet-ms-faye/">Meet Ms. Faye</a><a href="/images/">Images</a><a href="/story-posts/">Story posts</a></div></div></nav>
+<script>(function(){function f(){var c=document.querySelector(".topnav [aria-current]"),p=c&&c.parentElement;if(p&&p.scrollWidth>p.clientWidth){p.scrollLeft=c.offsetLeft-p.offsetLeft-p.clientWidth/2+c.offsetWidth/2;}}f();if(document.fonts)document.fonts.ready.then(f);window.addEventListener("load",f);})();</script>
+<header class="band hero">
+  <div class="wrap">
+    <div class="brand"><i></i>THE HARLEM DANCER’S WAREHOUSE</div>
+    <h1>Side by side, on a phone</h1>
+    <p>Most parents will find the school on a phone. Here are the current site and the two new looks, live, each in a window the size of a phone screen. Scroll and tap inside each one.</p>
+  </div>
+</header>
+<main>
+<section class="band sec">
+  <div class="wrap">
+    <div class="phones">
+      <figure class="phone">
+        <figcaption><b>Current site</b>As it shows today</figcaption>
+        <div class="bezel"><div class="screen"><iframe src="https://www.theharlemdancerswarehouse.org/" title="Current website on a phone" loading="lazy"></iframe></div></div>
+        <a class="ghost" href="https://www.theharlemdancerswarehouse.org/" target="_blank" rel="noopener">Open full size ↗</a>
+      </figure>
+      <figure class="phone">
+        <figcaption><b>Look A · The Warehouse</b>New design (draft)</figcaption>
+        <div class="bezel"><div class="screen"><iframe src="https://hdw-review.pages.dev/a-home.html?embed=1" title="Look A on a phone" loading="lazy"></iframe></div></div>
+        <a class="ghost" href="https://hdw-review.pages.dev/a-home.html" target="_blank" rel="noopener">Open full size ↗</a>
+      </figure>
+      <figure class="phone">
+        <figcaption><b>Look B · Every Saturday</b>New design (draft)</figcaption>
+        <div class="bezel"><div class="screen"><iframe src="https://hdw-review.pages.dev/b-home.html?embed=1" title="Look B on a phone" loading="lazy"></iframe></div></div>
+        <a class="ghost" href="https://hdw-review.pages.dev/b-home.html" target="_blank" rel="noopener">Open full size ↗</a>
+      </figure>
+    </div>
+    <p class="optnote" style="margin-top:22px">Each window is a real 390 × 844 phone screen (the size of an iPhone 13 to 15), so the pages lay out exactly as they do on a phone. On a computer, use “Open full size” to see each site at full width.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Made as a gift for The Harlem Dancer’s Warehouse.</div></footer>
+<script>
+(function () {
+  // Fit each 390 x 844 screen into its column without changing how the page inside lays out.
+  function fit() {
+    document.querySelectorAll('.phone .bezel').forEach(function (b) {
+      var avail = b.parentElement.clientWidth, s = Math.min(1, (avail - 2) / 414);
+      b.style.setProperty('--s', s.toFixed(4));
+    });
+  }
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+})();
+</script>
+</body>
+</html>

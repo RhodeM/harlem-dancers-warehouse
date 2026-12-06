@@ -83,7 +83,7 @@ JS = r"""
   document.addEventListener('dc:after', function () {
     decorate();
     if (first) { first = false; setupReveal(); return; }
-    if (!snap || calm()) { snap = null; return; }
+    if (!snap || calm() || D.classList.contains('m-quiet')) { snap = null; return; }
     var s = snap; snap = null;
     // 1. items that stay slide to their new place; new ones rise in; leaving ones fade where they were
     var seen = {}, born = 0;
@@ -153,7 +153,7 @@ JS = r"""
   var io = null, pending = [];
   function targets() {
     return Array.from(root.querySelectorAll('section h2, section h3, section article, section li, section [data-key], section img, section figure, section details, footer > div > *'))
-      .filter(function (el) { return !el.closest('header') && !el.closest('.m-rev'); });
+      .filter(function (el) { return !el.closest('header') && !el.closest('.m-rev') && !(innerWidth <= 760 && el.closest('[data-key^="t-"]')); });
   }
   function setupReveal() {
     if (!('IntersectionObserver' in window) || calm()) return;
@@ -316,10 +316,11 @@ JS2 = r"""
     // Look A: floor tape, black and white to color, mono labels type on, style ticker
     if (A) {
       root.querySelectorAll('[style*="border-top:2px solid #141414"]').forEach(function (el) {
-        if (el.closest('header')) return;
+        if (el.closest('header') || el.closest('[data-key^="t-"]')) return;
         onReveal(el, 'tape', function (x) { x.classList.add('m-tape', 'm-taped'); }, function (x) { x.classList.add('m-tape'); });
       });
       root.querySelectorAll('div[style*="height:6px"][style*="#DA2A2F"]').forEach(function (el) {
+        if (el.closest('[data-key^="t-"]')) return;
         onReveal(el, 'bar', function (x) { x.classList.add('m-bar', 'm-taped'); }, function (x) { x.classList.add('m-bar'); });
       });
       if (matchMedia('(hover: none)').matches) root.querySelectorAll('img[style*="grayscale"]').forEach(function (im) {
@@ -331,8 +332,8 @@ JS2 = r"""
         var t = el.textContent.trim(); if (t.length < 3 || t.length > 40 || t !== t.toUpperCase() || /\{\{/.test(t)) return;
         onReveal(el, 'type', function (x, quiet) {
           if (quiet || calm()) return;
-          var full = x.textContent, n = 0; x.setAttribute('aria-label', full); x.style.minWidth = x.offsetWidth + 'px';
-          var tm = setInterval(function () { n += 1; x.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(tm); x.removeAttribute('aria-label'); x.style.minWidth = ''; } }, 22);
+          var full = x.textContent, n = 0; x.setAttribute('aria-label', full); x.style.minWidth = x.offsetWidth + 'px'; x.style.minHeight = x.offsetHeight + 'px'; x.style.boxSizing = 'border-box';
+          var tm = setInterval(function () { n += 1; x.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(tm); x.removeAttribute('aria-label'); x.style.minWidth = ''; x.style.minHeight = ''; } }, 22);
         });
       });
       var ft = root.querySelector('footer');
@@ -417,6 +418,226 @@ JS2 = r"""
 """
 
 
+# The 2027 recital countdown turns on when this is set (ISO date and time, New York time), e.g. '2027-06-19T17:00'.
+RECITAL_START = ''
+
+# Saturday schedule, for "Happening now" (same data as the boards' class lists).
+SCHEDULE = [
+    ['9:30', 'Creative Dance', '2–3'], ['10:00', 'Tap, Ballet & Tumbling', '3–4'], ['10:00', 'African Dance', '5–7'],
+    ['11:00', 'Ballet & Tap', '5–6'], ['11:00', 'Haitian & West African', '7–9'],
+    ['12:00', 'Tap & Ballet', '7–9'], ['12:00', 'Hip-Hop', '5–6'], ['12:00', 'Tap, all levels', 'all ages'],
+    ['1:00', 'Tap, Ballet & Tumbling', '4–5'], ['1:00', 'Hip-Hop & House', '7–18'], ['1:00', 'Tap & Ballet', '10–12'],
+]
+
+CSS3 = """
+/* ---------- sprint 3: phones, features, transitions */
+@view-transition{navigation:auto}
+#dc-root header{view-transition-name:site-header}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media (max-width:760px){
+.m-snap{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:10px;scrollbar-width:none;align-items:flex-start;grid-template-columns:none!important}
+.m-snap::-webkit-scrollbar{display:none}
+.m-snap>*{flex:0 0 82%!important;scroll-snap-align:start;max-width:82%}
+}
+.m-now{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px max(4vw,16px);font-size:15px;line-height:1.4}
+html.look-a .m-now{background:#DA2A2F;color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+html.look-b .m-now{background:#1B1530;color:#fff;font-weight:600}
+.m-now b{display:inline-flex;align-items:center;gap:8px}
+.m-now b::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:m-pulse 1.6s ease-in-out infinite}
+@keyframes m-pulse{50%{opacity:.25}}
+.m-cal{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 16px;font:600 15px/1 inherit;cursor:pointer;background:transparent}
+html.look-a .m-cal{border:2px solid #141414;color:#141414;font-family:'Big Shoulders Display',sans-serif;font-size:19px;text-transform:uppercase}
+html.look-b .m-cal{border:2px solid #1B1530;border-radius:999px;color:#1B1530;font-family:'Figtree',sans-serif}
+.m-count{display:flex;gap:10px;margin-top:16px}
+.m-count div{min-width:64px;padding:8px 10px;text-align:center}
+html.look-a .m-count div{background:#141414;color:#F5F3EE;font-family:'Big Shoulders Display',sans-serif}
+html.look-b .m-count div{background:#fff;border-radius:16px;color:#1B1530;font-family:'Bricolage Grotesque',sans-serif}
+.m-count b{display:block;font-size:34px;line-height:1}
+.m-count span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.m-lb{position:fixed;inset:0;z-index:100;background:rgba(10,8,12,.92);display:flex;align-items:center;justify-content:center;touch-action:none}
+.m-lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.m-lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.m-lb .x{top:14px;right:14px}.m-lb .pv{left:14px;top:50%;transform:translateY(-50%)}.m-lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+.m-lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font:600 14px system-ui,sans-serif}
+#dc-root [data-key^="p-"]{cursor:zoom-in}
+@media (max-width:760px){.m-lb .pv,.m-lb .nx{display:none}}
+"""
+
+JS3 = r"""
+(function () {
+  var D = document.documentElement, RM = window.matchMedia('(prefers-reduced-motion: reduce)'), root = document.getElementById('dc-root');
+  var B = D.classList.contains('look-b'), path = location.pathname.replace(/^.*\//, '');
+  function calm() { return RM.matches; }
+  function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
+  function ageGroup() { return root.querySelector('[aria-label="Choose an age"]'); }
+  var SCHEDULE = __SCHEDULE__, RECITAL = '__RECITAL__';
+
+  // ---------- the age you picked travels with you, and the link can carry it
+  var restoring = false;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[aria-label="Choose an age"] button'); if (!b || restoring) return;
+    var lab = b.textContent.trim();
+    try { localStorage.setItem('hdw-age', lab); } catch (x) {}
+    try { var u = new URL(location.href); u.searchParams.set('age', lab); history.replaceState(null, '', u); } catch (x) {}
+    if (navigator.vibrate && !calm()) { try { navigator.vibrate(10); } catch (x) {} }   // a small tap of feedback (Android)
+  }, true);
+  function restoreAge() {
+    var g = ageGroup(); if (!g) return;
+    var want = new URLSearchParams(location.search).get('age');
+    if (!want) { try { want = localStorage.getItem('hdw-age'); } catch (x) {} }
+    if (!want) return;
+    var btn = Array.from(g.querySelectorAll('button')).filter(function (x) { return x.textContent.trim() === want; })[0];
+    if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+    restoring = true; D.classList.add('m-quiet'); btn.click(); D.classList.remove('m-quiet'); restoring = false;
+  }
+
+  // ---------- swipe through ages on phones
+  var sx = 0, sy = 0, st = 0;
+  document.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    var g = ageGroup(); if (!g) return; var sec = g.closest('section') || g.parentElement;
+    if (!sec.contains(e.target) || g.contains(e.target)) return;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Date.now() - st > 600 || Math.abs(dx) < 60 || Math.abs(dy) > 40) return;
+    var bs = Array.from(g.querySelectorAll('button')), i = bs.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    var n = bs[i + (dx < 0 ? 1 : -1)]; if (n) n.click();
+  }, { passive: true });
+
+  // ---------- the phone menu opens like a sheet; tap outside or Escape closes it
+  document.addEventListener('click', function (e) {
+    var m = e.target.closest && e.target.closest('.rv-menu');
+    if (m) { setTimeout(function () {
+      var nav = root.querySelector('header nav.rv-open'); if (!nav || calm()) return;
+      Array.from(nav.children).forEach(function (a, i) { anim(a, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 30 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); });
+    }, 0); return; }
+    var open = root.querySelector('header nav.rv-open'); if (open && !e.target.closest('header')) { var mb = root.querySelector('.rv-menu'); if (mb) mb.click(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.querySelector('header nav.rv-open')) { var mb = root.querySelector('.rv-menu'); if (mb) { mb.click(); mb.focus(); } } });
+
+  // ---------- buttons that do the obvious thing
+  function linkify() {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), t, list = [];
+    while ((t = w.nextNode())) { if (/\(929\) 358-5330|6 Edgecombe Ave/.test(t.data) && !t.parentElement.closest('a,button,script,style')) list.push(t); }
+    list.forEach(function (t) {
+      var m = /\(929\) 358-5330|6 Edgecombe Ave/.exec(t.data); if (!m) return;
+      var after = t.splitText(m.index); after.data = after.data.slice(m[0].length);
+      var a = document.createElement('a'); a.textContent = m[0]; a.style.color = 'inherit';
+      a.href = m[0][0] === '(' ? 'tel:+19293585330' : 'https://maps.google.com/?q=' + encodeURIComponent('6 Edgecombe Ave, New York, NY 10030');
+      if (a.href.indexOf('maps') > -1) { a.target = '_blank'; a.rel = 'noopener'; }
+      t.parentNode.insertBefore(a, after);
+    });
+  }
+  function nextSaturday() {
+    var ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    var d = new Date(ny); d.setDate(ny.getDate() + ((6 - ny.getDay() + 7) % 7 || (ny.getHours() >= 14 ? 7 : 0)));
+    return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  }
+  function ics(title, day, start, end, desc) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HDW//Site//EN', 'BEGIN:VEVENT', 'UID:' + day + '-' + Math.random().toString(36).slice(2) + '@hdw', 'DTSTAMP:' + stamp,
+      'DTSTART;TZID=America/New_York:' + day + 'T' + start, 'DTEND;TZID=America/New_York:' + day + 'T' + end, 'SUMMARY:' + title,
+      'LOCATION:Mott Hall High School\\, 6 Edgecombe Ave\\, 4th floor\\, New York\\, NY 10030', 'DESCRIPTION:' + desc, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  }
+  function calendar() {
+    var g = ageGroup(); if (!g || !/home|classes/.test(path)) return;
+    var sec = g.closest('section'); if (!sec || sec.querySelector('.m-cal')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'm-cal'; b.textContent = '+ Add a Saturday to your calendar';
+    b.addEventListener('click', function () {
+      var blob = new Blob([ics('Dance classes at The Harlem Dancer’s Warehouse', nextSaturday(), '093000', '140000', 'Classes run 9:30 a.m. to 2 p.m. Find your child’s class at theharlemdancerswarehouse.org')], { type: 'text/calendar' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'HDW-Saturday.ics'; document.body.appendChild(a); a.click(); a.remove();
+    });
+    var list = sec.querySelector('[data-key]'); var host = list ? list.parentElement.parentElement : sec.firstElementChild;
+    (host.closest('section') === sec ? host : sec.firstElementChild).appendChild(b);
+  }
+
+  // ---------- happening now (Saturdays, 9:15 a.m. to 2 p.m. New York time)
+  function nowNY() {
+    var q = new URLSearchParams(location.search).get('now');   // ?now=2026-12-12T13:10 for testing
+    if (q) return new Date(q);
+    return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  }
+  function mins(hm) { var p = hm.split(':'), h = +p[0]; if (h < 9) h += 12; return h * 60 + +p[1]; }
+  function happening() {
+    if (!/home|classes/.test(path) || root.querySelector('.m-now')) return;
+    var n = nowNY(), m = n.getHours() * 60 + n.getMinutes(); if (n.getDay() !== 6 || m < 555 || m >= 840) return;
+    var slots = SCHEDULE.map(function (r) { return mins(r[0]); }), cur = Math.max.apply(null, slots.filter(function (s) { return s <= m; }).concat([-1]));
+    var txt;
+    if (cur < 0) txt = 'Classes start at 9:30 this morning';
+    else { var rows = SCHEDULE.filter(function (r) { return mins(r[0]) === cur; }); txt = 'Right now, ' + rows[0][0] + ': ' + rows.map(function (r) { return r[1] + ' (ages ' + r[2] + ')'; }).join(' · ').replace(/ages all ages/g, 'all ages'); }
+    var d = document.createElement('div'); d.className = 'm-now'; d.setAttribute('role', 'status');
+    d.innerHTML = '<b>Happening now</b><span></span>'; d.lastChild.textContent = txt;
+    var h = root.querySelector('header'); if (h) h.insertAdjacentElement('afterend', d);
+  }
+
+  // ---------- recital countdown (turns on once the date is set)
+  function countdown() {
+    if (!RECITAL || !/recital|home/.test(path) || root.querySelector('.m-count')) return;
+    var target = new Date(RECITAL), now = nowNY(), ms = target - now; if (!(ms > 0)) return;
+    var sec = root.querySelector('section'); if (!sec) return;
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), mi = Math.floor(ms % 36e5 / 6e4);
+    var c = document.createElement('div'); c.className = 'm-count'; c.setAttribute('aria-label', d + ' days until the recital');
+    [[d, 'days'], [h, 'hours'], [mi, 'minutes']].forEach(function (p) { var x = document.createElement('div'); x.innerHTML = '<b></b><span></span>'; x.firstChild.textContent = p[0]; x.lastChild.textContent = p[1]; c.appendChild(x); });
+    (sec.querySelector('h1') || sec.firstElementChild).insertAdjacentElement('afterend', c);
+  }
+
+  // ---------- teacher cards become a swipeable row on phones
+  function snapRows() {
+    var seen = [];
+    root.querySelectorAll('[data-key^="t-"]').forEach(function (c) { var p = c.parentElement; if (seen.indexOf(p) < 0) { seen.push(p); p.classList.add('m-snap'); } });
+  }
+
+  // ---------- recital years crossfade
+  var swapText = '';
+  document.addEventListener('dc:before', function () { var s = root.querySelector('[data-m="swap"]'); swapText = s ? s.textContent : ''; });
+  function swap() {
+    var s = root.querySelector('[data-m="swap"]'); if (!s || !swapText || s.textContent === swapText || calm()) return;
+    anim(s.parentElement, [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+
+  // ---------- gallery lightbox
+  var lb = null, items = [], at = 0;
+  function show(i, from) {
+    at = (i + items.length) % items.length; var im = lb.querySelector('img'), src = items[at];
+    im.src = src.getAttribute('src'); im.alt = src.getAttribute('alt') || '';
+    lb.querySelector('.ct').textContent = (at + 1) + ' of ' + items.length;
+    if (from && !calm()) {
+      var r = from.getBoundingClientRect();
+      requestAnimationFrame(function () { var t = im.getBoundingClientRect(); if (!t.width) return;
+        anim(im, [{ transform: 'translate(' + (r.left - t.left) + 'px,' + (r.top - t.top) + 'px) scale(' + (r.width / t.width) + ')', transformOrigin: 'top left', opacity: .6 }, { transform: 'none', transformOrigin: 'top left', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+    }
+  }
+  function closeLb() { if (!lb) return; var l = lb; lb = null; var a = calm() ? null : anim(l, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }); if (a) a.onfinish = function () { l.remove(); }; else l.remove(); document.body.style.overflow = ''; if (l.__from) l.__from.focus && l.__from.focus(); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#dc-root [data-key^="p-"]'); if (!t) return;
+    var img = t.tagName === 'IMG' ? t : t.querySelector('img'); if (!img) return;
+    items = Array.from(root.querySelectorAll('[data-key^="p-"]')).map(function (x) { return x.tagName === 'IMG' ? x : x.querySelector('img'); }).filter(Boolean);
+    lb = document.createElement('div'); lb.className = 'm-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<img alt=""><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous photo">‹</button><button class="nx" type="button" aria-label="Next photo">›</button><div class="ct"></div>';
+    lb.__from = t; document.body.appendChild(lb); document.body.style.overflow = 'hidden';
+    lb.querySelector('.x').onclick = closeLb; lb.querySelector('.pv').onclick = function (ev) { ev.stopPropagation(); show(at - 1); }; lb.querySelector('.nx').onclick = function (ev) { ev.stopPropagation(); show(at + 1); };
+    lb.addEventListener('click', function (ev) { if (ev.target === lb) closeLb(); });
+    var x0 = 0, y0 = 0;
+    lb.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    lb.addEventListener('touchend', function (ev) { var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      if (dy > 80 && Math.abs(dx) < 60) closeLb(); else if (Math.abs(dx) > 50 && Math.abs(dy) < 60) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+    show(items.indexOf(img), img); lb.querySelector('.x').focus();
+  });
+  document.addEventListener('keydown', function (e) { if (!lb) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+
+  var firstPass = true;
+  document.addEventListener('dc:after', function () {
+    linkify(); calendar(); happening(); countdown(); snapRows(); swap();
+    if (firstPass) { firstPass = false; setTimeout(restoreAge, 0); }
+  });
+})();
+"""
+
+
+# Latin font files each look's first screen needs, preloaded so the headline doesn't reflow when they arrive.
+FONT_PRELOAD = {'a': ['https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2', 'https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2', 'https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8-qxTOlOV.woff2'], 'b': ['https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2', 'https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DQ.woff2']}
+
+
 def colors(body_html, img_root):
     """Average color of each photo the page uses, so it can show a soft color while it loads."""
     try:
@@ -438,6 +659,12 @@ def colors(body_html, img_root):
 
 def tags(look, body_html, img_root):
     c = colors(body_html, img_root)
-    return ('<style>' + CSS + CSS2 + '</style>'
+    return ('<style>' + CSS + CSS2 + CSS3 + '</style>'
             + '<script>document.documentElement.classList.add("look-' + look + '");window.__imgc=' + json.dumps(c, separators=(',', ':')) + ';</script>'
-            + '<script>' + JS + '</script><script>' + JS2 + '</script>')
+            + '<script>' + JS + '</script><script>' + JS2 + '</script><script>' + JS3.replace('__SCHEDULE__', json.dumps(SCHEDULE, ensure_ascii=False)).replace('__RECITAL__', RECITAL_START) + '</script>')
+
+
+def head(look):
+    """Preload tags for the <head>."""
+    return ('<style>#dc-root:empty{min-height:250vh}</style>'
+            + ''.join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%s">' % u for u in FONT_PRELOAD.get(look, [])))

@@ -55,3 +55,11 @@ These steps will be planned in Plane under the Launch module:
 - `?embed=1` on any hdw-review page hides the review bar and feedback button for that tab (kept in sessionStorage, so links clicked inside the frame stay clean).
 - hdw-promo `/compare/` shows the current site (theharlemdancerswarehouse.org, live) and Look A / Look B (`a-home.html?embed=1`, `b-home.html?embed=1`) in 390 x 844 phone frames, scaled to fit. The current site sends no frame-blocking headers; if that ever changes, its frame goes blank and the "Open full size" link still works.
 - Thumbnails `look-a.jpg`, `look-b.jpg`, `current-site.jpg` are 1400 x 788 crops of the 1440 px desktop view.
+
+## Motion layer (Dec 5)
+- `website/build/motion.py` is injected into every page: CSS + three scripts (sprint 1 shared, sprint 2 per look, sprint 3 phones/features). `dcrt.js` fires `dc:before` / `dc:after` around each re-render; lists carry `data-key`, count labels `data-m="count"`, the recital year block `data-m="swap"`, story timelines `data-m="timeline"`.
+- Recital countdown: set `RECITAL_START` in motion.py (e.g. `'2027-06-19T17:00'`, New York time) once the date is confirmed; it then shows on Home and Recital.
+- "Happening now" uses `SCHEDULE` in motion.py; keep it in step with the class data in the boards. Test any time with `?now=2026-12-12T13:10`.
+- `?age=7–9` (or the last age picked, remembered on the device) opens Home/Classes filtered to that age.
+- Hero fonts are preloaded (`FONT_PRELOAD`), and `#dc-root:empty` reserves height in the head: layout shift < 0.05 on all 32 page/size combinations (was up to 0.78).
+- QA: `/home/claude/qa/motion_qa.py` pattern: every page, both looks, 1280 and 390: no errors, nothing left hidden after scrolling, class finder animates, phone bar, FAQ, reduced motion.

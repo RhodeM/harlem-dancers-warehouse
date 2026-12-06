@@ -155,7 +155,7 @@ JS = r"""
   var io = null, pending = [];
   function targets() {
     return Array.from(root.querySelectorAll('section h2, section h3, section article, section li, section [data-key], section img, section figure, section details, footer > div > *'))
-      .filter(function (el) { return !el.closest('header') && !el.closest('.m-rev') && !(innerWidth <= 760 && el.closest('[data-key^="t-"]')); });
+      .filter(function (el) { return !el.closest('header') && !el.closest('.m-rev') && !(innerWidth <= 760 && (el.closest('[data-key^="t-"]') || el.closest('[data-m="vrow"]'))); });
   }
   function setupReveal() {
     if (!('IntersectionObserver' in window) || calm()) return;
@@ -602,7 +602,8 @@ JS3 = r"""
   function show(i, from) {
     at = (i + items.length) % items.length; var im = lb.querySelector('img'), src = items[at];
     im.src = src.getAttribute('src'); im.alt = src.getAttribute('alt') || '';
-    lb.querySelector('.ct').textContent = (at + 1) + ' of ' + items.length;
+    var sec = src.getAttribute('data-sec'); lb.querySelector('.ct').textContent = (sec ? sec + ' · ' : '') + (at + 1) + ' of ' + items.length;
+    lb.querySelector('.cap').textContent = src.getAttribute('alt') || '';
     if (from && !calm()) {
       var r = from.getBoundingClientRect();
       requestAnimationFrame(function () { var t = im.getBoundingClientRect(); if (!t.width) return;
@@ -613,9 +614,10 @@ JS3 = r"""
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('#dc-root [data-key^="p-"]'); if (!t) return;
     var img = t.tagName === 'IMG' ? t : t.querySelector('img'); if (!img) return;
-    items = Array.from(root.querySelectorAll('[data-key^="p-"]')).map(function (x) { return x.tagName === 'IMG' ? x : x.querySelector('img'); }).filter(Boolean);
+    var scope = t.closest('section') || root;
+    items = Array.from(scope.querySelectorAll('[data-key^="p-"]')).map(function (x) { return x.tagName === 'IMG' ? x : x.querySelector('img'); }).filter(Boolean);
     lb = document.createElement('div'); lb.className = 'm-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
-    lb.innerHTML = '<img alt=""><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous photo">‹</button><button class="nx" type="button" aria-label="Next photo">›</button><div class="ct"></div>';
+    lb.innerHTML = '<img alt=""><div class="cap"></div><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous photo">‹</button><button class="nx" type="button" aria-label="Next photo">›</button><div class="ct"></div>';
     lb.__from = t; document.body.appendChild(lb); document.body.style.overflow = 'hidden';
     lb.querySelector('.x').onclick = closeLb; lb.querySelector('.pv').onclick = function (ev) { ev.stopPropagation(); show(at - 1); }; lb.querySelector('.nx').onclick = function (ev) { ev.stopPropagation(); show(at + 1); };
     lb.addEventListener('click', function (ev) { if (ev.target === lb) closeLb(); });
@@ -707,6 +709,101 @@ JS4 = r"""
 """
 
 
+CSS5 = """
+/* ---------- gallery: section bar, video player, phone layout */
+[data-m="spy"] div::-webkit-scrollbar{display:none}
+html.look-a [data-m="spy"] a[aria-current="true"]{background:#DA2A2F;color:#fff!important}
+html.look-b [data-m="spy"] a[aria-current="true"]{background:#1B1530;color:#fff!important}
+[data-m="spy"] a[aria-current="true"] span{color:rgba(255,255,255,.8)!important}
+[data-m="spy"] a{transition:background-color .2s,color .2s}
+@media (max-width:760px){
+[data-m="vrow"]{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+[data-m="vrow"]::-webkit-scrollbar{display:none}
+[data-m="vrow"]>*{flex:0 0 78%;scroll-snap-align:start}
+[data-m="masonry"]{column-width:auto!important;column-count:2;column-gap:8px!important}
+[data-m="masonry"] img{margin-bottom:8px!important}
+html.look-b [data-m="masonry"] img{border-radius:14px!important}
+}
+.m-vid{position:fixed;inset:0;z-index:110;background:rgba(10,8,12,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+.m-vid .box{width:min(960px,100%);display:flex;flex-direction:column;gap:12px}
+.m-vid .frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+html.look-b .m-vid .frame{border-radius:20px}
+.m-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.m-vid .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;color:#fff}
+.m-vid .t{font-size:20px;font-weight:700}
+html.look-a .m-vid .t{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;font-size:26px}
+.m-vid .m{font-size:14px;color:#cfc8d8;margin-left:10px;font-weight:500}
+.m-vid a{color:#fff;font-weight:600;font-size:15px}
+.m-vid .x{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.m-lb .cap{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#fff;font:500 15px/1.4 system-ui,sans-serif;padding:0 70px}
+@media (max-width:760px){.m-lb .cap{padding:0 16px;bottom:48px;font-size:14px}}
+"""
+
+JS5 = r"""
+(function () {
+  var D = document.documentElement, root = document.getElementById('dc-root'), RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
+  // ---------- videos play on the page (youtube-nocookie), with a way out to YouTube
+  var vm = null, back = null;
+  function closeVid() { if (!vm) return; var v = vm; vm = null; document.body.style.overflow = ''; v.remove(); if (back && back.focus) back.focus(); }
+  function openVid(a) {
+    var id = a.getAttribute('data-yt'); if (!id) return;
+    back = a; vm = document.createElement('div'); vm.className = 'm-vid'; vm.setAttribute('role', 'dialog'); vm.setAttribute('aria-modal', 'true'); vm.setAttribute('aria-label', 'Video: ' + (a.getAttribute('data-title') || ''));
+    vm.innerHTML = '<button class="x" type="button" aria-label="Close video">×</button><div class="box"><div class="frame"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title=""></iframe></div><div class="bar"><div><span class="t"></span><span class="m"></span></div><a target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>';
+    var fr = vm.querySelector('iframe'); fr.title = a.getAttribute('data-title') || 'Class video';
+    fr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    vm.querySelector('.t').textContent = a.getAttribute('data-title') || ''; vm.querySelector('.m').textContent = a.getAttribute('data-meta') || '';
+    vm.querySelector('a').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+    vm.querySelector('.x').onclick = closeVid; vm.addEventListener('click', function (e) { if (e.target === vm) closeVid(); });
+    vm.style.fontFamily = getComputedStyle(a).fontFamily; document.body.appendChild(vm); document.body.style.overflow = 'hidden'; vm.querySelector('.x').focus();
+    if (!RM.matches) { var r = a.getBoundingClientRect(), box = vm.querySelector('.frame').getBoundingClientRect();
+      anim(vm.querySelector('.frame'), [{ transform: 'translate(' + (r.left - box.left) + 'px,' + (r.top - box.top) + 'px) scale(' + Math.max(.2, r.width / box.width) + ')', transformOrigin: 'top left' }, { transform: 'none', transformOrigin: 'top left' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      anim(vm, [{ backgroundColor: 'rgba(10,8,12,0)' }, { backgroundColor: 'rgba(10,8,12,.9)' }], { duration: 240 }); }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var p = e.target.closest && e.target.closest('#dc-root a[data-play="first"]');
+    if (p) { var f = root.querySelector('section a[data-yt]'); if (f) { e.preventDefault(); e.stopPropagation(); openVid(f); return; } }
+    var a = e.target.closest && e.target.closest('#dc-root a[data-yt]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation(); openVid(a);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (vm && e.key === 'Escape') closeVid(); });
+
+  // ---------- gallery section bar: sits under the header, shows where you are
+  var spy = null, links = [], secs = [];
+  function setupSpy() {
+    spy = root.querySelector('[data-m="spy"]'); if (!spy) return;
+    var h = root.querySelector('header'), hh = h ? h.getBoundingClientRect().height : 64;
+    spy.style.top = Math.round(hh) + 'px';
+    D.style.scrollPaddingTop = Math.round(hh + spy.offsetHeight + 8) + 'px';
+    links = Array.from(spy.querySelectorAll('a[href^="#"]'));
+    secs = links.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
+    mark();
+  }
+  function mark() {
+    if (!spy) return; var line = (parseFloat(D.style.scrollPaddingTop) || 140) + 40, cur = 0;
+    if (lock && Date.now() < lock.until) cur = lock.i;
+    else { lock = null; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+      if (innerHeight + scrollY >= D.scrollHeight - 4) { var last = secs.length - 1; while (last > 0 && !secs[last]) last--; if (secs[last] && secs[last].getBoundingClientRect().top < innerHeight) cur = last; } }
+    links.forEach(function (l, i) {
+      var on = i === cur; if ((l.getAttribute('aria-current') === 'true') === on) return;
+      l.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) { var row = l.parentElement; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: l.offsetLeft - row.clientWidth / 2 + l.offsetWidth / 2, behavior: RM.matches ? 'auto' : 'smooth' }); }
+    });
+  }
+  var lock = null; // a tapped link stays current while the page glides to it
+  document.addEventListener('click', function (e) {
+    var l = spy && e.target.closest && e.target.closest('[data-m="spy"] a[href^="#"]'); if (!l) return;
+    var i = links.indexOf(l); if (i < 0) return; lock = { i: i, until: Date.now() + 900 }; mark();
+  });
+  addEventListener('scroll', mark, { passive: true });
+  if ('onscrollend' in window) addEventListener('scrollend', function () { lock = null; mark(); });
+  addEventListener('resize', setupSpy);
+  document.addEventListener('dc:after', function () { setupSpy(); });
+})();
+"""
+
+
 def colors(body_html, img_root):
     """Average color of each photo the page uses, so it can show a soft color while it loads."""
     try:
@@ -728,9 +825,9 @@ def colors(body_html, img_root):
 
 def tags(look, body_html, img_root):
     c = colors(body_html, img_root)
-    return ('<style>' + CSS + CSS2 + CSS3 + CSS4 + '</style>'
+    return ('<style>' + CSS + CSS2 + CSS3 + CSS4 + CSS5 + '</style>'
             + '<script>document.documentElement.classList.add("look-' + look + '");window.__imgc=' + json.dumps(c, separators=(',', ':')) + ';</script>'
-            + '<script>' + JS + '</script><script>' + JS2 + '</script><script>' + JS3.replace('__SCHEDULE__', json.dumps(SCHEDULE, ensure_ascii=False)).replace('__RECITAL__', RECITAL_START) + '</script><script>' + JS4 + '</script>')
+            + '<script>' + JS + '</script><script>' + JS2 + '</script><script>' + JS3.replace('__SCHEDULE__', json.dumps(SCHEDULE, ensure_ascii=False)).replace('__RECITAL__', RECITAL_START) + '</script><script>' + JS4 + '</script><script>' + JS5 + '</script>')
 
 
 def head(look, body=''):

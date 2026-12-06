@@ -58,6 +58,7 @@ These steps will be planned in Plane under the Launch module:
 
 ## Motion layer (Dec 5)
 - `website/build/motion.py` is injected into every page: CSS + three scripts (sprint 1 shared, sprint 2 per look, sprint 3 phones/features). `dcrt.js` fires `dc:before` / `dc:after` around each re-render; lists carry `data-key`, count labels `data-m="count"`, the recital year block `data-m="swap"`, story timelines `data-m="timeline"`.
+- Gallery: `website/build/gallery_v2.py` rewrites A-Gallery and B-Gallery (safe to run again). Section bar `data-m="spy"`, video row `data-m="vrow"`, photo grid `data-m="masonry"`, videos open on the page from `data-yt`.
 - Recital countdown: set `RECITAL_START` in motion.py (e.g. `'2027-06-19T17:00'`, New York time) once the date is confirmed; it then shows on Home and Recital.
 - "Happening now" uses `SCHEDULE` in motion.py; keep it in step with the class data in the boards. Test any time with `?now=2026-12-12T13:10`.
 - `?age=7–9` (or the last age picked, remembered on the device) opens Home/Classes filtered to that age.

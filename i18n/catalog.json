@@ -195,7 +195,7 @@
  "23e9394c3f": {
   "en": "Download the full attire list with brands and sizes",
   "es": "Descargue la lista completa de vestuario con marcas y tallas",
-  "status": "done",
+  "status": "unused",
   "kind": "text",
   "where": [
    "a-classes",
@@ -1145,6 +1145,16 @@
    "b-gallery"
   ]
  },
+ "14e292b4dd": {
+  "en": "A young dancer with flowers on the red carpet",
+  "es": "Una bailarina pequeña con flores en la alfombra roja",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
+   "b-gallery"
+  ]
+ },
  "1830f1d67a": {
   "en": "Short clips from real Saturday classes. Tap one to watch it right here.",
   "es": "Videos cortos de clases reales de los sábados. Toque uno para verlo aquí mismo.",
@@ -1364,6 +1374,16 @@
    "a-recital",
    "a-gallery",
    "b-recital",
+   "b-gallery"
+  ]
+ },
+ "416e2f7c49": {
+  "en": "A young dancer and a grown-up at the studio",
+  "es": "Un bailarín pequeño y un adulto en el estudio",
+  "status": "done",
+  "kind": "script",
+  "where": [
+   "a-gallery",
    "b-gallery"
   ]
  },
@@ -1794,7 +1814,7 @@
  "9725348ccc": {
   "en": "A mom and her son at the studio",
   "es": "Una mamá y su hijo en el estudio",
-  "status": "done",
+  "status": "unused",
   "kind": "script",
   "where": [
    "a-gallery",
@@ -1956,7 +1976,7 @@
  "befe579790": {
   "en": "A dancer with her family and flowers on the red carpet",
   "es": "Una bailarina con su familia y flores en la alfombra roja",
-  "status": "done",
+  "status": "unused",
   "kind": "script",
   "where": [
    "a-gallery",
@@ -4217,7 +4237,7 @@
  "0628a72c5d": {
   "en": "One email when tickets open. No spam.",
   "es": "Un solo correo cuando salgan los boletos. Nada de spam.",
-  "status": "done",
+  "status": "unused",
   "kind": "text",
   "where": [
    "a-recital",
@@ -4383,7 +4403,7 @@
  "36695bcbe3": {
   "en": "you@email.com",
   "es": "usted@correo.com",
-  "status": "done",
+  "status": "unused",
   "kind": "attr:placeholder",
   "where": [
    "a-recital",
@@ -4448,6 +4468,16 @@
    "b-recital"
   ]
  },
+ "46c0bccb6b": {
+  "en": "We’ll write back when tickets go on sale.",
+  "es": "Le escribiremos cuando salgan los boletos a la venta.",
+  "status": "done",
+  "kind": "text",
+  "where": [
+   "a-recital",
+   "b-recital"
+  ]
+ },
  "476865f897": {
   "en": "Behind the school on 135th Street, mid-block, in the gated area.",
   "es": "Detrás de la escuela en la calle 135, a mitad de cuadra, en el área cercada.",
@@ -4475,6 +4505,16 @@
   "kind": "script",
   "where": [
    "a-recital"
+  ]
+ },
+ "5012a85307": {
+  "en": "Email me when tickets open",
+  "es": "Avíseme cuando salgan los boletos",
+  "status": "done",
+  "kind": "text",
+  "where": [
+   "a-recital",
+   "b-recital"
   ]
  },
  "51cd7ebfc8": {
@@ -4682,7 +4722,7 @@
  "95c336b985": {
   "en": "See the program",
   "es": "Ver el programa",
-  "status": "done",
+  "status": "unused",
   "kind": "text",
   "where": [
    "a-recital",
@@ -4712,7 +4752,7 @@
  "a0d5511a43": {
   "en": "Notify me",
   "es": "Avíseme",
-  "status": "done",
+  "status": "unused",
   "kind": "text",
   "where": [
    "a-recital",

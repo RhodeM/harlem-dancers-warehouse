@@ -67,7 +67,8 @@
     var box = document.querySelector('[data-fb="' + sec + '"]');
     if (!box) return;
     var form = FORMS[sec], st = S(sec);
-    box.appendChild(el('h3', {text: form.heading || 'Your feedback on this'}));
+    var sect = box.closest('section'), lvl = sect && sect.querySelector('h2') ? 'h3' : 'h2'; // follow the page's heading outline
+    box.appendChild(el(lvl, {class: 'fbh', text: form.heading || 'Your feedback on this'}));
     box.appendChild(el('p', {class: 'hint', text: form.hint || 'Tap any answers that fit. You can add your own words too.'}));
 
     form.qs.forEach(function (q) {

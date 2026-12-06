@@ -5,7 +5,7 @@
 - Folder "HDW website details (from the school)": `16NPPwR47bfjz2n6mXNzO2P-Vw5AQSSYy`
 - Sheet "HDW website details · answers": `1UUTYV5ifJAQkHII8q-RNiLBz4nyIc6MlUF1VxncvN7E`. Tab **Answers** has one row per answer (Received, Submission, From, Section, Field, Question, Answer). Tab **Submissions** has one row per send, with the raw JSON.
 - Uploads: folder `1wdOXhADPMoXnSOtZoo1lZB3AE_3LMR2T`, one subfolder per send ("date · sender · id"). Each file's description is the form field it came from.
-- Receiver: Apps Script project "HDW website details intake" (source `marketing/intake/Code.gs`), deployed as a web app that runs as Rhoden and that anyone can post to. It is write-only.
+- Receiver: Apps Script project "HDW website details intake" (web app URL in `marketing/review-hub/intake.js`) (source `marketing/intake/Code.gs`), deployed as a web app that runs as Rhoden and that anyone can post to. It is write-only.
 
 **Reading answers:** use the Google Sheets connector (`get_values` on `Answers!A:G`) and Drive (`search_files` with `'1wdOXhADPMoXnSOtZoo1lZB3AE_3LMR2T' in ancestors`, then `download_file_content`). Several sends are normal. For each field, the latest row wins.
 

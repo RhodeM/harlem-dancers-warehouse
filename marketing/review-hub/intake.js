@@ -1,7 +1,7 @@
 // Sends answers and files to the school-details Google script (answers -> Sheet, files -> Drive folder in Rhoden's Drive).
 // The script only accepts new rows and files; nothing can be read back through it.
 window.HDW_INTAKE = (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/__DEPLOYMENT_ID__/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzFVBGBC5UhAID4AzKCUst2qVILmczPL09Bv-ZQ0aMk6oM-8q5L7WOCz7L8iECMj-TiTQ/exec';
   var MAX = 25 * 1024 * 1024;
 
   function post(body) {

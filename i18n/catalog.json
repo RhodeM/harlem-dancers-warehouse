@@ -7575,9 +7575,54 @@
    "b-teachers"
   ]
  },
+ "011cd4a095": {
+  "en": "Apple Calendar (iCal)",
+  "es": "Calendario de Apple (iCal)",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
+ "27a65af6a5": {
+  "en": "Next Saturday, 9:30 a.m.–2 p.m., at Mott Hall",
+  "es": "El próximo sábado, de 9:30 a. m. a 2 p. m., en Mott Hall",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
+ "2dcd14fe0a": {
+  "en": "Outlook (work or school)",
+  "es": "Outlook (trabajo o escuela)",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
+ "570374e4e4": {
+  "en": "Google Calendar",
+  "es": "Google Calendar",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
  "857249e287": {
   "en": "Classes run 9:30 a.m. to 2 p.m. Find your child’s class at theharlemdancerswarehouse.org",
   "es": "Las clases son de 9:30 a. m. a 2 p. m. Encuentre la clase de su hijo en theharlemdancerswarehouse.org",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
+ "8b180d4c41": {
+  "en": "Download .ics file",
+  "es": "Descargar archivo .ics",
   "status": "done",
   "kind": "ui",
   "where": [
@@ -7596,6 +7641,24 @@
  "9e90daa4f4": {
   "en": "Dance classes at The Harlem Dancer’s Warehouse",
   "es": "Clases de danza en The Harlem Dancer’s Warehouse",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
+ "9e96711dab": {
+  "en": "Outlook.com",
+  "es": "Outlook.com",
+  "status": "done",
+  "kind": "ui",
+  "where": [
+   "ui-calendar"
+  ]
+ },
+ "c305b7ccca": {
+  "en": "Choose your calendar",
+  "es": "Elija su calendario",
   "status": "done",
   "kind": "ui",
   "where": [

@@ -536,22 +536,83 @@ JS3 = r"""
     var d = new Date(ny); d.setDate(ny.getDate() + ((6 - ny.getDay() + 7) % 7 || (ny.getHours() >= 14 ? 7 : 0)));
     return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   }
+  function utc(day, t) { return new Date(iso(day, t)).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''); } // times in UTC read the same in every calendar app
   function ics(title, day, start, end, desc) {
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HDW//Site//EN', 'BEGIN:VEVENT', 'UID:' + day + '-' + Math.random().toString(36).slice(2) + '@hdw', 'DTSTAMP:' + stamp,
-      'DTSTART;TZID=America/New_York:' + day + 'T' + start, 'DTEND;TZID=America/New_York:' + day + 'T' + end, 'SUMMARY:' + title,
+      'DTSTART:' + utc(day, start), 'DTEND:' + utc(day, end), 'SUMMARY:' + title,
       'LOCATION:Mott Hall High School\\, 6 Edgecombe Ave\\, 4th floor\\, New York\\, NY 10030', 'DESCRIPTION:' + desc, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  }
+  // add-to-calendar: one button, a small menu of calendars. Every option adds the same event (next Saturday, New York time).
+  function nyOffset(day) { // "-05:00" in winter, "-04:00" in summer, for that date in New York
+    var y = +day.slice(0, 4), m = +day.slice(4, 6) - 1, d = +day.slice(6, 8);
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' }).formatToParts(new Date(Date.UTC(y, m, d, 16)));
+      var z = (p.find(function (x) { return x.type === 'timeZoneName'; }) || {}).value || ''; var h = /GMT([+-]\d+)/.exec(z);
+      if (h) { var n = +h[1]; return (n < 0 ? '-' : '+') + String(Math.abs(n)).padStart(2, '0') + ':00'; }
+    } catch (e) {}
+    var dst = new Date(Date.UTC(y, m, d)) >= (function () { var t = new Date(Date.UTC(y, 2, 8)); t.setUTCDate(8 + (7 - t.getUTCDay()) % 7); return t; })()
+      && new Date(Date.UTC(y, m, d)) < (function () { var t = new Date(Date.UTC(y, 10, 1)); t.setUTCDate(1 + (7 - t.getUTCDay()) % 7); return t; })();
+    return dst ? '-04:00' : '-05:00';
+  }
+  var EV = { title: 'Dance classes at The Harlem Dancer’s Warehouse', start: '093000', end: '140000',
+    desc: 'Classes run 9:30 a.m. to 2 p.m. Find your child’s class at theharlemdancerswarehouse.org',
+    where: 'Mott Hall High School, 6 Edgecombe Ave, 4th floor, New York, NY 10030' };
+  function iso(day, t) { return day.slice(0, 4) + '-' + day.slice(4, 6) + '-' + day.slice(6, 8) + 'T' + t.slice(0, 2) + ':' + t.slice(2, 4) + ':00' + nyOffset(day); }
+  function calLinks(day) {
+    var q = function (o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); };
+    var ms = function (host) { return 'https://' + host + '/calendar/0/action/compose?' + q({ path: '/calendar/action/compose', rru: 'addevent', subject: EV.title, startdt: iso(day, EV.start), enddt: iso(day, EV.end), body: EV.desc, location: EV.where, allday: 'false' }); };
+    return {
+      google: 'https://calendar.google.com/calendar/render?' + q({ action: 'TEMPLATE', text: EV.title, dates: day + 'T' + EV.start + '/' + day + 'T' + EV.end, ctz: 'America/New_York', details: EV.desc, location: EV.where }),
+      outlook: ms('outlook.live.com'), office: ms('outlook.office.com')
+    };
+  }
+  function download(day) {
+    var blob = new Blob([ics(EV.title, day, EV.start, EV.end, EV.desc)], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'HDW-Saturday.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
   function calendar() {
     var g = ageGroup(); if (!g || !/home|classes/.test(path)) return;
-    var sec = g.closest('section'); if (!sec || sec.querySelector('.m-cal')) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'm-cal'; b.textContent = '+ Add a Saturday to your calendar';
-    b.addEventListener('click', function () {
-      var blob = new Blob([ics('Dance classes at The Harlem Dancer’s Warehouse', nextSaturday(), '093000', '140000', 'Classes run 9:30 a.m. to 2 p.m. Find your child’s class at theharlemdancerswarehouse.org')], { type: 'text/calendar' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'HDW-Saturday.ics'; document.body.appendChild(a); a.click(); a.remove();
+    var sec = g.closest('section'); if (!sec || sec.querySelector('.m-calw')) return;
+    var w = document.createElement('div'); w.className = 'm-calw';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'm-cal'; b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span>+ Add a Saturday to your calendar</span><span class="car" aria-hidden="true">▾</span>';
+    var m = document.createElement('div'); m.className = 'm-calm'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Choose your calendar'); m.hidden = true;
+    var opts = [['apple', 'Apple Calendar (iCal)'], ['google', 'Google Calendar'], ['outlook', 'Outlook.com'], ['office', 'Outlook (work or school)'], ['file', 'Download .ics file']];
+    opts.forEach(function (o) {
+      var it = document.createElement(o[0] === 'apple' || o[0] === 'file' ? 'button' : 'a'); it.setAttribute('role', 'menuitem'); it.setAttribute('data-cal', o[0]); it.tabIndex = -1;
+      if (it.tagName === 'BUTTON') it.type = 'button'; else { it.target = '_blank'; it.rel = 'noopener'; }
+      it.textContent = o[1]; m.appendChild(it);
     });
+    var note = document.createElement('p'); note.className = 'm-caln'; note.textContent = 'Next Saturday, 9:30 a.m.–2 p.m., at Mott Hall'; m.insertBefore(note, m.firstChild);
+    function items() { return Array.from(m.querySelectorAll('[role="menuitem"]')); }
+    function open() {
+      var day = nextSaturday(), L = calLinks(day); items().forEach(function (it) { var k = it.getAttribute('data-cal'); if (L[k]) it.href = L[k]; });
+      m.hidden = false; b.setAttribute('aria-expanded', 'true'); w.classList.add('open'); items()[0].focus();
+      if (!RM.matches) anim(m, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    function close(refocus) { if (m.hidden) return; m.hidden = true; b.setAttribute('aria-expanded', 'false'); w.classList.remove('open'); if (refocus) b.focus(); }
+    b.addEventListener('click', function () { m.hidden ? open() : close(true); });
+    m.addEventListener('click', function (e) {
+      var it = e.target.closest('[role="menuitem"]'); if (!it) return; var k = it.getAttribute('data-cal');
+      if (k === 'apple' || k === 'file') { e.preventDefault(); download(nextSaturday()); }
+      setTimeout(function () { close(false); }, 60);
+    });
+    w.addEventListener('keydown', function (e) {
+      if (m.hidden) { if (e.key === 'ArrowDown' && e.target === b) { e.preventDefault(); open(); } return; }
+      var list = items(), i = list.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (e.key === 'Tab') close(false);
+    });
+    document.addEventListener('click', function (e) { if (!w.contains(e.target)) close(false); });
+    w.appendChild(b); w.appendChild(m);
     var list = sec.querySelector('[data-key]'); var host = list ? list.parentElement.parentElement : sec.firstElementChild;
-    (host.closest('section') === sec ? host : sec.firstElementChild).appendChild(b);
+    (host.closest('section') === sec ? host : sec.firstElementChild).appendChild(w);
   }
 
   // ---------- happening now (Saturdays, 9:15 a.m. to 2 p.m. New York time)
@@ -675,7 +736,23 @@ html.m-on.look-b #dc-root input:focus{box-shadow:0 0 0 4px rgba(79,195,201,.35);
 @keyframes m-here-b{0%,100%{box-shadow:0 0 0 0 rgba(79,195,201,0)}30%{box-shadow:0 0 0 8px rgba(79,195,201,.45)}}
 html.look-a .m-here{animation:m-here-a 1.1s ease-out 2}
 html.look-b .m-here{animation:m-here-b 1.1s ease-out 2;border-radius:28px}
-.m-cal{align-self:flex-start;width:auto!important;max-width:100%}
+.m-calw{position:relative;align-self:flex-start;max-width:100%;margin-top:14px}
+.m-cal{width:auto!important;max-width:100%;margin-top:0!important}
+.m-cal .car{font-size:.8em;transition:transform .2s}
+.m-calw.open .m-cal .car{transform:rotate(180deg)}
+.m-calm{position:absolute;left:0;top:calc(100% + 8px);z-index:40;min-width:260px;display:flex;flex-direction:column;padding:6px;background:#fff;box-shadow:0 18px 40px rgba(20,16,30,.18)}
+html.look-a .m-calm{border:2px solid #141414;box-shadow:6px 6px 0 #141414}
+html.look-b .m-calm{border-radius:18px;border:1px solid rgba(27,21,48,.12)}
+.m-calm[hidden]{display:none}
+.m-caln{margin:6px 10px 6px;font-size:13px;color:#6B6577;font-family:'Figtree','Inter Tight',sans-serif;text-transform:none;letter-spacing:0}
+html.look-a .m-caln{font-family:'JetBrains Mono',monospace;font-size:12px}
+.m-calm [role="menuitem"]{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;background:none;color:#1B1530;font:600 15px/1.2 'Figtree','Inter Tight',sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+html.look-a .m-calm [role="menuitem"]{color:#141414;font-family:'Inter Tight',sans-serif}
+html.look-b .m-calm [role="menuitem"]{border-radius:12px}
+.m-calm [role="menuitem"]:hover,.m-calm [role="menuitem"]:focus-visible{outline:none;background:#F2EEF9}
+html.look-a .m-calm [role="menuitem"]:hover,html.look-a .m-calm [role="menuitem"]:focus-visible{background:#141414;color:#F5F3EE}
+.m-calm [data-cal="file"]{border-top:1px solid rgba(0,0,0,.08)!important;margin-top:4px;color:#6B6577}
+@media (max-width:600px){.m-calw{align-self:stretch}.m-cal{width:100%!important;justify-content:space-between}.m-calm{left:0;right:0;min-width:0}}
 @media (prefers-reduced-motion:reduce){.m-here{animation:none}html.m-on .rv-menu span{transition:none}}
 """
 

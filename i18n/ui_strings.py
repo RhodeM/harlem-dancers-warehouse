@@ -12,6 +12,13 @@ UI = [
     ('all ages', 'ui-happening'),
     # add-to-calendar button and the event it creates
     ('+ Add a Saturday to your calendar', 'ui-calendar'),
+    ('Choose your calendar', 'ui-calendar'),
+    ('Next Saturday, 9:30 a.m.–2 p.m., at Mott Hall', 'ui-calendar'),
+    ('Apple Calendar (iCal)', 'ui-calendar'),
+    ('Google Calendar', 'ui-calendar'),
+    ('Outlook.com', 'ui-calendar'),
+    ('Outlook (work or school)', 'ui-calendar'),
+    ('Download .ics file', 'ui-calendar'),
     ('Dance classes at The Harlem Dancer’s Warehouse', 'ui-calendar'),
     ('Classes run 9:30 a.m. to 2 p.m. Find your child’s class at theharlemdancerswarehouse.org', 'ui-calendar'),
     # recital countdown

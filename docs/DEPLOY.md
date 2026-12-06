@@ -50,3 +50,8 @@ These steps will be planned in Plane under the Launch module:
 2. Add 301 redirects from the old Square URLs, for example /classes and /gallery.
 3. Update the Instagram bio link, which still points to `*.square.site`.
 4. Add analytics, using Cloudflare Web Analytics (free).
+
+## Embed mode and the phone comparison page (Dec 5)
+- `?embed=1` on any hdw-review page hides the review bar and feedback button for that tab (kept in sessionStorage, so links clicked inside the frame stay clean).
+- hdw-promo `/compare/` shows the current site (theharlemdancerswarehouse.org, live) and Look A / Look B (`a-home.html?embed=1`, `b-home.html?embed=1`) in 390 x 844 phone frames, scaled to fit. The current site sends no frame-blocking headers; if that ever changes, its frame goes blank and the "Open full size" link still works.
+- Thumbnails `look-a.jpg`, `look-b.jpg`, `current-site.jpg` are 1400 x 788 crops of the 1440 px desktop view.

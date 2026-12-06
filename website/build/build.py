@@ -97,6 +97,7 @@ PHONE_CSS = """
 STICKY_CSS = {
     'a': """
 html{scroll-padding-top:96px}
+@media (max-width:440px){#dc-root h1[style*="clamp(64px"]{font-size:min(64px,15vw)!important}}
 #dc-root header{position:sticky;top:0;z-index:50}
 @media (max-width:760px){
 body{padding-bottom:86px}
@@ -216,7 +217,7 @@ def build():
         for i, (slug, label, src, width) in enumerate(PAGES):
             title, helmet, body, script = split_board(open(f'{SRC}/{src[look]}.dc.html').read())
             page = f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-page="{slug}">
 <head>
 <meta charset="utf-8">
 <script>try{{if(/[?&]embed=1/.test(location.search))sessionStorage.setItem("rv-embed","1");if(sessionStorage.getItem("rv-embed"))document.documentElement.className+=" rv-embed";}}catch(e){{}}</script>
@@ -247,6 +248,11 @@ def build():
 """
             open(f'{OUT}/{look}-{slug}.html', 'w').write(page)
     shutil.copy(os.path.join(HERE, 'overview.html'), f'{OUT}/index.html')
+    # production previews (exactly what would launch, per look) under /prod-a/ and /prod-b/; the whole review site stays out of search
+    import prod
+    for lk in LOOKS:
+        prod.build(lk, base=f'/prod-{lk}/', out=f'{OUT}/prod-{lk}')
+    open(f'{OUT}/_headers', 'w').write('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
     if LOGOS:
         LG.copy_assets(OUT)
     print(sorted(os.listdir(OUT)))

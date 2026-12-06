@@ -269,7 +269,7 @@ JS2 = r"""
     if (!io || calm()) { fn(el, true); return; }
     el.__mfn = function (x) { fn(x, false); }; io.observe(el);
   }
-  var path = location.pathname.replace(/^.*\//, '');
+  var path = (document.documentElement.getAttribute('data-page') || location.pathname.replace(/^.*\//, ''));
   var firstRender = true;
 
   function hero() {
@@ -470,7 +470,7 @@ html.look-b .m-count div{background:#fff;border-radius:16px;color:#1B1530;font-f
 JS3 = r"""
 (function () {
   var D = document.documentElement, RM = window.matchMedia('(prefers-reduced-motion: reduce)'), root = document.getElementById('dc-root');
-  var B = D.classList.contains('look-b'), path = location.pathname.replace(/^.*\//, '');
+  var B = D.classList.contains('look-b'), path = (document.documentElement.getAttribute('data-page') || location.pathname.replace(/^.*\//, ''));
   function calm() { return RM.matches; }
   function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
   function ageGroup() { return root.querySelector('[aria-label="Choose an age"]'); }
@@ -648,7 +648,7 @@ JS3 = r"""
   // ---------- teacher cards become a swipeable row on phones
   function snapRows() {
     var seen = [];
-    root.querySelectorAll('[data-key^="t-"]').forEach(function (c) { var p = c.parentElement; if (seen.indexOf(p) < 0) { seen.push(p); p.classList.add('m-snap'); } });
+    root.querySelectorAll('[data-key^="t-"]').forEach(function (c) { var p = c.parentElement; if (seen.indexOf(p) < 0) { seen.push(p); p.classList.add('m-snap'); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Teachers (scroll sideways)'); } });
   }
 
   // ---------- recital years crossfade
@@ -736,6 +736,7 @@ html.m-on.look-b #dc-root input:focus{box-shadow:0 0 0 4px rgba(79,195,201,.35);
 @keyframes m-here-b{0%,100%{box-shadow:0 0 0 0 rgba(79,195,201,0)}30%{box-shadow:0 0 0 8px rgba(79,195,201,.45)}}
 html.look-a .m-here{animation:m-here-a 1.1s ease-out 2}
 html.look-b .m-here{animation:m-here-b 1.1s ease-out 2;border-radius:28px}
+#dc-root footer,#dc-root a[href^="mailto:"]{overflow-wrap:anywhere}
 .m-calw{position:relative;align-self:flex-start;max-width:100%;margin-top:14px}
 .m-cal{width:auto!important;max-width:100%;margin-top:0!important}
 .m-cal .car{font-size:.8em;transition:transform .2s}
@@ -792,7 +793,7 @@ CSS5 = """
 [data-m="spy"] div::-webkit-scrollbar{display:none}
 html.look-a [data-m="spy"] a[aria-current="true"]{background:#DA2A2F;color:#fff!important}
 html.look-b [data-m="spy"] a[aria-current="true"]{background:#1B1530;color:#fff!important}
-[data-m="spy"] a[aria-current="true"] span{color:rgba(255,255,255,.8)!important}
+[data-m="spy"] a[aria-current="true"] span{color:#fff!important;opacity:1!important}
 [data-m="spy"] a{transition:background-color .2s,color .2s}
 @media (max-width:760px){
 [data-m="vrow"]{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
@@ -855,10 +856,11 @@ JS5 = r"""
     if (warmed) return; warmed = true;
     ['https://www.youtube-nocookie.com', 'https://i.ytimg.com'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); });
   }
-  function galleryHref() { var p = location.pathname; if (/gallery/i.test(p)) return null; var m = p.match(/\/([ab])-[\w-]+(?:\.html)?$/i); return m ? m[1].toLowerCase() + '-gallery.html#videos' : null; }
+  function galleryHref() { var p = location.pathname, pg = D.getAttribute('data-page'), base = D.getAttribute('data-base'); if (/gallery/i.test(pg || p)) return null; if (base != null) return base + 'gallery#videos'; var m = p.match(/\/([ab])-[\w-]+(?:\.html)?$/i); return m ? m[1].toLowerCase() + '-gallery.html#videos' : null; }
   function closeVid(fromPop) {
     if (!vm) return; var v = vm; vm = null; document.body.style.overflow = '';
-    if (RM.matches) v.remove(); else { var f = anim(v, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }); if (f) f.onfinish = function () { v.remove(); }; else v.remove(); }
+    v.style.pointerEvents = 'none';
+    if (RM.matches) v.remove(); else { var f = anim(v, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }); if (f) f.onfinish = function () { v.remove(); }; setTimeout(function () { v.remove(); }, 260); }
     v.querySelector('iframe').src = 'about:blank';
     if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} } pushed = false;
     if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) { back.focus(); }
@@ -972,6 +974,22 @@ JS5 = r"""
   if ('onscrollend' in window) addEventListener('scrollend', function () { lock = null; mark(); });
   addEventListener('resize', setupSpy);
   document.addEventListener('dc:after', function () { setupSpy(); });
+  // ---------- reveal safety net: anything already scrolled to (or past) is shown, and the last strip of the page too.
+  // Some browsers (Safari) skip intersection callbacks on fast flings and anchor jumps, which would leave content invisible.
+  var netQ = false;
+  function net() {
+    netQ = false; var vh = innerHeight, bottom = scrollY + vh >= D.scrollHeight - 4;
+    root.querySelectorAll('.m-rev:not(.m-shown), .m-tape:not(.m-taped), .m-bar:not(.m-taped), .m-stage:not(.m-lit)').forEach(function (el) {
+      if (!bottom && el.getBoundingClientRect().top > vh * .92) return;
+      if (el.__mfn) { var f = el.__mfn; el.__mfn = null; f(el); return; }
+      if (el.classList.contains('m-rev')) el.classList.add('m-shown');
+    });
+  }
+  function netSoon() { if (!netQ) { netQ = true; setTimeout(net, 120); } }
+  addEventListener('scroll', netSoon, { passive: true });
+  if ('onscrollend' in window) addEventListener('scrollend', net);
+  addEventListener('hashchange', function () { setTimeout(net, 400); });
+  addEventListener('load', function () { setTimeout(net, 600); });
 })();
 """
 
@@ -1006,5 +1024,8 @@ def head(look, body=''):
     """Preload tags for the <head>: hero fonts and the first screen's photos."""
     m = re.search(r'<section[^>]*>(.*?)</section>', body, re.S)
     hero = re.findall(r'src="(img/[^"{}]+)"', m.group(1))[:2] if m else []
+    if '{{feature.src}}' in body:  # gallery: the hero video's thumbnail is filled in by script, so name it here
+        from videos import VIDS
+        hero = ['img/gallery/v-%s.jpg' % VIDS[0][0]] + hero
     return (''.join('<link rel="preload" as="image" href="%s" fetchpriority="high">' % h for h in hero) + '<style>#dc-root:empty{min-height:250vh}</style>'
             + ''.join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%s">' % u for u in FONT_PRELOAD.get(look, [])))

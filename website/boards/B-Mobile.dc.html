@@ -56,11 +56,11 @@ button{cursor:pointer}
 <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:0;height:46px;padding:0 6px;border-radius:999px;border:2px solid #1B1530;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
 </sc-for>
 </div>
-<div style="font-size:14px;font-weight:600;color:#5E5872">{{countLabel}}</div>
+<div data-m="count" style="font-size:14px;font-weight:600;color:#5E5872">{{countLabel}}</div>
 </div>
 <div style="padding:10px 20px 110px;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
-<div style="border-radius:22px;background:{{c.color}};padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center">
+<div data-key="cls-{{c.name}}-{{c.lo}}-{{c.time}}" style="border-radius:22px;background:{{c.color}};padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center">
 <span style="font-size:13px;font-weight:700">{{c.time}} · {{c.ages}}</span>
 <a href="#" style="grid-row:span 3;background:#1B1530;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:999px">Enroll</a>
 <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21px;line-height:1.05;letter-spacing:-.02em">{{c.name}}</span>

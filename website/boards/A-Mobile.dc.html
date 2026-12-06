@@ -53,11 +53,11 @@ button{cursor:pointer}
 <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:0;height:48px;padding:0 6px;border:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
 </sc-for>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:#55524C">{{countLabel}}</div>
+<div data-m="count" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:#55524C">{{countLabel}}</div>
 </div>
 <div style="padding:4px 20px 100px;display:flex;flex-direction:column">
 <sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
-<div style="border-top:2px solid #141414;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center">
+<div data-key="cls-{{c.name}}-{{c.lo}}-{{c.time}}" style="border-top:2px solid #141414;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center">
 <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{c.time}} · {{c.ages}}</span>
 <a href="#" style="grid-row:span 3;background:#141414;color:#F5F3EE;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;padding:12px 14px">Enroll</a>
 <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1">{{c.name}}</span>

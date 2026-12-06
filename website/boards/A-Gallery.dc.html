@@ -69,7 +69,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1A56
 <p role="status" style="margin:0;font-size:16px;color:#55524C">{{showing}}</p>
 <div style="column-width:280px;column-gap:12px">
 <sc-for list="{{shown}}" as="p" hint-placeholder-count="12">
-<img src="{{p.src}}" alt="{{p.alt}}" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:{{p.ratio}};object-fit:cover;margin:0 0 12px;break-inside:avoid;background:#E6E2DA">
+<img data-key="p-{{p.src}}" src="{{p.src}}" alt="{{p.alt}}" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:{{p.ratio}};object-fit:cover;margin:0 0 12px;break-inside:avoid;background:#E6E2DA">
 </sc-for>
 </div>
 <p style="margin:8px 0 0;padding:18px 20px;background:#E6E2DA;font-size:16px;line-height:1.55">See your child here and want a copy, or want a photo taken down? Email <a href="mailto:theharlemdancerswarehouse@gmail.com">theharlemdancerswarehouse@gmail.com</a> and we will take care of it.</p>

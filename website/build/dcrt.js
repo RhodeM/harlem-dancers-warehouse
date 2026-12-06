@@ -76,12 +76,14 @@ class DCLogic {
     const focusables = Array.from(root.querySelectorAll('button,a,summary'));
     const fi = focusables.indexOf(document.activeElement);
     const open = Array.from(root.querySelectorAll('details')).map((d) => d.open);
+    document.dispatchEvent(new CustomEvent('dc:before', { detail: { root: root } }));
     const vals = comp ? comp.renderVals() : {};
     const frag = tpl.content.cloneNode(true);
     proc(frag, vals);
     root.replaceChildren(frag);
     Array.from(root.querySelectorAll('details')).forEach((d, i) => { if (open[i]) d.open = true; });
     if (fi > -1) { const f = root.querySelectorAll('button,a,summary')[fi]; if (f) f.focus({ preventScroll: true }); }
+    document.dispatchEvent(new CustomEvent('dc:after', { detail: { root: root } }));
   };
 
   // mock forms in the drafts never submit anywhere

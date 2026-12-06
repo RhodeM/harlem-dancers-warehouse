@@ -2,6 +2,7 @@
 """Build the standalone review site from the design-canvas boards."""
 import re, os, shutil, html, json, sys
 import logos as LG
+import motion as MO
 LOGOS = True  # logo switcher is part of the one staging site; hidden unless a ?logo= link is opened
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -237,6 +238,7 @@ def build():
 <script>
 {script}
 </script>
+{MO.tags(look, body + script, SRC)}
 {'<script>' + LG.js(look) + '</script>' if LOGOS else ''}
 {FIT_JS if slug == 'look' else ''}
 </body>

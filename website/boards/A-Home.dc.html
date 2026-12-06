@@ -66,9 +66,9 @@ summary{cursor:pointer;list-style:none}
 </div>
 <div style="display:flex;flex-direction:column;border-top:2px solid #141414">
 <div class="tbl-wrap" style="overflow-x:auto"><div style="min-width:720px">
-<div class="tbl-head" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 220px 180px;gap:16px;padding:10px 0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C;border-bottom:1px solid #CFCAC0"><span>TIME</span><span>{{countLabel}}</span><span>AGES</span><span>TEACHER</span><span></span></div>
+<div class="tbl-head" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 220px 180px;gap:16px;padding:10px 0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C;border-bottom:1px solid #CFCAC0"><span>TIME</span><span data-m="count">{{countLabel}}</span><span>AGES</span><span>TEACHER</span><span></span></div>
 <sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
-<div class="tbl-row" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 220px 180px;gap:16px;padding:16px 0;border-bottom:1px solid #CFCAC0;align-items:center">
+<div data-key="cls-{{c.name}}-{{c.lo}}-{{c.time}}" class="tbl-row" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 220px 180px;gap:16px;padding:16px 0;border-bottom:1px solid #CFCAC0;align-items:center">
 <span style="font-family:'JetBrains Mono',monospace;font-size:16px">{{c.time}}</span>
 <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;line-height:1">{{c.name}}</span>
 <span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{c.ages}}</span>
@@ -107,7 +107,7 @@ summary{cursor:pointer;list-style:none}
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px">
 <sc-for list="{{faculty}}" as="f" hint-placeholder-count="6">
-<div style="display:flex;flex-direction:column;gap:8px">
+<div data-key="t-{{f.name}}" style="display:flex;flex-direction:column;gap:8px">
 <div style="aspect-ratio:3/4;background:#2A2826;color:#BDB8AE;font-family:'JetBrains Mono',monospace;font-size:11px;padding:12px;box-sizing:border-box;display:flex;position:relative;overflow:hidden;align-items:flex-end"><img src="{{f.src}}" alt="{{f.name}}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{f.pos}};filter:grayscale(1) contrast(1.06);"></div>
 <div style="height:6px;background:#DA2A2F"></div>
 <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1">{{f.name}}</div>

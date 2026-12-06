@@ -54,7 +54,7 @@ button{cursor:pointer}
 <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width:72px;min-height:56px;padding:0 16px;border:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button>
 </sc-for>
 </div>
-<p aria-live="polite" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C">{{countLabel}}</p>
+<p data-m="count" aria-live="polite" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C">{{countLabel}}</p>
 </div>
 </sc-if>
 <sc-if value="{{isDay}}" hint-placeholder-val="{{ false }}">
@@ -63,7 +63,7 @@ button{cursor:pointer}
 <div class="tbl-wrap" style="overflow-x:auto"><div style="min-width:820px;border-top:2px solid #141414">
 <div class="tbl-head" style="display:grid;grid-template-columns:120px minmax(0,1fr) 110px 200px 90px 150px;gap:16px;padding:10px 0;border-bottom:1px solid #CFCAC0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524C"><span>TIME</span><span>CLASS</span><span>AGES</span><span>TEACHER</span><span>LEVEL</span><span></span></div>
 <sc-for list="{{rows}}" as="c" hint-placeholder-count="5">
-<div class="tbl-row" style="display:grid;grid-template-columns:120px minmax(0,1fr) 110px 200px 90px 150px;gap:16px;padding:14px 0;border-bottom:1px solid #CFCAC0;align-items:center">
+<div data-key="cls-{{c.name}}-{{c.lo}}-{{c.time}}" class="tbl-row" style="display:grid;grid-template-columns:120px minmax(0,1fr) 110px 200px 90px 150px;gap:16px;padding:14px 0;border-bottom:1px solid #CFCAC0;align-items:center">
 <span style="font-family:'JetBrains Mono',monospace;font-size:15px">{{c.time}}</span>
 <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;line-height:1">{{c.name}}</span><span style="font-size:14px;color:#55524C">{{c.desc}}</span></span>
 <span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{c.ages}}</span>

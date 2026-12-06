@@ -211,6 +211,212 @@ JS = r"""
 """
 
 
+CSS2 = """
+/* ---------- sprint 2: Look A stage cues */
+html.m-on.look-a #dc-root img[style*="grayscale"]{transition:filter .6s ease}
+html.m-on.look-a #dc-root article:hover img[style*="grayscale"],html.m-on.look-a #dc-root .m-color img[style*="grayscale"],html.m-on.look-a #dc-root [data-key]:hover img[style*="grayscale"]{filter:none!important}
+html.m-on.look-a .m-tape{position:relative;border-top-color:transparent!important}
+html.m-on.look-a .m-tape::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:#141414;transform:scaleX(0);transform-origin:left}
+html.m-on.look-a .m-tape.m-taped::before{transform:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+html.m-on.look-a .m-bar{transform:scaleX(0);transform-origin:left}
+html.m-on.look-a .m-bar.m-taped{transform:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.m-ticker{overflow:hidden;white-space:nowrap;border-top:1px solid #3A3835;border-bottom:1px solid #3A3835;background:#141414;color:#F5F3EE;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.06em;padding:12px 0}
+.m-ticker>div{display:inline-block;animation:m-tick 48s linear infinite;padding-left:0}
+.m-ticker:hover>div{animation-play-state:paused}
+.m-ticker i{font-style:normal;color:#DA2A2F;padding:0 18px}
+@keyframes m-tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---------- sprint 2: Look B stage light and rhythm */
+html.m-on.look-b .m-stage{filter:brightness(.38) saturate(.8)}
+html.m-on.look-b .m-stage.m-lit{filter:none;transition:filter .9s ease-out}
+html.m-on.look-b #dc-root button[style*="999px"]:active{transform:scale(.92)}
+html.m-on.look-b #dc-root button[style*="999px"]{transition:transform .32s cubic-bezier(.34,1.56,.5,1),background-color .2s,color .2s}
+.m-burst{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:45}
+.m-check{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.m-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:m-draw .45s .1s ease-out forwards}
+@keyframes m-draw{to{stroke-dashoffset:0}}
+/* timeline progress line, both looks */
+.m-tlwrap{position:relative}
+.m-tl{position:absolute;left:-18px;top:0;bottom:0;width:3px;border-radius:2px;background:rgba(0,0,0,.08);pointer-events:none}
+.m-tl i{display:block;width:100%;height:100%;border-radius:2px;transform-origin:top;transform:scaleY(0)}
+html.look-a .m-tl i{background:#DA2A2F}
+html.look-b .m-tl i{background:linear-gradient(#FFB59A,#4FC3C9,#F7B3CF,#A8DE9A,#F28B4B,#8DB8FF,#C4A8FF)}
+@media (max-width:760px){.m-tl{left:-10px;width:2px}}
+@media (prefers-reduced-motion:reduce){
+.m-ticker>div{animation:none}
+html.m-on.look-b .m-stage{filter:none}
+html.m-on.look-a .m-tape::before,html.m-on.look-a .m-bar{transform:none}
+.m-check path{animation:none;stroke-dashoffset:0}
+}
+"""
+
+JS2 = r"""
+(function () {
+  var D = document.documentElement, RM = window.matchMedia('(prefers-reduced-motion: reduce)'), root = document.getElementById('dc-root');
+  var A = D.classList.contains('look-a'), B = D.classList.contains('look-b');
+  function calm() { return RM.matches; }
+  function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
+  function once(k) { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) {} return true; }
+  function sig(el) { var p = [], n = el; while (n && n !== root) { var i = 0, s = n; while ((s = s.previousElementSibling)) i++; p.push(n.tagName + i); n = n.parentElement; } return p.reverse().join('/'); }
+  var done = {}, io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var f = e.target.__mfn; e.target.__mfn = null; if (f) f(e.target); });
+  }, { rootMargin: '0px 0px -10% 0px' }) : null;
+  function onReveal(el, key, fn, pre) { // run fn once per page view when el first comes into view
+    var k = key + sig(el); if (done[k]) { fn(el, true); return; }
+    done[k] = 1; if (pre) pre(el);
+    if (!io || calm()) { fn(el, true); return; }
+    el.__mfn = function (x) { fn(x, false); }; io.observe(el);
+  }
+  var path = location.pathname.replace(/^.*\//, '');
+  var firstRender = true;
+
+  function hero() {
+    var sec = root.querySelector('section'); if (!sec) return;
+    if (A && /home/.test(path)) {               // stencil headline
+      var h1 = sec.querySelector('h1'); if (!h1 || h1.__m) return; h1.__m = 1;
+      if (calm() || !once('m-a-hero')) return;
+      var lines = [[]], ch = Array.from(h1.childNodes);
+      ch.forEach(function (n) { if (n.nodeName === 'BR') lines.push([]); else lines[lines.length - 1].push(n); });
+      h1.textContent = '';
+      lines.forEach(function (ns, i) {
+        var sp = document.createElement('span'); sp.style.display = 'block'; ns.forEach(function (n) { sp.appendChild(n); }); h1.appendChild(sp);
+        anim(sp, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 260, delay: 80 + i * 170, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'backwards' });
+      });
+    }
+    if (B && /home/.test(path) && !calm() && once('m-b-hero')) {   // collage settles like prints on a table
+      var ims = Array.from(sec.querySelectorAll('img')).map(function (im) { return im.parentElement; }).slice(0, 3);
+      ims.forEach(function (c, i) {
+        anim(c, [{ opacity: 0, transform: 'translateY(-18px) rotate(' + (i % 2 ? 3 : -3) + 'deg)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 120 + i * 140, easing: 'cubic-bezier(.34,1.32,.5,1)', fill: 'backwards' });
+      });
+    }
+    if (B && /story/.test(path) && !calm() && once('m-b-then')) {   // "Then" slides in over "Now" (one time only, no parallax)
+      var lab = Array.from(sec.querySelectorAll('span')).filter(function (s) { return s.textContent.trim() === 'Then'; })[0];
+      var card = lab && lab.parentElement;
+      if (card) anim(card, [{ opacity: 0, transform: 'translate(-12px,28px) rotate(-6deg)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 350, easing: 'cubic-bezier(.34,1.32,.5,1)', fill: 'backwards' });
+    }
+  }
+
+  function header() {
+    var h = root.querySelector('header'); if (!h) return;
+    var home = h.querySelector('a[href$="home.html"]');
+    if (A && home && !calm() && firstRender && once('m-a-logo')) {   // logo cue
+      anim(home, [{ clipPath: 'inset(0 100% 0 0)', opacity: .2 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.7,0,.3,1)' });
+    }
+    if (B) {   // seven dots keep one beat
+      var dots = null;
+      h.querySelectorAll('span').forEach(function (s) { if (!dots && s.children.length >= 5 && Array.from(s.children).every(function (c) { return /50%/.test(c.getAttribute('style') || ''); })) dots = s; });
+      if (!dots) return;
+      var beat = function () { if (calm()) return; Array.from(dots.children).forEach(function (d, i) { anim(d, [{ transform: 'none' }, { transform: 'translateY(-6px)' }, { transform: 'none' }], { duration: 360, delay: i * 70, easing: 'cubic-bezier(.34,1.56,.5,1)' }); }); };
+      if (firstRender && once('m-b-dots')) setTimeout(beat, 400);
+      var link = dots.closest('a') || dots; if (!link.__beat) { link.__beat = 1; link.addEventListener('mouseenter', beat); }
+      window.__mBeat = beat;
+    }
+  }
+
+  function signature() {
+    // Look A: floor tape, black and white to color, mono labels type on, style ticker
+    if (A) {
+      root.querySelectorAll('[style*="border-top:2px solid #141414"]').forEach(function (el) {
+        if (el.closest('header')) return;
+        onReveal(el, 'tape', function (x) { x.classList.add('m-tape', 'm-taped'); }, function (x) { x.classList.add('m-tape'); });
+      });
+      root.querySelectorAll('div[style*="height:6px"][style*="#DA2A2F"]').forEach(function (el) {
+        onReveal(el, 'bar', function (x) { x.classList.add('m-bar', 'm-taped'); }, function (x) { x.classList.add('m-bar'); });
+      });
+      if (matchMedia('(hover: none)').matches) root.querySelectorAll('img[style*="grayscale"]').forEach(function (im) {
+        var card = im.closest('article,[data-key]') || im.parentElement;
+        onReveal(card, 'color', function (x, quiet) { if (quiet) return; x.classList.add('m-color'); setTimeout(function () { x.classList.remove('m-color'); }, 1600); });
+      });
+      root.querySelectorAll('span,div,p').forEach(function (el) {
+        var st = el.getAttribute('style') || ''; if (!/JetBrains Mono/.test(st) || el.children.length) return;
+        var t = el.textContent.trim(); if (t.length < 3 || t.length > 40 || t !== t.toUpperCase() || /\{\{/.test(t)) return;
+        onReveal(el, 'type', function (x, quiet) {
+          if (quiet || calm()) return;
+          var full = x.textContent, n = 0; x.setAttribute('aria-label', full); x.style.minWidth = x.offsetWidth + 'px';
+          var tm = setInterval(function () { n += 1; x.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(tm); x.removeAttribute('aria-label'); x.style.minWidth = ''; } }, 22);
+        });
+      });
+      var ft = root.querySelector('footer');
+      if (ft && !ft.previousElementSibling?.classList?.contains('m-ticker')) {
+        var styles = ['Tap', 'Ballet', 'Hip-Hop & House', 'African', 'Creative', 'Tumbling', 'Drum'], row = '';
+        for (var k = 0; k < 4; k++) styles.forEach(function (s2) { row += s2 + '<i>•</i>'; });
+        var tk = document.createElement('div'); tk.className = 'm-ticker'; tk.setAttribute('aria-hidden', 'true'); tk.innerHTML = '<div>' + row + row + '</div>';
+        ft.parentNode.insertBefore(tk, ft);
+      }
+    }
+    // Look B: stages light up as they come into view
+    if (B) {
+      root.querySelectorAll('[style*="radial-gradient"]').forEach(function (el) {
+        if (el.closest('header')) return;
+        onReveal(el, 'stage', function (x) { x.classList.add('m-stage', 'm-lit'); }, function (x) { x.classList.add('m-stage'); });
+      });
+    }
+    // both: story timeline line draws with the scroll, years roll forward
+    root.querySelectorAll('[data-m="timeline"]').forEach(function (ol) {
+      if (!ol.querySelector('.m-tl')) { ol.classList.add('m-tlwrap'); var t = document.createElement('div'); t.className = 'm-tl'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i>'; ol.appendChild(t); }
+      var prev = null;
+      Array.from(ol.children).forEach(function (li) {
+        var y = li.querySelector('span'); if (!y) return; var m = /^(\d{4})$/.exec(y.textContent.trim());
+        if (!m) return; var to = +m[1], from = prev || to - 5; prev = to;
+        onReveal(y, 'year', function (x, quiet) {
+          if (quiet || calm()) return; var t0 = performance.now(), dur = 700;
+          (function step(t) { var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); x.textContent = String(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); })(t0);
+        });
+      });
+    });
+    // both: "35 years" counts up
+    root.querySelectorAll('p').forEach(function (p) {
+      if (p.__mnum) return; p.__mnum = 1;
+      var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) {
+        var m = /\b(\d{2,3})( years)/.exec(t.data); if (!m) continue;
+        var sp = document.createElement('span'); sp.textContent = m[1]; sp.className = 'm-num';
+        var after = t.splitText(m.index); after.data = after.data.slice(m[1].length); t.parentNode.insertBefore(sp, after);
+        var to = +m[1];
+        onReveal(sp, 'num', function (x, quiet) {
+          if (quiet || calm()) return; var t0 = performance.now();
+          (function step(tt) { var q = Math.min(1, (tt - t0) / 900); x.textContent = String(Math.round(to * (1 - Math.pow(1 - q, 3)))); if (q < 1) requestAnimationFrame(step); })(t0);
+        });
+        break;
+      }
+    });
+  }
+
+  function timelineScroll() {
+    root.querySelectorAll('[data-m="timeline"] .m-tl i').forEach(function (i) {
+      var ol = i.parentElement.parentElement, r = ol.getBoundingClientRect();
+      var p = calm() ? 1 : Math.max(0, Math.min(1, (innerHeight * .75 - r.top) / r.height));
+      i.style.transform = 'scaleY(' + p.toFixed(3) + ')';
+    });
+  }
+  addEventListener('scroll', timelineScroll, { passive: true });
+
+  // a thank-you: a check that draws itself (+ a burst of the seven colors in Look B)
+  var statuses = 0;
+  document.addEventListener('dc:before', function () { statuses = root.querySelectorAll('[role="status"]').length; });
+  function thanks() {
+    var st = root.querySelectorAll('[role="status"]');
+    if (firstRender || st.length <= statuses) return;
+    var el = st[st.length - 1];
+    el.insertAdjacentHTML('afterbegin', '<svg class="m-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    if (!B || calm()) return;
+    var r = el.getBoundingClientRect(), cx = r.left + scrollX + 12, cy = r.top + scrollY + r.height / 2;
+    ['#FFB59A', '#4FC3C9', '#F7B3CF', '#A8DE9A', '#F28B4B', '#8DB8FF', '#C4A8FF'].forEach(function (c, i) {
+      var d = document.createElement('i'); d.className = 'm-burst'; d.style.cssText += ';left:' + cx + 'px;top:' + cy + 'px;background:' + c;
+      document.body.appendChild(d); var ang = (i / 7) * Math.PI * 2 - Math.PI / 2, dist = 46;
+      var a = anim(d, [{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + Math.cos(ang) * dist + 'px),calc(-50% + ' + Math.sin(ang) * dist + 'px)) scale(1)', opacity: 0 }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      if (a) a.onfinish = function () { d.remove(); }; else d.remove();
+    });
+  }
+
+  document.addEventListener('dc:after', function () {
+    hero(); header(); signature(); thanks(); timelineScroll();
+    if (B && !firstRender && window.__mBeat && /classes|home|phone/.test(path)) window.__mBeat();
+    firstRender = false;
+  });
+})();
+"""
+
+
 def colors(body_html, img_root):
     """Average color of each photo the page uses, so it can show a soft color while it loads."""
     try:
@@ -232,6 +438,6 @@ def colors(body_html, img_root):
 
 def tags(look, body_html, img_root):
     c = colors(body_html, img_root)
-    return ('<style>' + CSS + '</style>'
+    return ('<style>' + CSS + CSS2 + '</style>'
             + '<script>document.documentElement.classList.add("look-' + look + '");window.__imgc=' + json.dumps(c, separators=(',', ':')) + ';</script>'
-            + '<script>' + JS + '</script>')
+            + '<script>' + JS + '</script><script>' + JS2 + '</script>')
